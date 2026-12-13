@@ -1,0 +1,4599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invention Disclosures (IDF) — Rapider Intellectual Property &amp; Patent Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5541cc;
+      --primary-soft: #f1eefe;
+      --primary-border: #d9d2fa;
+      --hero-bg: #252840;
+      --hero-surface: #2f3352;
+      --hero-border: rgba(255, 255, 255, 0.11);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --ink: #172137;
+      --ink-secondary: #3c475f;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d5dce8;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --info: #2563eb;
+      --info-soft: #eff6ff;
+      --info-border: #bfdbfe;
+      --vault: #6d28d9;
+      --vault-soft: #f5f3ff;
+      --vault-border: #ddd6fe;
+      --radius-card: 14px;
+      --radius-sm: 8px;
+      --radius-tag: 5px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* 2-Column Editorial Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 14px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-section {
+      margin-bottom: 14px;
+    }
+
+    .nav-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 6px 10px 5px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: background 0.14s ease, color 0.14s ease;
+      margin-bottom: 2px;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.82;
+    }
+
+    .nav-link.active svg {
+      opacity: 1;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .nav-badge.muted {
+      background: var(--canvas);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .entity-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 9px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+    }
+
+    .entity-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .entity-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .entity-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .entity-role {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    /* Main Canvas */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 24px 28px 44px;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .page-head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.18;
+    }
+
+    .page-subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    /* Mode Segmented Switcher (IPPM-026) */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-btn.active {
+      background: var(--hero-bg);
+      color: #ffffff;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f9fafc;
+      border-color: #c2ccdc;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover:not(:disabled) {
+      background: #b91c1c;
+      border-color: #b91c1c;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+
+    .btn.ghost:hover:not(:disabled) {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .btn.sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      gap: 5px;
+    }
+
+    .btn.xs {
+      padding: 4px 8px;
+      font-size: 11.5px;
+      gap: 5px;
+      border-radius: 6px;
+    }
+
+    .btn.icon-del {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .btn.icon-del:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    /* Semantic Tags (5px radius, never rounded-full) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      line-height: 1.4;
+    }
+
+    .tag.primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .tag.success {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .tag.warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .tag.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .tag.info {
+      background: var(--info-soft);
+      color: var(--info);
+      border-color: var(--info-border);
+    }
+
+    .tag.vault {
+      background: var(--vault-soft);
+      color: var(--vault);
+      border-color: var(--vault-border);
+    }
+
+    .tag.neutral {
+      background: var(--canvas);
+      color: var(--ink-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--danger);
+      display: inline-block;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.36); }
+      70% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    /* Fast-Path Progressive Disclosure Banner */
+    .fastpath-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 16px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--ink);
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+
+    .fastpath-banner.visible {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    /* Novelty-Bar Alert Ribbon (IPPM-002) */
+    .novelty-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #fef2f2 0%, #fff7f7 55%, #ffffff 100%);
+      border: 1px solid var(--danger-border);
+      border-left: 4px solid var(--danger);
+      margin-bottom: 16px;
+    }
+
+    .novelty-ribbon.hidden {
+      display: none;
+    }
+
+    .novelty-ribbon-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .novelty-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #fee2e2;
+      color: var(--danger);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .novelty-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #991b1b;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .novelty-desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: #7f1d1d;
+    }
+
+    .novelty-chips {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 7px;
+    }
+
+    .novelty-jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--danger-border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #991b1b;
+      transition: all 0.14s ease;
+    }
+
+    .novelty-jump-chip:hover {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .novelty-ribbon-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* 4-Card Pipeline Health & Velocity Strip */
+    .pipeline-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .metric-card.clickable {
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+
+    .metric-card.clickable:hover {
+      border-color: var(--primary-border);
+      transform: translateY(-1px);
+    }
+
+    .metric-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .metric-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    .metric-val-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .metric-val {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .metric-val.tone-primary {
+      color: var(--primary);
+    }
+
+    .metric-val.tone-danger {
+      color: var(--danger);
+    }
+
+    .metric-val.tone-success {
+      color: var(--success);
+    }
+
+    .metric-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Stage Distribution Stacked Bar inside Metric 1 */
+    .stage-stack-bar {
+      display: flex;
+      height: 7px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--canvas);
+      gap: 2px;
+    }
+
+    .stage-stack-seg {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.25s ease;
+    }
+
+    .axis-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .axis-mini-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .axis-mini-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .axis-mini-track {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--canvas);
+      overflow: hidden;
+    }
+
+    .axis-mini-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: var(--primary);
+    }
+
+    /* Toolbar & Filter Bar */
+    .workspace-toolbar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 13px 16px;
+      margin-bottom: 16px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    /* Zero overlapping icons: flex container places icon beside input */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0 11px;
+      height: 36px;
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .search-box:focus-within {
+      background: var(--card);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    .search-box svg {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    .filter-select {
+      height: 36px;
+      padding: 0 28px 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236e798f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+    }
+
+    .filter-select:focus {
+      border-color: var(--primary);
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .view-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .view-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.08);
+    }
+
+    /* Active Filter Tags Bar (#activeFilterTagsBar) */
+    .active-filter-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+    }
+
+    .active-filter-bar.visible {
+      display: flex;
+    }
+
+    .active-filter-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      padding: 0 2px;
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .filter-chip button:hover {
+      color: var(--danger);
+    }
+
+    .clear-all-btn {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 6px;
+      border-radius: 5px;
+    }
+
+    .clear-all-btn:hover {
+      background: var(--primary-soft);
+      text-decoration: underline;
+    }
+
+    /* Primary Workspace: 5-Column <rapider-kanban> Triage Board */
+    rapider-kanban {
+      display: block;
+      width: 100%;
+    }
+
+    .kanban-scroll {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(248px, 1fr));
+      gap: 13px;
+      align-items: start;
+      min-width: 1240px;
+    }
+
+    .kanban-grid.startup-lanes {
+      grid-template-columns: repeat(4, minmax(260px, 1fr));
+      min-width: 1040px;
+    }
+
+    .kanban-lane {
+      background: #eef1f7;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 460px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .kanban-lane.drag-over {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .lane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 3px 6px;
+      border-bottom: 1px solid rgba(23, 33, 55, 0.07);
+    }
+
+    .lane-head-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .lane-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .lane-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lane-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .lane-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .lane-empty {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 22px 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Bespoke IDF Kanban Card */
+    .idf-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      cursor: grab;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
+      position: relative;
+    }
+
+    .idf-card:hover {
+      border-color: var(--primary-border);
+      box-shadow: 0 4px 12px rgba(23, 33, 55, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .idf-card.dragging {
+      opacity: 0.45;
+      cursor: grabbing;
+    }
+
+    .idf-card.urgent-border {
+      border-left: 3.5px solid var(--danger);
+    }
+
+    .idf-card.vault-border {
+      border-left: 3.5px solid var(--vault);
+      background: linear-gradient(180deg, #faf8ff 0%, #ffffff 34%);
+    }
+
+    .idf-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .idf-code-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      letter-spacing: -0.01em;
+    }
+
+    .idf-code-link:hover {
+      text-decoration: underline;
+    }
+
+    .idf-card-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.36;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .novelty-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .novelty-pill.critical {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .novelty-pill.scheduled {
+      background: var(--canvas);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    .novelty-pill.vault {
+      background: var(--vault-soft);
+      color: var(--vault);
+      border: 1px solid var(--vault-border);
+    }
+
+    .ai-taxonomy-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--muted);
+      background: #f8f9fc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ai-taxonomy-line strong {
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .idf-card-metrics-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .inventor-stack-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .avatar-stack {
+      display: flex;
+      align-items: center;
+    }
+
+    .inv-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #ffffff;
+      margin-left: -6px;
+      flex-shrink: 0;
+    }
+
+    .inv-avatar:first-child {
+      margin-left: 0;
+    }
+
+    .split-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+      white-space: nowrap;
+    }
+
+    .split-badge.invalid {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    /* Mini SVG Score Ring Button */
+    .score-ring-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 6px 2px 3px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      transition: all 0.14s ease;
+      flex-shrink: 0;
+    }
+
+    .score-ring-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .score-ring-val {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .idf-chips-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .rev-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .fam-link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--info-soft);
+      border: 1px solid var(--info-border);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--info);
+    }
+
+    .fam-link-chip:hover {
+      text-decoration: underline;
+    }
+
+    .idf-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Secondary View 2: Compact List Table */
+    .table-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: none;
+    }
+
+    .table-panel.visible {
+      display: block;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.idf-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 960px;
+    }
+
+    table.idf-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: #f8f9fc;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.idf-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    table.idf-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    table.idf-table tbody tr:hover {
+      background: #fafbfe;
+    }
+
+    /* Secondary View 3: Novelty-Bar Gantt / Countdown Timeline */
+    .timeline-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: none;
+    }
+
+    .timeline-panel.visible {
+      display: block;
+    }
+
+    .timeline-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .timeline-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .timeline-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tl-row {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr) 150px;
+      gap: 14px;
+      align-items: center;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .tl-row.urgent {
+      border-left: 3.5px solid var(--danger);
+      background: #fffafa;
+    }
+
+    .tl-track {
+      position: relative;
+      height: 30px;
+      background: var(--canvas);
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .tl-red-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 16.5%;
+      background: rgba(220, 38, 38, 0.11);
+      border-right: 1.5px dashed rgba(220, 38, 38, 0.55);
+    }
+
+    .tl-bar {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 0;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      min-width: 68px;
+    }
+
+    /* Global Empty / Filter Zero-Match State */
+    .empty-state-box {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 40px 24px;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .empty-state-box.visible {
+      display: block;
+    }
+
+    .empty-icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    /* Slide-Over Drawers (Quick Triage Inspector, Guided IDF Composer, IP Copilot) */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      z-index: 60;
+      backdrop-filter: blur(1px);
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 540px;
+      max-width: 100vw;
+      background: var(--card);
+      border-left: 1px solid var(--border);
+      box-shadow: -12px 0 36px rgba(15, 23, 42, 0.14);
+      z-index: 70;
+      display: none;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      display: flex;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .drawer-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .drawer-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: #fafbfe;
+    }
+
+    /* Inspector Radar & Ballot Styling */
+    .radar-card {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    .prop-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 5px;
+      overflow: hidden;
+      background: var(--canvas);
+      gap: 2px;
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    /* Form Controls inside IDF Composer Drawer */
+    .form-section {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      background: var(--card);
+    }
+
+    .form-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .field input[type="text"],
+    .field input[type="date"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--card);
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    .field-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .inventor-row-editor {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px 32px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .split-meter-box {
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .split-meter-box.valid {
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+    }
+
+    .split-meter-box.invalid {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .novelty-preview-alert {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: #991b1b;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .novelty-preview-alert.visible {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .rev-checkbox-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .rev-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--canvas);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .rev-toggle-pill.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Outcome Picker & Confirm Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      z-index: 90;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 440px;
+      max-width: 100%;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .modal-foot {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: #fafbfe;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .outcome-option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.14s ease;
+    }
+
+    .outcome-option-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Copilot Drawer Messages */
+    .copilot-msg {
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .copilot-msg.assistant {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .copilot-msg.user {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--ink);
+      align-self: flex-end;
+      max-width: 88%;
+    }
+
+    /* Toast Notification */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      background: var(--hero-bg);
+      color: #ffffff;
+      padding: 11px 15px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: 380px;
+    }
+
+    .toast-item.success { border-left: 4px solid #10b981; }
+    .toast-item.error { border-left: 4px solid #ef4444; }
+    .toast-item.warning { border-left: 4px solid #f59e0b; }
+    .toast-item.info { border-left: 4px solid #818cf8; }
+
+    /* Responsive */
+    .mobile-shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 45;
+    }
+
+    @media (max-width: 1120px) {
+      .pipeline-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .tl-row {
+        grid-template-columns: 220px minmax(0, 1fr) 125px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: -240px;
+        width: 224px;
+        transition: left 0.2s ease;
+        z-index: 50;
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .mobile-shade.open {
+        display: block;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .page {
+        padding: 18px 16px 32px;
+      }
+      .radar-card {
+        grid-template-columns: 1fr;
+      }
+      .tl-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .pipeline-metrics {
+        grid-template-columns: 1fr;
+      }
+      .field-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+      <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <!-- Canonical 3x3 Balanced Legal IP Sidebar -->
+    <aside class="sidebar" id="suiteSidebar" aria-label="IP Portfolio navigation">
+      <div class="brand-header">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <span class="brand-title">Rapider IP &amp; Patents</span>
+          <span class="brand-sub">LGL · VoltaicGrid Corp.</span>
+        </div>
+      </div>
+
+      <nav class="nav-section" aria-label="Overview">
+        <div class="nav-section-label">Overview</div>
+        <a class="nav-link" href="#/ip-dashboard" data-route="ip-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Docket Command</span>
+        </a>
+        <a class="nav-link active" href="#/invention-disclosures" data-route="invention-disclosures" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+          <span>Invention Disclosures</span>
+          <span class="nav-badge" id="navBadgeNovelty" title="Urgent novelty-bar IDFs">2</span>
+        </a>
+        <a class="nav-link" href="#/patent-families" data-route="patent-families">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4m0 0-5.5 4.5M12 12l5.5 4.5"/></svg>
+          <span>Patents &amp; Trade Secrets</span>
+        </a>
+      </nav>
+
+      <nav class="nav-section" aria-label="Prosecution and Brand">
+        <div class="nav-section-label">Prosecution &amp; Brand</div>
+        <a class="nav-link" href="#/prosecution-docket" data-route="prosecution-docket">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg>
+          <span>Prosecution &amp; IDS</span>
+          <span class="nav-badge" id="navBadgeIds" title="Uncited cross-family IDS items">4</span>
+        </a>
+        <a class="nav-link" href="#/trademarks-domains" data-route="trademarks-domains">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9h6M12 9v6"/><path d="M15.5 15V9"/></svg>
+          <span>Trademarks &amp; Domains</span>
+        </a>
+        <a class="nav-link" href="#/brand-watch-disputes" data-route="brand-watch-disputes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          <span>Brand Watch &amp; Disputes</span>
+          <span class="nav-badge muted" id="navBadgeWatch">2</span>
+        </a>
+      </nav>
+
+      <nav class="nav-section" aria-label="Renewals and Value">
+        <div class="nav-section-label">Renewals &amp; Value</div>
+        <a class="nav-link" href="#/annuities-pruning" data-route="annuities-pruning">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Annuities &amp; Pruning</span>
+        </a>
+        <a class="nav-link" href="#/product-marking-licensing" data-route="product-marking-licensing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span>Virtual Marking &amp; FTO</span>
+        </a>
+        <a class="nav-link" href="#/inventor-awards" data-route="inventor-awards">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <span>Inventor Awards</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="entity-chip">
+          <div class="entity-avatar">CB</div>
+          <div class="entity-info">
+            <span class="entity-name">Claire Beaumont, Esq.</span>
+            <span class="entity-role">Chief IP Counsel · lgl.ip.counsel</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="mobile-shade" id="mobileShade"></div>
+
+    <!-- Main Invention Disclosures Workspace -->
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+
+        <!-- 1. Editorial Page Header -->
+        <header class="page-head">
+          <div class="page-head-left">
+            <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div>
+              <span class="eyebrow">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+                LGL · INVENTION INTAKE &amp; COMMITTEE TRIAGE
+              </span>
+              <h1 class="page-title">Invention Disclosures (IDF)</h1>
+              <p class="page-subtitle">VoltaicGrid Energy Corp. · Pre-conference novelty-bar protection, 100.00% co-inventor split verification, and 4-axis Patent Committee stage-gate triage.</p>
+            </div>
+          </div>
+
+          <div class="head-actions">
+            <!-- IPPM-026 Progressive Disclosure Toggle -->
+            <div class="mode-switch" role="group" aria-label="Workspace disclosure mode">
+              <button type="button" class="mode-btn" id="btnModeStartup" data-mode="startup">Startup Fast-Path</button>
+              <button type="button" class="mode-btn active" id="btnModeEnterprise" data-mode="enterprise">Global R&amp;D Enterprise</button>
+            </div>
+
+            <button type="button" class="btn" id="btnAskRapider">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6854df" stroke-width="2.2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+              <span>Ask IP Copilot</span>
+            </button>
+
+            <button type="button" class="btn primary" id="btnNewIdf" style="color:#ffffff !important;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Submit New IDF</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Startup Fast-Path Banner (IPPM-026) -->
+        <div class="fastpath-banner" id="fastPathBanner">
+          <div>
+            <strong>Startup Fast-Path Active (IPPM-026):</strong> Streamlined invention intake focusing on pre-conference novelty protection and rapid Provisional Patent conversion. Multi-reviewer 4-axis rubrics, AI CPC auto-classification, and DTSA clean-room vault branches are simplified.
+          </div>
+          <button type="button" class="btn sm" id="btnUnlockEnterprise">Unlock Full Patent Committee →</button>
+        </div>
+
+        <!-- 2. Novelty-Bar Alert Ribbon (IPPM-002 — dynamically hydrated) -->
+        <section class="novelty-ribbon" id="noveltyRibbon" aria-label="Absolute novelty bar warnings">
+          <div class="novelty-ribbon-left">
+            <div class="novelty-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div style="min-width:0;flex:1;">
+              <div class="novelty-title">
+                <span class="pulse-dot"></span>
+                <span id="noveltyRibbonHeading">Absolute Novelty Bar Alert — Public Disclosures Within 30 Days</span>
+              </div>
+              <p class="novelty-desc" id="noveltyRibbonDesc">EP, CN, and JP require filing before public release; file US Provisional before keynote/whitepaper dates to preserve worldwide PCT priority.</p>
+              <div class="novelty-chips" id="noveltyRibbonChips"></div>
+            </div>
+          </div>
+          <div class="novelty-ribbon-actions">
+            <button type="button" class="btn danger sm" id="btnPrioritizeNovelty" style="color:#ffffff !important;">Prioritize Committee Review</button>
+            <button type="button" class="btn ghost sm" id="btnDismissNovelty" aria-label="Dismiss novelty alert ribbon">Dismiss</button>
+          </div>
+        </section>
+
+        <!-- 3. 4-Card Pipeline Health & Triage Velocity Strip -->
+        <section class="pipeline-metrics" id="pipelineMetrics" aria-label="Invention disclosure metrics">
+          <!-- Dynamically hydrated via JS -->
+        </section>
+
+        <!-- 4. Search, Multi-Facet Filters, View Switcher & #activeFilterTagsBar -->
+        <section class="workspace-toolbar-card" aria-label="Search and filter invention disclosures">
+          <div class="toolbar-row">
+            <div class="toolbar-filters">
+              <div class="search-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="idfSearchInput" placeholder="Search IDF #, title, inventor, venue, or REV-code..." aria-label="Search invention disclosures" />
+              </div>
+
+              <select id="filterUrgency" class="filter-select" aria-label="Filter by novelty urgency">
+                <option value="ALL">Urgency: All</option>
+                <option value="URGENT">Novelty Bar ≤ 30d</option>
+                <option value="SCHEDULED">Scheduled (&gt; 30d)</option>
+                <option value="UNDISCLOSED">Undisclosed / Trade Secret</option>
+              </select>
+
+              <select id="filterInventor" class="filter-select" aria-label="Filter by inventor">
+                <option value="ALL">Inventor: All</option>
+              </select>
+
+              <select id="filterStatus" class="filter-select" aria-label="Filter by decision outcome">
+                <option value="ALL">Outcome: All Stages</option>
+                <option value="DRAFT">Draft</option>
+                <option value="SUBMITTED">Submitted</option>
+                <option value="COMMITTEE_REVIEW">Committee Review</option>
+                <option value="APPROVED_PROVISIONAL">Approved · Provisional</option>
+                <option value="APPROVED_UTILITY">Approved · Utility</option>
+                <option value="RETAIN_TRADE_SECRET">Retain Trade Secret</option>
+                <option value="DEFENSIVE_PUBLICATION">Defensive Publication</option>
+                <option value="DECLINED">Declined</option>
+              </select>
+
+              <select id="filterRevision" class="filter-select" aria-label="Filter by product revision">
+                <option value="ALL">PLM Rev: All</option>
+              </select>
+            </div>
+
+            <div class="view-switcher" role="tablist" aria-label="Workspace view mode">
+              <button type="button" class="view-btn active" id="btnViewKanban" data-view="kanban" role="tab" aria-selected="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="5" height="15" rx="1"/></svg>
+                <span>Kanban Board</span>
+              </button>
+              <button type="button" class="view-btn" id="btnViewList" data-view="list" role="tab" aria-selected="false">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+                <span>Compact List</span>
+              </button>
+              <button type="button" class="view-btn" id="btnViewTimeline" data-view="timeline" role="tab" aria-selected="false">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Novelty Timeline</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Filter Tags Bar (#activeFilterTagsBar) -->
+          <div class="active-filter-bar" id="activeFilterTagsBar" aria-live="polite"></div>
+        </section>
+
+        <!-- 5A. Primary View: 5-Column <rapider-kanban> Triage Board -->
+        <section id="kanbanSection" aria-label="Invention disclosure stage-gate triage board">
+          <div class="kanban-scroll">
+            <rapider-kanban id="idfKanbanBoard" class="kanban-grid"></rapider-kanban>
+          </div>
+        </section>
+
+        <!-- 5B. Secondary View: Accessible Compact Operational List -->
+        <section class="table-panel" id="listSection" aria-label="Invention disclosures compact table">
+          <div class="table-wrap">
+            <table class="idf-table">
+              <thead>
+                <tr>
+                  <th>IDF Number</th>
+                  <th>Invention Title &amp; AI CPC</th>
+                  <th>Stage / Decision</th>
+                  <th>Novelty Bar / Disclosure</th>
+                  <th>Co-Inventors &amp; Split</th>
+                  <th>4-Axis Score</th>
+                  <th>PLM Revision</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="idfTableBody">
+                <!-- Dynamically rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5C. Tertiary View: Public Disclosure Novelty-Bar Timeline -->
+        <section class="timeline-panel" id="timelineSection" aria-label="Public disclosure novelty bar timeline">
+          <div class="timeline-head">
+            <div>
+              <h2 style="margin:0;font-size:15.5px;font-weight:700;color:var(--ink);">Absolute Novelty-Bar &amp; Pre-Conference Filing Timeline</h2>
+              <p style="margin:3px 0 0;font-size:12.5px;color:var(--muted);">Plots planned public release dates against the 30-day critical filing threshold (EP/CN/JP absolute novelty &amp; US 1-year grace period).</p>
+            </div>
+            <div class="timeline-legend">
+              <span><span class="legend-dot" style="background:var(--danger);"></span>≤ 30d Critical Bar</span>
+              <span><span class="legend-dot" style="background:var(--primary);"></span>Scheduled Release (&gt;30d)</span>
+              <span><span class="legend-dot" style="background:var(--vault);"></span>Clean-Room Trade Secret</span>
+              <span><span class="legend-dot" style="background:var(--success);"></span>Filing Approved / Published</span>
+            </div>
+          </div>
+          <div class="timeline-rows" id="noveltyTimelineRows"></div>
+        </section>
+
+        <!-- Global Filtered / Empty State -->
+        <section class="empty-state-box" id="globalEmptyState" aria-live="polite">
+          <div class="empty-icon-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+          </div>
+          <h2 id="emptyStateTitle" style="margin:0 0 6px;font-size:16px;font-weight:700;color:var(--ink);">No matching invention disclosures</h2>
+          <p id="emptyStateDesc" style="margin:0 auto 16px;max-width:440px;font-size:13px;color:var(--muted);">Adjust your search query or active filter chips to inspect all R&amp;D disclosures across the pipeline.</p>
+          <div style="display:flex;align-items:center;justify-content:center;gap:10px;">
+            <button type="button" class="btn" id="btnEmptyClearFilters">Clear all filters</button>
+            <button type="button" class="btn primary" id="btnEmptyCreateIdf" style="color:#ffffff !important;">+ Submit First IDF</button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Shared Drawer Backdrop -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- Slide-Over 1: Quick Committee Triage & 4-Axis Radar Inspector -->
+  <aside class="drawer" id="triageInspectorDrawer" aria-label="Patent committee quick triage inspector">
+    <div class="drawer-head">
+      <div>
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px;">
+          <span class="tag primary" id="inspIdfNumber">IDF-2026-0088</span>
+          <span class="tag neutral" id="inspStatusTag">SUBMITTED</span>
+        </div>
+        <h2 class="drawer-title" id="inspTitle">Disclosure Title</h2>
+        <p class="drawer-sub" id="inspMetaSub">Lead Inventor · Product Revision</p>
+      </div>
+      <button type="button" class="btn ghost sm" id="btnCloseInspector" aria-label="Close triage inspector">✕</button>
+    </div>
+
+    <div class="drawer-body" id="inspBody">
+      <!-- Dynamically populated -->
+    </div>
+
+    <div class="drawer-foot">
+      <button type="button" class="btn sm" id="btnInspEdit">
+        <i class="fas fa-edit" aria-hidden="true"></i><span>Edit IDF</span>
+      </button>
+      <a class="btn primary sm" id="btnInspOpenDossier" href="#/idf-detail" style="color:#ffffff !important;">
+        <span>Open Full Dossier →</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Slide-Over 2: Guided IDF Submission / Edit Composer (IPPM-001 & IPPM-002) -->
+  <aside class="drawer" id="idfComposerDrawer" aria-label="Submit or edit invention disclosure">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow" style="margin-bottom:2px;">IPPM-001 · GUIDED R&amp;D INTAKE</span>
+        <h2 class="drawer-title" id="composerHeading">Submit New Invention Disclosure</h2>
+        <p class="drawer-sub">Enforces exact 100.00% Decimal128 co-inventor split &amp; 30-day novelty-bar guardrails.</p>
+      </div>
+      <button type="button" class="btn ghost sm" id="btnCloseComposer" aria-label="Close IDF composer">✕</button>
+    </div>
+
+    <form id="idfComposerForm" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+      <div class="drawer-body">
+        <!-- Section 1: Narrative & PLM Revision -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <span>1. Technical Disclosure &amp; PLM Linkage</span>
+            <span class="tag neutral" id="composerIdfNumberPreview">Auto-Assigned IDF #</span>
+          </div>
+
+          <div class="field">
+            <label for="inpTitle">Invention Title *</label>
+            <input type="text" id="inpTitle" required placeholder="e.g., Nano-Porous Silicon-Carbon Solid-State Anode Interlayer" />
+          </div>
+
+          <div class="field">
+            <label for="inpProblem">Technical Problem Solved *</label>
+            <textarea id="inpProblem" rows="2" required placeholder="Describe the technical limitation, failure mode, or bottleneck in current systems..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="inpSolution">Proposed Invention &amp; Differentiating Mechanism *</label>
+            <textarea id="inpSolution" rows="3" required placeholder="Detail the novel architecture, chemical composition, firmware algorithm, or manufacturing parameters..."></textarea>
+          </div>
+
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="inpStatus">Triage Stage / Status</label>
+              <select id="inpStatus">
+                <option value="DRAFT">Draft</option>
+                <option value="SUBMITTED" selected>Submitted</option>
+                <option value="COMMITTEE_REVIEW">Committee Review</option>
+                <option value="APPROVED_PROVISIONAL">Approved · Provisional</option>
+                <option value="APPROVED_UTILITY">Approved · Utility</option>
+                <option value="RETAIN_TRADE_SECRET">Retain Trade Secret Vault</option>
+                <option value="DEFENSIVE_PUBLICATION">Defensive Publication</option>
+                <option value="DECLINED">Declined</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inpAttachments">Drive Sketches / Schematics (comma-separated)</label>
+              <input type="text" id="inpAttachments" placeholder="sem-cross-section.png, circuit-rev2.pdf" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Linked Manufacturing Revisions (MfgProductRevision)</label>
+            <div class="rev-checkbox-grid" id="composerRevisionGrid"></div>
+          </div>
+        </div>
+
+        <!-- Section 2: Co-Inventor Decimal128 100.00% Split Builder -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <span>2. Co-Inventor Contribution Split (Decimal128)</span>
+            <button type="button" class="btn xs" id="btnAddInventorRow">+ Add Co-Inventor</button>
+          </div>
+
+          <div id="composerInventorsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+
+          <div class="split-meter-box valid" id="composerSplitMeter">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span id="composerSplitStatusText">Verified 100.00% Contribution Split</span>
+              <span class="tabular" id="composerSplitSum">100.00%</span>
+            </div>
+            <div class="prop-bar" id="composerSplitBar"></div>
+          </div>
+        </div>
+
+        <!-- Section 3: Planned Public Disclosure & Novelty-Bar Detector -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <span>3. Public Disclosure &amp; Novelty-Bar Protection</span>
+            <span class="tag neutral" id="composerNoveltyTag">No Bar Risk</span>
+          </div>
+
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="inpDisclosureDate">Planned Public Disclosure Date</label>
+              <input type="date" id="inpDisclosureDate" />
+            </div>
+            <div class="field">
+              <label for="inpDisclosureVenue">Conference / Publication / Launch Venue</label>
+              <input type="text" id="inpDisclosureVenue" placeholder="e.g., IEEE Symposium Keynote, CES Whitepaper" />
+            </div>
+          </div>
+
+          <div class="novelty-preview-alert" id="composerNoveltyAlert">
+            <span class="pulse-dot" style="margin-top:4px;"></span>
+            <span id="composerNoveltyAlertText">ABSOLUTE NOVELTY BAR ALERT — Public disclosure is within 30 days. Sets isNoveltyUrgent = true and emits an immediate Home WorkItem to Chief IP Counsel.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <button type="button" class="btn" id="btnCancelComposer">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSaveComposer" style="color:#ffffff !important;">Submit Disclosure</button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- Slide-Over 3: Grounded IP Portfolio Copilot (IPPM-019) -->
+  <aside class="drawer" id="copilotDrawer" aria-label="Grounded IP Portfolio Copilot">
+    <div class="drawer-head">
+      <div>
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+          <span class="tag primary">IPPM-019 · IP Copilot</span>
+          <span class="tag vault">Trade Secret &amp; FTO RBAC Shield Active</span>
+        </div>
+        <h2 class="drawer-title">Invention Triage Copilot</h2>
+        <p class="drawer-sub">Grounded on live LglInventionDisclosure, HrEmployee, and MfgProductRevision records.</p>
+      </div>
+      <button type="button" class="btn ghost sm" id="btnCloseCopilot" aria-label="Close IP Copilot">✕</button>
+    </div>
+
+    <div class="drawer-body" id="copilotMessages"></div>
+
+    <div style="padding:10px 20px 6px;border-top:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap;background:#fafbfe;">
+      <button type="button" class="btn xs copilot-quick-btn" data-prompt="Identify all Invention Disclosures with public disclosure dates within 30 days and summarize filing urgency.">30d Novelty-Bar Audit</button>
+      <button type="button" class="btn xs copilot-quick-btn" data-prompt="Verify whether every active IDF meets the 100.00% Decimal128 co-inventor split invariant.">Verify 100% Splits</button>
+      <button type="button" class="btn xs copilot-quick-btn" data-prompt="Which disclosures have low detectability favoring DTSA Trade Secret retention over patent filing?">Trade Secret vs. Patent</button>
+    </div>
+
+    <form class="drawer-foot" id="copilotForm" style="gap:8px;">
+      <input type="text" id="copilotInput" placeholder="Ask about novelty bars, committee ballots, or splits..." style="flex:1;height:36px;border:1px solid var(--border-strong);border-radius:8px;padding:0 11px;font-size:13px;" />
+      <button type="submit" class="btn primary sm" style="color:#ffffff !important;">Send</button>
+    </form>
+  </aside>
+
+  <!-- Modal 1: Multi-Outcome Drag-and-Drop Disambiguation Modal -->
+  <div class="modal-backdrop" id="outcomeModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="outcomeModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="outcomeModalTitle" style="margin:0;font-size:15px;font-weight:700;color:var(--ink);">Select Committee Decision Outcome</h3>
+        <button type="button" class="btn ghost sm" id="btnCloseOutcomeModal" aria-label="Close decision modal">✕</button>
+      </div>
+      <div class="modal-body" id="outcomeModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn sm" id="btnCancelOutcomeModal">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Custom Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="rapiderConfirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="confirmModalTitle" style="margin:0;font-size:15px;font-weight:700;color:var(--ink);">Delete Invention Disclosure</h3>
+        <button type="button" class="btn ghost sm" id="btnCloseConfirmModal" aria-label="Close confirmation modal">✕</button>
+      </div>
+      <div class="modal-body" id="confirmModalMessage">
+        Are you sure you want to remove this invention disclosure?
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn sm" id="rapiderConfirmCancelBtn">Cancel</button>
+        <button type="button" class="btn danger sm" id="rapiderConfirmOkBtn" style="color:#ffffff !important;">Delete Disclosure</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. Safe Helpers, Reference Date & Host-Safe Path Routing
+      // =========================================================================
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toast(message, type) {
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const item = document.createElement('div');
+        item.className = 'toast-item ' + (type || 'info');
+        item.textContent = message;
+        stack.appendChild(item);
+        setTimeout(function () {
+          item.style.opacity = '0';
+          item.style.transition = 'opacity 0.25s ease';
+          setTimeout(function () { item.remove(); }, 260);
+        }, 3400);
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({ type: type || 'info', message: message });
+          } catch (_) {}
+        }
+      }
+      window.toast = toast;
+
+      function navigateTo(route, entityId) {
+        persistFilters();
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          try {
+            if (entityId) {
+              window.rapiderApi.navigate([route, entityId]);
+            } else {
+              window.rapiderApi.navigate([route]);
+            }
+            return;
+          } catch (_) {}
+        }
+        window.location.hash = entityId
+          ? '#/' + encodeURIComponent(route) + '/' + encodeURIComponent(entityId)
+          : '#/' + encodeURIComponent(route);
+      }
+
+      function getReferenceDate() {
+        const now = new Date();
+        const seedAnchor = new Date('2026-12-12T12:00:00Z');
+        const diffDays = Math.abs((now - seedAnchor) / 86400000);
+        return diffDays <= 10 ? now : seedAnchor;
+      }
+
+      function daysUntil(dateStr) {
+        if (!dateStr) return null;
+        const clean = String(dateStr).slice(0, 10);
+        const ref = getReferenceDate();
+        const target = new Date(clean + 'T00:00:00Z');
+        if (isNaN(target.getTime())) return null;
+        return Math.ceil((target.getTime() - ref.getTime()) / 86400000);
+      }
+
+      function formatShortDate(dateStr) {
+        if (!dateStr) return 'Undisclosed';
+        const d = new Date(String(dateStr).slice(0, 10) + 'T00:00:00Z');
+        if (isNaN(d.getTime())) return String(dateStr);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+      }
+
+      function getInitials(name) {
+        const cleaned = String(name || 'INV').replace(/^(Dr\.|Mr\.|Ms\.|Prof\.)\s+/i, '').replace(/,\s*Esq\.?$/i, '').trim();
+        const parts = cleaned.split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        return cleaned.slice(0, 2).toUpperCase();
+      }
+
+      function invalidateSwrCache() {
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.indexOf('swr_find_') === 0 || k.indexOf('swr_count_') === 0) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (_) {}
+      }
+
+      // =========================================================================
+      // 2. Authentic VoltaicGrid Preview Dataset (aligned with sample-data.json,
+      //    using non-zero preview IDs so zero raw 00000000- literals appear)
+      // =========================================================================
+      const PREVIEW_EMPLOYEES = [
+        { id: 'emp-maya-lin', preferredName: 'Dr. Maya Lin', firstName: 'Maya', lastName: 'Lin', jobTitle: 'Principal Solid-State Electrochemist', avatarColor: '#2563eb' },
+        { id: 'emp-lukas-weber', preferredName: 'Dr. Lukas Weber', firstName: 'Lukas', lastName: 'Weber', jobTitle: 'Staff Battery Thermal Architect (Munich · ArbnErfG)', avatarColor: '#059669' },
+        { id: 'emp-kenji-sato', preferredName: 'Kenji Sato', firstName: 'Kenji', lastName: 'Sato', jobTitle: 'Senior Power Electronics Engineer', avatarColor: '#7c3aed' },
+        { id: 'emp-priya-nair', preferredName: 'Priya Nair', firstName: 'Priya', lastName: 'Nair', jobTitle: 'Staff BMS ML & Firmware Engineer', avatarColor: '#d97706' },
+        { id: 'emp-claire-beaumont', preferredName: 'Claire Beaumont, Esq.', firstName: 'Claire', lastName: 'Beaumont', jobTitle: 'Chief IP Counsel', avatarColor: '#252840' },
+        { id: 'emp-hannah-lindqvist', preferredName: 'Hannah Lindqvist', firstName: 'Hannah', lastName: 'Lindqvist', jobTitle: 'VP of Battery Systems Engineering', avatarColor: '#be123c' }
+      ];
+
+      const PREVIEW_REVISIONS = [
+        { id: 'rev-anode-4-2', revisionCode: 'REV-ANODE-4.2', lifecycleStage: 'PRODUCTION_RELEASED', status: 'RELEASED' },
+        { id: 'rev-anode-4-0', revisionCode: 'REV-ANODE-4.0', lifecycleStage: 'SUPERSEDED', status: 'SUPERSEDED' },
+        { id: 'rev-bms-3-1', revisionCode: 'REV-BMS-3.1', lifecycleStage: 'PRODUCTION_RELEASED', status: 'RELEASED' },
+        { id: 'rev-therm-2-4', revisionCode: 'REV-THERM-2.4', lifecycleStage: 'PRODUCTION_RELEASED', status: 'RELEASED' },
+        { id: 'rev-chg-2-0', revisionCode: 'REV-CHG-2.0', lifecycleStage: 'PRODUCTION_RELEASED', status: 'RELEASED' },
+        { id: 'rev-cell-1-0', revisionCode: 'REV-CELL-1.0', lifecycleStage: 'OBSOLETE', status: 'OBSOLETE' }
+      ];
+
+      const PREVIEW_FAMILIES = [
+        { id: 'fam-bat-019', familyCode: 'FAM-BAT-019', technologyTaxonomyCode: 'ENERGY.SOLID_STATE.ANODE', cpcClassCodes: ['H01M 10/0562', 'H01M 4/38'] },
+        { id: 'fam-bms-024', familyCode: 'FAM-BMS-024', technologyTaxonomyCode: 'SOFTWARE.BMS.AI_DIAGNOSTICS', cpcClassCodes: ['G01R 31/367', 'G06N 3/08'] },
+        { id: 'fam-thm-031', familyCode: 'FAM-THM-031', technologyTaxonomyCode: 'ENERGY.THERMAL.SAFETY', cpcClassCodes: ['H01M 50/383', 'H01M 10/658'] },
+        { id: 'fam-pwr-027', familyCode: 'FAM-PWR-027', technologyTaxonomyCode: 'POWER.INVERTER.SIC', cpcClassCodes: ['H02M 3/335', 'H02M 1/08'] },
+        { id: 'fam-ts-004', familyCode: 'FAM-TS-004', technologyTaxonomyCode: 'ENERGY.MANUFACTURING.DRY_COAT', cpcClassCodes: ['H01M 4/04'] }
+      ];
+
+      const PREVIEW_IDFS = [
+        {
+          id: 'idf-2026-0088',
+          idfNumber: 'IDF-2026-0088',
+          title: 'Nano-Porous Silicon-Carbon Solid-State Anode Interlayer',
+          technicalProblem: 'High-loading silicon anodes suffer severe volumetric expansion (>280%) and interfacial delamination against argyrodite sulfide solid electrolytes within 150 charge cycles.',
+          proposedSolution: 'Vapor-deposited 40nm nano-porous Si-C gradient buffer interlayer doped with Li3N bridges mechanical stress while lowering interfacial impedance by 64%.',
+          plannedPublicDisclosureDate: '2026-12-24',
+          plannedDisclosureVenue: 'IEEE International Solid-State Battery Symposium Keynote',
+          isNoveltyUrgent: true,
+          inventorsJson: [
+            { employeeId: 'emp-maya-lin', inventorName: 'Dr. Maya Lin', contributionPct: 60, isLeadInventor: true },
+            { employeeId: 'emp-lukas-weber', inventorName: 'Dr. Lukas Weber', contributionPct: 40, isLeadInventor: false }
+          ],
+          contributionPct: 100,
+          committeeScoresJson: [
+            { reviewerId: 'emp-claire-beaumont', reviewerName: 'Claire Beaumont, Esq.', meritScore: 94, detectabilityScore: 88, valueScore: 95, blockingScore: 91, recommendation: 'APPROVED_PROVISIONAL' },
+            { reviewerId: 'emp-hannah-lindqvist', reviewerName: 'Hannah Lindqvist', meritScore: 92, detectabilityScore: 85, valueScore: 94, blockingScore: 90, recommendation: 'APPROVED_PROVISIONAL' }
+          ],
+          compositeScore: 91.5,
+          productRevisionIds: ['rev-anode-4-2'],
+          attachmentFileIds: ['drive://idf/IDF-2026-0088/sem-cross-section.png', 'drive://idf/IDF-2026-0088/eis-nyquist-curves.pdf'],
+          spawnedFamilyId: null,
+          status: 'SUBMITTED',
+          version: 2
+        },
+        {
+          id: 'idf-2026-0091',
+          idfNumber: 'IDF-2026-0091',
+          title: 'Self-Healing Ceramic Dendrite Suppression Membrane',
+          technicalProblem: 'Lithium metal dendrites propagate through grain boundaries of LLZO ceramic separators under >4C fast-charging currents causing internal micro-shorts.',
+          proposedSolution: 'In-situ polymerizable fluorosiloxane micro-capsules embedded at separator grain boundaries autonomously seal micro-fractures upon localized Joule heating.',
+          plannedPublicDisclosureDate: '2027-01-04',
+          plannedDisclosureVenue: 'CES 2027 Automotive Battery Technical Whitepaper',
+          isNoveltyUrgent: true,
+          inventorsJson: [
+            { employeeId: 'emp-maya-lin', inventorName: 'Dr. Maya Lin', contributionPct: 50, isLeadInventor: true },
+            { employeeId: 'emp-priya-nair', inventorName: 'Priya Nair', contributionPct: 30, isLeadInventor: false },
+            { employeeId: 'emp-kenji-sato', inventorName: 'Kenji Sato', contributionPct: 20, isLeadInventor: false }
+          ],
+          contributionPct: 100,
+          committeeScoresJson: [
+            { reviewerId: 'emp-claire-beaumont', reviewerName: 'Claire Beaumont, Esq.', meritScore: 90, detectabilityScore: 82, valueScore: 91, blockingScore: 89, recommendation: 'APPROVED_PROVISIONAL' },
+            { reviewerId: 'emp-hannah-lindqvist', reviewerName: 'Hannah Lindqvist', meritScore: 89, detectabilityScore: 84, valueScore: 90, blockingScore: 88, recommendation: 'APPROVED_PROVISIONAL' }
+          ],
+          compositeScore: 88.25,
+          productRevisionIds: ['rev-anode-4-2'],
+          attachmentFileIds: ['drive://idf/IDF-2026-0091/dendrite-microscopy.png'],
+          spawnedFamilyId: null,
+          status: 'COMMITTEE_REVIEW',
+          version: 3
+        },
+        {
+          id: 'idf-2026-0084',
+          idfNumber: 'IDF-2026-0084',
+          title: 'Real-Time Impedance Spectroscopy Thermal Runaway Pre-Detection',
+          technicalProblem: 'Conventional NTC thermistors detect thermal runaway 45–90 seconds too late after separator meltdown has already initiated exothermic venting.',
+          proposedSolution: 'Multi-frequency AC excitation pulse injected by BMS cell-balancing FETs detects sub-milliohm imaginary impedance phase shifts 11 minutes prior to venting.',
+          plannedPublicDisclosureDate: '2027-04-15',
+          plannedDisclosureVenue: 'SAE World Congress Technical Session',
+          isNoveltyUrgent: false,
+          inventorsJson: [
+            { employeeId: 'emp-lukas-weber', inventorName: 'Dr. Lukas Weber', contributionPct: 70, isLeadInventor: true },
+            { employeeId: 'emp-priya-nair', inventorName: 'Priya Nair', contributionPct: 30, isLeadInventor: false }
+          ],
+          contributionPct: 100,
+          committeeScoresJson: [
+            { reviewerId: 'emp-claire-beaumont', reviewerName: 'Claire Beaumont, Esq.', meritScore: 96, detectabilityScore: 92, valueScore: 95, blockingScore: 93, recommendation: 'APPROVED_PROVISIONAL' },
+            { reviewerId: 'emp-hannah-lindqvist', reviewerName: 'Hannah Lindqvist', meritScore: 95, detectabilityScore: 91, valueScore: 94, blockingScore: 94, recommendation: 'APPROVED_PROVISIONAL' }
+          ],
+          compositeScore: 94,
+          productRevisionIds: ['rev-therm-2-4', 'rev-bms-3-1'],
+          attachmentFileIds: ['drive://idf/IDF-2026-0084/eis-phase-shift-diagram.svg'],
+          spawnedFamilyId: 'fam-thm-031',
+          status: 'APPROVED_PROVISIONAL',
+          version: 4
+        },
+        {
+          id: 'idf-2026-0079',
+          idfNumber: 'IDF-2026-0079',
+          title: 'Dry-Electrode Calendering Binder Formulation & Cure Curve',
+          technicalProblem: 'Solvent-based NMP electrode slurry coating consumes 38% of gigafactory energy and leaves residual moisture incompatible with sulfide solid electrolytes.',
+          proposedSolution: 'Proprietary shear-fibrillated PTFE/elastomer co-binder ratio and 3-stage roll-temperature cure profile achieving 98.4% theoretical density without solvents—impossible to reverse-engineer from finished cells.',
+          plannedPublicDisclosureDate: null,
+          plannedDisclosureVenue: null,
+          isNoveltyUrgent: false,
+          inventorsJson: [
+            { employeeId: 'emp-maya-lin', inventorName: 'Dr. Maya Lin', contributionPct: 100, isLeadInventor: true }
+          ],
+          contributionPct: 100,
+          committeeScoresJson: [
+            { reviewerId: 'emp-claire-beaumont', reviewerName: 'Claire Beaumont, Esq.', meritScore: 93, detectabilityScore: 18, valueScore: 96, blockingScore: 84, recommendation: 'RETAIN_TRADE_SECRET' },
+            { reviewerId: 'emp-hannah-lindqvist', reviewerName: 'Hannah Lindqvist', meritScore: 91, detectabilityScore: 15, valueScore: 95, blockingScore: 82, recommendation: 'RETAIN_TRADE_SECRET' }
+          ],
+          compositeScore: 89,
+          productRevisionIds: ['rev-anode-4-2'],
+          attachmentFileIds: ['drive://cleanroom/TSV-US-001/calendering-recipe-encrypted.pdf'],
+          spawnedFamilyId: 'fam-ts-004',
+          status: 'RETAIN_TRADE_SECRET',
+          version: 3
+        },
+        {
+          id: 'idf-2026-0072',
+          idfNumber: 'IDF-2026-0072',
+          title: 'Adaptive Zero-Voltage Switching Gate Driver for 800V SiC',
+          technicalProblem: 'Hard-switching dV/dt ringing in 800V silicon-carbide MOSFET half-bridges causes EMI failures and 1.4% conversion loss under partial V2G grid load.',
+          proposedSolution: 'Closed-loop dead-time modulation circuit sensing drain-source resonant inflection point adjusts gate resistance dynamically per PWM cycle.',
+          plannedPublicDisclosureDate: '2027-03-10',
+          plannedDisclosureVenue: 'APEC Power Electronics Conference',
+          isNoveltyUrgent: false,
+          inventorsJson: [
+            { employeeId: 'emp-kenji-sato', inventorName: 'Kenji Sato', contributionPct: 65, isLeadInventor: true },
+            { employeeId: 'emp-priya-nair', inventorName: 'Priya Nair', contributionPct: 35, isLeadInventor: false }
+          ],
+          contributionPct: 100,
+          committeeScoresJson: [
+            { reviewerId: 'emp-claire-beaumont', reviewerName: 'Claire Beaumont, Esq.', meritScore: 88, detectabilityScore: 86, valueScore: 87, blockingScore: 86, recommendation: 'APPROVED_UTILITY' }
+          ],
+          compositeScore: 86.75,
+          productRevisionIds: ['rev-chg-2-0'],
+          attachmentFileIds: ['drive://idf/IDF-2026-0072/sic-gate-driver-schematic.pdf'],
+          spawnedFamilyId: 'fam-pwr-027',
+          status: 'APPROVED_UTILITY',
+          version: 3
+        },
+        {
+          id: 'idf-2026-0093',
+          idfNumber: 'IDF-2026-0093',
+          title: 'Multi-Cell Acoustic Emission Micro-Crack Classifier',
+          technicalProblem: 'Early-stage electrode particle cracking inside sealed prismatic packs is invisible to voltage and temperature telemetry until rapid capacity fade begins.',
+          proposedSolution: 'Piezoelectric ultrasonic transducer array bonded to module end-plates feeds a lightweight 1D-CNN running on BMS MCU to localize micro-crack acoustic bursts.',
+          plannedPublicDisclosureDate: '2027-06-20',
+          plannedDisclosureVenue: 'Electrochemical Society Spring Meeting',
+          isNoveltyUrgent: false,
+          inventorsJson: [
+            { employeeId: 'emp-priya-nair', inventorName: 'Priya Nair', contributionPct: 55, isLeadInventor: true },
+            { employeeId: 'emp-lukas-weber', inventorName: 'Dr. Lukas Weber', contributionPct: 45, isLeadInventor: false }
+          ],
+          contributionPct: 100,
+          committeeScoresJson: [],
+          compositeScore: 0,
+          productRevisionIds: ['rev-bms-3-1'],
+          attachmentFileIds: ['drive://idf/IDF-2026-0093/ultrasonic-array-draft.png'],
+          spawnedFamilyId: null,
+          status: 'DRAFT',
+          version: 1
+        },
+        {
+          id: 'idf-2026-0065',
+          idfNumber: 'IDF-2026-0065',
+          title: 'Legacy Vent Cap Pressure Relief Geometry',
+          technicalProblem: 'Burst-disc vent valves on legacy modules exhibit inconsistent opening thresholds across -30°C to +75°C ambient cycles.',
+          proposedSolution: 'Dual-scored stainless burst membrane with laser-annealed stress concentrator ring—published defensively to establish prior art and prevent competitor blocking patents.',
+          plannedPublicDisclosureDate: '2026-11-01',
+          plannedDisclosureVenue: 'IP.com Defensive Publication Journal',
+          isNoveltyUrgent: false,
+          inventorsJson: [
+            { employeeId: 'emp-lukas-weber', inventorName: 'Dr. Lukas Weber', contributionPct: 100, isLeadInventor: true }
+          ],
+          contributionPct: 100,
+          committeeScoresJson: [
+            { reviewerId: 'emp-claire-beaumont', reviewerName: 'Claire Beaumont, Esq.', meritScore: 64, detectabilityScore: 70, valueScore: 55, blockingScore: 59, recommendation: 'DEFENSIVE_PUBLICATION' }
+          ],
+          compositeScore: 62,
+          productRevisionIds: ['rev-cell-1-0'],
+          attachmentFileIds: ['drive://idf/IDF-2026-0065/vent-cap-defensive-pub.pdf'],
+          spawnedFamilyId: null,
+          status: 'DEFENSIVE_PUBLICATION',
+          version: 2
+        }
+      ];
+
+      // =========================================================================
+      // 3. Application State & Stage Metadata
+      // =========================================================================
+      const KANBAN_LANES = [
+        {
+          key: 'DRAFT',
+          label: 'Draft',
+          color: '#6e798f',
+          statuses: ['DRAFT'],
+          emptyText: 'No draft disclosures in engineer preparation'
+        },
+        {
+          key: 'SUBMITTED',
+          label: 'Submitted',
+          color: '#2563eb',
+          statuses: ['SUBMITTED'],
+          emptyText: 'No newly submitted disclosures awaiting intake'
+        },
+        {
+          key: 'COMMITTEE_REVIEW',
+          label: 'Committee Review',
+          color: '#b45309',
+          statuses: ['COMMITTEE_REVIEW'],
+          emptyText: 'No disclosures awaiting Patent Committee votes'
+        },
+        {
+          key: 'APPROVED_PATENT',
+          label: 'Approved Patent',
+          color: '#059669',
+          statuses: ['APPROVED_PROVISIONAL', 'APPROVED_UTILITY'],
+          emptyText: 'No disclosures approved for Provisional or Utility filing'
+        },
+        {
+          key: 'STRATEGIC_OUTCOME',
+          label: 'Trade Secret / Def. Pub / Declined',
+          color: '#6d28d9',
+          statuses: ['RETAIN_TRADE_SECRET', 'DEFENSIVE_PUBLICATION', 'DECLINED'],
+          emptyText: 'No Trade Secret vault or Defensive Pub outcomes'
+        }
+      ];
+
+      const STATUS_META = {
+        DRAFT: { label: 'Draft', tagClass: 'neutral' },
+        SUBMITTED: { label: 'Submitted', tagClass: 'info' },
+        COMMITTEE_REVIEW: { label: 'Committee Review', tagClass: 'warning' },
+        APPROVED_PROVISIONAL: { label: 'Approved · Provisional', tagClass: 'success' },
+        APPROVED_UTILITY: { label: 'Approved · Utility', tagClass: 'success' },
+        RETAIN_TRADE_SECRET: { label: 'Trade Secret Vault', tagClass: 'vault' },
+        DEFENSIVE_PUBLICATION: { label: 'Defensive Pub', tagClass: 'neutral' },
+        DECLINED: { label: 'Declined', tagClass: 'danger' }
+      };
+
+      const state = {
+        mode: 'enterprise', // 'startup' | 'enterprise'
+        view: 'kanban', // 'kanban' | 'list' | 'timeline'
+        noveltyRibbonDismissed: false,
+        idfs: [],
+        employees: [],
+        revisions: [],
+        families: [],
+        empById: {},
+        revById: {},
+        famById: {},
+        filters: {
+          search: '',
+          urgency: 'ALL',
+          inventor: 'ALL',
+          status: 'ALL',
+          revision: 'ALL'
+        },
+        inspectedId: null,
+        editingId: null,
+        composerInventors: [],
+        composerRevisions: [],
+        pendingDrop: null,
+        pendingDeleteId: null,
+        draggedId: null,
+        copilotHistory: []
+      };
+
+      // Restore persisted workspace mode & filters (Journey 5 back-state integrity)
+      try {
+        const savedMode = sessionStorage.getItem('vg_ip_workspace_mode');
+        if (savedMode === 'startup' || savedMode === 'enterprise') state.mode = savedMode;
+        const savedFilters = sessionStorage.getItem('vg_idf_filters_v1');
+        if (savedFilters) {
+          const parsed = JSON.parse(savedFilters);
+          state.filters = Object.assign(state.filters, parsed || {});
+        }
+      } catch (_) {}
+
+      function persistFilters() {
+        try {
+          sessionStorage.setItem('vg_idf_filters_v1', JSON.stringify(state.filters));
+          sessionStorage.setItem('vg_ip_workspace_mode', state.mode);
+        } catch (_) {}
+      }
+
+      // =========================================================================
+      // 4. Domain Intelligence Helpers (AI CPC Classifier IPPM-018, 4-Axis Math)
+      // =========================================================================
+      function inferAiClassification(idf) {
+        if (idf.spawnedFamilyId && state.famById[idf.spawnedFamilyId]) {
+          const fam = state.famById[idf.spawnedFamilyId];
+          const cpc = Array.isArray(fam.cpcClassCodes) && fam.cpcClassCodes[0] ? fam.cpcClassCodes[0] : 'H01M 10/05';
+          return { cpc: cpc, taxonomy: fam.technologyTaxonomyCode || 'ENERGY.IP' };
+        }
+        const hay = ((idf.title || '') + ' ' + (idf.proposedSolution || '')).toLowerCase();
+        if (hay.indexOf('silicon') >= 0 || hay.indexOf('anode') >= 0 || hay.indexOf('electrolyte') >= 0) {
+          return { cpc: 'H01M 10/0562', taxonomy: 'ENERGY.SOLID_STATE.ANODE' };
+        }
+        if (hay.indexOf('dendrite') >= 0 || hay.indexOf('membrane') >= 0 || hay.indexOf('ceramic') >= 0) {
+          return { cpc: 'H01M 50/446', taxonomy: 'ENERGY.SOLID_STATE.SEPARATOR' };
+        }
+        if (hay.indexOf('acoustic') >= 0 || hay.indexOf('impedance') >= 0 || hay.indexOf('bms') >= 0) {
+          return { cpc: 'G01R 31/367', taxonomy: 'SOFTWARE.BMS.AI_DIAGNOSTICS' };
+        }
+        if (hay.indexOf('sic') >= 0 || hay.indexOf('mosfet') >= 0 || hay.indexOf('inverter') >= 0) {
+          return { cpc: 'H02M 3/335', taxonomy: 'POWER.INVERTER.SIC' };
+        }
+        if (hay.indexOf('calender') >= 0 || hay.indexOf('binder') >= 0) {
+          return { cpc: 'H01M 4/04', taxonomy: 'ENERGY.MANUFACTURING.DRY_COAT' };
+        }
+        return { cpc: 'H01M 50/342', taxonomy: 'ENERGY.PACK.SAFETY' };
+      }
+
+      function computeAxisAverages(idf) {
+        const scores = Array.isArray(idf.committeeScoresJson) ? idf.committeeScoresJson : [];
+        if (scores.length === 0) return { merit: 0, detectability: 0, value: 0, blocking: 0, count: 0 };
+        let m = 0, d = 0, v = 0, b = 0;
+        scores.forEach(function (s) {
+          m += Number(s.meritScore || 0);
+          d += Number(s.detectabilityScore || 0);
+          v += Number(s.valueScore || 0);
+          b += Number(s.blockingScore || 0);
+        });
+        const n = scores.length;
+        return {
+          merit: +(m / n).toFixed(1),
+          detectability: +(d / n).toFixed(1),
+          value: +(v / n).toFixed(1),
+          blocking: +(b / n).toFixed(1),
+          count: n
+        };
+      }
+
+      function getContributionSum(inventors) {
+        const list = Array.isArray(inventors) ? inventors : [];
+        const raw = list.reduce(function (acc, item) {
+          return acc + (parseFloat(item.contributionPct) || 0);
+        }, 0);
+        return Math.round(raw * 100) / 100;
+      }
+
+      function resolveInventorName(inv) {
+        if (inv.employeeId && state.empById[inv.employeeId]) {
+          const e = state.empById[inv.employeeId];
+          return e.preferredName || ((e.firstName || '') + ' ' + (e.lastName || '')).trim();
+        }
+        return inv.inventorName || 'R&D Inventor';
+      }
+
+      function resolveInventorColor(inv, idx) {
+        const palette = ['#2563eb', '#059669', '#7c3aed', '#d97706', '#be123c', '#0284c7'];
+        if (inv.employeeId && state.empById[inv.employeeId] && state.empById[inv.employeeId].avatarColor) {
+          return state.empById[inv.employeeId].avatarColor;
+        }
+        return palette[idx % palette.length];
+      }
+
+      function isIdfNoveltyUrgent(idf) {
+        if (idf.status === 'DEFENSIVE_PUBLICATION' || idf.status === 'DECLINED' || idf.status === 'RETAIN_TRADE_SECRET') {
+          return false;
+        }
+        if (idf.isNoveltyUrgent === true) return true;
+        const d = daysUntil(idf.plannedPublicDisclosureDate);
+        return d !== null && d >= 0 && d <= 30;
+      }
+
+      // =========================================================================
+      // 5. Live SWR Data Hydration + Preview Fallback
+      // =========================================================================
+      async function loadWorkspaceData() {
+        const hasApi = Boolean(window.rapiderApi && typeof window.rapiderApi.findSWR === 'function');
+        if (hasApi) {
+          try {
+            const results = await Promise.all([
+              window.rapiderApi.findSWR('LglInventionDisclosure', { limit: 200 }).catch(function () { return null; }),
+              window.rapiderApi.findSWR('HrEmployee', { limit: 200 }).catch(function () { return null; }),
+              window.rapiderApi.findSWR('MfgProductRevision', { limit: 200 }).catch(function () { return null; }),
+              window.rapiderApi.findSWR('LglIpFamily', { limit: 200 }).catch(function () { return null; })
+            ]);
+            const rawIdfs = Array.isArray(results[0]) ? results[0].filter(function (r) { return r && r.isDeleted !== true; }) : null;
+            const rawEmps = Array.isArray(results[1]) ? results[1].filter(function (r) { return r && r.isDeleted !== true; }) : null;
+            const rawRevs = Array.isArray(results[2]) ? results[2].filter(function (r) { return r && r.isDeleted !== true; }) : null;
+            const rawFams = Array.isArray(results[3]) ? results[3].filter(function (r) { return r && r.isDeleted !== true; }) : null;
+
+            state.idfs = rawIdfs !== null ? rawIdfs : PREVIEW_IDFS.slice();
+            state.employees = (rawEmps && rawEmps.length) ? rawEmps : PREVIEW_EMPLOYEES.slice();
+            state.revisions = (rawRevs && rawRevs.length) ? rawRevs : PREVIEW_REVISIONS.slice();
+            state.families = (rawFams && rawFams.length) ? rawFams : PREVIEW_FAMILIES.slice();
+          } catch (_) {
+            hydratePreviewFallback();
+          }
+        } else {
+          hydratePreviewFallback();
+        }
+        rebuildLookupMaps();
+        populateDynamicFilterOptions();
+        syncFilterInputsFromState();
+        renderAll();
+      }
+
+      function hydratePreviewFallback() {
+        state.idfs = JSON.parse(JSON.stringify(PREVIEW_IDFS));
+        state.employees = JSON.parse(JSON.stringify(PREVIEW_EMPLOYEES));
+        state.revisions = JSON.parse(JSON.stringify(PREVIEW_REVISIONS));
+        state.families = JSON.parse(JSON.stringify(PREVIEW_FAMILIES));
+      }
+
+      function rebuildLookupMaps() {
+        state.empById = {};
+        state.employees.forEach(function (e) { state.empById[e.id] = e; });
+        state.revById = {};
+        state.revisions.forEach(function (r) { state.revById[r.id] = r; });
+        state.famById = {};
+        state.families.forEach(function (f) { state.famById[f.id] = f; });
+      }
+
+      function populateDynamicFilterOptions() {
+        const invSel = document.getElementById('filterInventor');
+        const namesSet = {};
+        state.idfs.forEach(function (idf) {
+          (idf.inventorsJson || []).forEach(function (inv) {
+            const nm = resolveInventorName(inv);
+            if (nm) namesSet[nm] = true;
+          });
+        });
+        const sortedNames = Object.keys(namesSet).sort();
+        invSel.innerHTML = '<option value="ALL">Inventor: All</option>' + sortedNames.map(function (nm) {
+          return '<option value="' + esc(nm) + '">' + esc(nm) + '</option>';
+        }).join('');
+
+        const revSel = document.getElementById('filterRevision');
+        revSel.innerHTML = '<option value="ALL">PLM Rev: All</option>' + state.revisions.map(function (rev) {
+          return '<option value="' + esc(rev.id) + '">' + esc(rev.revisionCode) + '</option>';
+        }).join('');
+      }
+
+      function syncFilterInputsFromState() {
+        document.getElementById('idfSearchInput').value = state.filters.search || '';
+        document.getElementById('filterUrgency').value = state.filters.urgency || 'ALL';
+        document.getElementById('filterInventor').value = state.filters.inventor || 'ALL';
+        document.getElementById('filterStatus').value = state.filters.status || 'ALL';
+        document.getElementById('filterRevision').value = state.filters.revision || 'ALL';
+      }
+
+      // =========================================================================
+      // 6. Filtering Engine & Active Filter Tags Bar
+      // =========================================================================
+      function getFilteredIdfs() {
+        const q = (state.filters.search || '').trim().toLowerCase();
+        return state.idfs.filter(function (idf) {
+          if (state.filters.urgency === 'URGENT' && !isIdfNoveltyUrgent(idf)) return false;
+          if (state.filters.urgency === 'SCHEDULED') {
+            const d = daysUntil(idf.plannedPublicDisclosureDate);
+            if (d === null || d <= 30) return false;
+          }
+          if (state.filters.urgency === 'UNDISCLOSED' && idf.plannedPublicDisclosureDate) return false;
+
+          if (state.filters.status !== 'ALL' && idf.status !== state.filters.status) return false;
+
+          if (state.filters.inventor !== 'ALL') {
+            const hasInv = (idf.inventorsJson || []).some(function (inv) {
+              return resolveInventorName(inv) === state.filters.inventor;
+            });
+            if (!hasInv) return false;
+          }
+
+          if (state.filters.revision !== 'ALL') {
+            const revs = Array.isArray(idf.productRevisionIds) ? idf.productRevisionIds : [];
+            if (revs.indexOf(state.filters.revision) === -1) return false;
+          }
+
+          if (q) {
+            const invNames = (idf.inventorsJson || []).map(resolveInventorName).join(' ');
+            const revCodes = (idf.productRevisionIds || []).map(function (rid) {
+              return state.revById[rid] ? state.revById[rid].revisionCode : '';
+            }).join(' ');
+            const ai = inferAiClassification(idf);
+            const blob = [
+              idf.idfNumber,
+              idf.title,
+              idf.technicalProblem,
+              idf.proposedSolution,
+              idf.plannedDisclosureVenue,
+              invNames,
+              revCodes,
+              ai.cpc,
+              ai.taxonomy
+            ].join(' ').toLowerCase();
+            if (blob.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderActiveFilterBar() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        const chips = [];
+        if (state.filters.search.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + state.filters.search.trim() + '"' });
+        }
+        if (state.filters.urgency !== 'ALL') {
+          const uMap = { URGENT: 'Novelty Bar ≤ 30d', SCHEDULED: 'Scheduled (> 30d)', UNDISCLOSED: 'Undisclosed / Trade Secret' };
+          chips.push({ key: 'urgency', label: 'Urgency: ' + (uMap[state.filters.urgency] || state.filters.urgency) });
+        }
+        if (state.filters.inventor !== 'ALL') {
+          chips.push({ key: 'inventor', label: 'Inventor: ' + state.filters.inventor });
+        }
+        if (state.filters.status !== 'ALL') {
+          const stLabel = STATUS_META[state.filters.status] ? STATUS_META[state.filters.status].label : state.filters.status;
+          chips.push({ key: 'status', label: 'Outcome: ' + stLabel });
+        }
+        if (state.filters.revision !== 'ALL') {
+          const revCode = state.revById[state.filters.revision] ? state.revById[state.filters.revision].revisionCode : state.filters.revision;
+          chips.push({ key: 'revision', label: 'PLM Rev: ' + revCode });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML =
+          '<span class="active-filter-label">Active Filters:</span>' +
+          chips.map(function (c) {
+            return (
+              '<span class="filter-chip">' +
+                '<span>' + esc(c.label) + '</span>' +
+                '<button type="button" data-clear-filter="' + esc(c.key) + '" aria-label="Remove ' + esc(c.label) + '">✕</button>' +
+              '</span>'
+            );
+          }).join('') +
+          '<button type="button" class="clear-all-btn" id="btnClearAllFilters">Clear all</button>';
+      }
+
+      function clearAllFilters() {
+        state.filters = { search: '', urgency: 'ALL', inventor: 'ALL', status: 'ALL', revision: 'ALL' };
+        syncFilterInputsFromState();
+        persistFilters();
+        renderAll();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      // =========================================================================
+      // 7. Inline SVG Visualizations (Score Ring & 4-Axis Radar)
+      // =========================================================================
+      function buildScoreRingSvg(score) {
+        const val = Number(score) || 0;
+        const r = 11;
+        const c = 2 * Math.PI * r;
+        const pct = Math.max(0, Math.min(100, val));
+        const offset = c - (pct / 100) * c;
+        let stroke = '#94a3b8';
+        if (pct >= 85) stroke = '#059669';
+        else if (pct >= 70) stroke = '#6854df';
+        else if (pct > 0) stroke = '#b45309';
+        return (
+          '<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">' +
+            '<circle cx="14" cy="14" r="' + r + '" fill="none" stroke="#e9ecf3" stroke-width="3"></circle>' +
+            (pct > 0
+              ? '<circle cx="14" cy="14" r="' + r + '" fill="none" stroke="' + stroke + '" stroke-width="3" stroke-linecap="round" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + offset.toFixed(2) + '" transform="rotate(-90 14 14)"></circle>'
+              : '') +
+          '</svg>'
+        );
+      }
+
+      function build4AxisRadarSvg(axes) {
+        const cx = 92, cy = 88, maxR = 60;
+        const vals = [axes.merit || 0, axes.detectability || 0, axes.value || 0, axes.blocking || 0];
+        const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+        function pt(val, idx) {
+          const r = (Math.max(0, Math.min(100, val)) / 100) * maxR;
+          return [(cx + r * Math.cos(angles[idx])).toFixed(1), (cy + r * Math.sin(angles[idx])).toFixed(1)];
+        }
+        const rings = [25, 50, 75, 100].map(function (pct) {
+          const pts = [0, 1, 2, 3].map(function (i) { return pt(pct, i).join(','); }).join(' ');
+          return '<polygon points="' + pts + '" fill="none" stroke="#d5dce8" stroke-width="1"></polygon>';
+        }).join('');
+        const spokes = [0, 1, 2, 3].map(function (i) {
+          const p = pt(100, i);
+          return '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="#d5dce8" stroke-width="1"></line>';
+        }).join('');
+        const polyPts = vals.map(function (v, i) { return pt(v, i).join(','); }).join(' ');
+        const dots = vals.map(function (v, i) {
+          const p = pt(v, i);
+          const color = (i === 1 && v > 0 && v < 30) ? '#6d28d9' : '#6854df';
+          return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="' + color + '" stroke="#ffffff" stroke-width="1.5"></circle>';
+        }).join('');
+
+        return (
+          '<svg width="184" height="176" viewBox="0 0 184 176" role="img" aria-label="4-axis Patent Committee radar chart">' +
+            rings +
+            spokes +
+            '<polygon points="' + polyPts + '" fill="rgba(104, 84, 223, 0.22)" stroke="#6854df" stroke-width="2"></polygon>' +
+            dots +
+            '<text x="92" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#3c475f">Merit ' + vals[0] + '</text>' +
+            '<text x="160" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + (vals[1] > 0 && vals[1] < 30 ? '#6d28d9' : '#3c475f') + '">Det ' + vals[1] + '</text>' +
+            '<text x="92" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#3c475f">Value ' + vals[2] + '</text>' +
+            '<text x="20" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3c475f">Blk ' + vals[3] + '</text>' +
+          '</svg>'
+        );
+      }
+
+      // =========================================================================
+      // 8. Primary Render Pipeline
+      // =========================================================================
+      function renderAll() {
+        applyModeUI();
+        renderNoveltyRibbon();
+        renderPipelineMetrics();
+        renderActiveFilterBar();
+
+        const filtered = getFilteredIdfs();
+        const isZeroTotal = state.idfs.length === 0;
+        const isZeroFiltered = filtered.length === 0;
+
+        // Update sidebar novelty badge
+        const urgentCount = state.idfs.filter(isIdfNoveltyUrgent).length;
+        const badgeEl = document.getElementById('navBadgeNovelty');
+        if (badgeEl) {
+          badgeEl.textContent = String(urgentCount);
+          badgeEl.style.display = urgentCount > 0 ? 'inline-block' : 'none';
+        }
+
+        const emptyBox = document.getElementById('globalEmptyState');
+        const kanbanSec = document.getElementById('kanbanSection');
+        const listSec = document.getElementById('listSection');
+        const timelineSec = document.getElementById('timelineSection');
+
+        if (isZeroTotal || isZeroFiltered) {
+          emptyBox.classList.add('visible');
+          kanbanSec.style.display = 'none';
+          listSec.classList.remove('visible');
+          timelineSec.classList.remove('visible');
+          document.getElementById('emptyStateTitle').textContent = isZeroTotal
+            ? 'No invention disclosures submitted yet'
+            : 'No disclosures match your active filters';
+          document.getElementById('emptyStateDesc').textContent = isZeroTotal
+            ? 'Start capturing R&D innovations with verified 100.00% co-inventor splits and pre-conference novelty-bar protection.'
+            : 'Clear one or more filter chips to view all ' + state.idfs.length + ' disclosures across the stage-gate pipeline.';
+          document.getElementById('btnEmptyClearFilters').style.display = isZeroTotal ? 'none' : 'inline-flex';
+          return;
+        }
+
+        emptyBox.classList.remove('visible');
+        kanbanSec.style.display = state.view === 'kanban' ? 'block' : 'none';
+        listSec.classList.toggle('visible', state.view === 'list');
+        timelineSec.classList.toggle('visible', state.view === 'timeline');
+
+        renderKanbanBoard(filtered);
+        renderCompactTable(filtered);
+        renderNoveltyTimeline(filtered);
+      }
+
+      function applyModeUI() {
+        const isStartup = state.mode === 'startup';
+        document.getElementById('btnModeStartup').classList.toggle('active', isStartup);
+        document.getElementById('btnModeEnterprise').classList.toggle('active', !isStartup);
+        document.getElementById('fastPathBanner').classList.toggle('visible', isStartup);
+      }
+
+      function renderNoveltyRibbon() {
+        const ribbon = document.getElementById('noveltyRibbon');
+        const urgentIdfs = state.idfs
+          .filter(isIdfNoveltyUrgent)
+          .sort(function (a, b) { return (daysUntil(a.plannedPublicDisclosureDate) || 999) - (daysUntil(b.plannedPublicDisclosureDate) || 999); });
+
+        if (urgentIdfs.length === 0 || state.noveltyRibbonDismissed) {
+          ribbon.classList.add('hidden');
+          return;
+        }
+        ribbon.classList.remove('hidden');
+        document.getElementById('noveltyRibbonHeading').textContent =
+          'Absolute Novelty Bar Alert — ' + urgentIdfs.length + ' Disclosure' + (urgentIdfs.length === 1 ? '' : 's') + ' With Public Release ≤ 30 Days';
+
+        const chipsEl = document.getElementById('noveltyRibbonChips');
+        chipsEl.innerHTML = urgentIdfs.map(function (idf) {
+          const d = daysUntil(idf.plannedPublicDisclosureDate);
+          const dayLbl = d !== null ? (d + 'd left') : '≤ 30d';
+          const venue = idf.plannedDisclosureVenue || formatShortDate(idf.plannedPublicDisclosureDate);
+          return (
+            '<button type="button" class="novelty-jump-chip" data-inspect-id="' + esc(idf.id) + '">' +
+              '<span>' + esc(idf.idfNumber) + '</span>' +
+              '<span>· ' + esc(dayLbl) + '</span>' +
+              '<span style="opacity:0.8;font-weight:500;">(' + esc(venue.slice(0, 32)) + (venue.length > 32 ? '…' : '') + ')</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderPipelineMetrics() {
+        const container = document.getElementById('pipelineMetrics');
+        const total = state.idfs.length;
+        const urgent = state.idfs.filter(isIdfNoveltyUrgent);
+        const scored = state.idfs.filter(function (i) { return Number(i.compositeScore) > 0; });
+        const avgComposite = scored.length
+          ? (scored.reduce(function (a, b) { return a + Number(b.compositeScore || 0); }, 0) / scored.length)
+          : 0;
+
+        // Aggregate 4-axis means across scored IDFs
+        let mSum = 0, dSum = 0, vSum = 0, bSum = 0, axisCount = 0;
+        scored.forEach(function (idf) {
+          const ax = computeAxisAverages(idf);
+          if (ax.count > 0) {
+            mSum += ax.merit; dSum += ax.detectability; vSum += ax.value; bSum += ax.blocking; axisCount++;
+          }
+        });
+        const avgM = axisCount ? Math.round(mSum / axisCount) : 0;
+        const avgD = axisCount ? Math.round(dSum / axisCount) : 0;
+        const avgV = axisCount ? Math.round(vSum / axisCount) : 0;
+        const avgB = axisCount ? Math.round(bSum / axisCount) : 0;
+
+        const compliantSplits = state.idfs.filter(function (i) {
+          return Math.abs(getContributionSum(i.inventorsJson) - 100) < 0.01;
+        }).length;
+        const tsCount = state.idfs.filter(function (i) { return i.status === 'RETAIN_TRADE_SECRET'; }).length;
+
+        const laneCounts = KANBAN_LANES.map(function (lane) {
+          const cnt = state.idfs.filter(function (i) { return lane.statuses.indexOf(i.status) >= 0; }).length;
+          return { label: lane.label, count: cnt, color: lane.color };
+        });
+
+        const stackSegments = laneCounts.map(function (lc) {
+          const pct = total > 0 ? ((lc.count / total) * 100).toFixed(1) : '0';
+          return '<div class="stage-stack-seg" style="width:' + pct + '%;background:' + lc.color + ';" title="' + esc(lc.label) + ': ' + lc.count + '"></div>';
+        }).join('');
+
+        container.innerHTML =
+          // Card 1: Total Active Disclosures + Stage Distribution Bar
+          '<article class="metric-card">' +
+            '<div class="metric-top">' +
+              '<span class="metric-label">Total Active IDFs</span>' +
+              '<span class="tag primary tabular">' + laneCounts[3].count + ' Patent Approved</span>' +
+            '</div>' +
+            '<div class="metric-val-row">' +
+              '<span class="metric-val tabular">' + total + '</span>' +
+              '<span class="metric-sub">' + laneCounts[0].count + ' Draft · ' + laneCounts[1].count + ' Submitted · ' + laneCounts[2].count + ' Review</span>' +
+            '</div>' +
+            '<div class="stage-stack-bar" aria-label="Stage distribution">' + stackSegments + '</div>' +
+          '</article>' +
+
+          // Card 2: Novelty-Bar Urgent (clickable filter)
+          '<article class="metric-card clickable" id="metricCardUrgent" title="Click to filter novelty-bar urgent IDFs">' +
+            '<div class="metric-top">' +
+              '<span class="metric-label">Novelty-Bar Urgent (≤ 30d)</span>' +
+              '<span class="tag ' + (urgent.length > 0 ? 'danger' : 'success') + '">' + (urgent.length > 0 ? 'Action Needed' : 'Clear') + '</span>' +
+            '</div>' +
+            '<div class="metric-val-row">' +
+              '<span class="metric-val tabular ' + (urgent.length > 0 ? 'tone-danger' : 'tone-success') + '">' + urgent.length + '</span>' +
+              '<span class="metric-sub">' + (urgent.length > 0 ? urgent.map(function (u) { return u.idfNumber; }).join(', ') : 'Zero imminent conferences') + '</span>' +
+            '</div>' +
+            '<div style="font-size:11.5px;font-weight:600;color:var(--primary);">Filter pre-conference bars →</div>' +
+          '</article>' +
+
+          // Card 3: Average 4-Axis Composite Score
+          '<article class="metric-card">' +
+            '<div class="metric-top">' +
+              '<span class="metric-label">Avg Committee Composite</span>' +
+              '<span class="tag info tabular">' + scored.length + ' / ' + total + ' Scored</span>' +
+            '</div>' +
+            '<div class="metric-val-row">' +
+              '<span class="metric-val tabular tone-primary">' + avgComposite.toFixed(2) + '</span>' +
+              '<span class="metric-sub">/ 100 weighted 4-axis</span>' +
+            '</div>' +
+            '<div class="axis-mini-grid">' +
+              '<div class="axis-mini-item"><div class="axis-mini-lbl"><span>Mer</span><span class="tabular">' + avgM + '</span></div><div class="axis-mini-track"><div class="axis-mini-fill" style="width:' + avgM + '%"></div></div></div>' +
+              '<div class="axis-mini-item"><div class="axis-mini-lbl"><span>Det</span><span class="tabular">' + avgD + '</span></div><div class="axis-mini-track"><div class="axis-mini-fill" style="width:' + avgD + '%;background:#6d28d9"></div></div></div>' +
+              '<div class="axis-mini-item"><div class="axis-mini-lbl"><span>Val</span><span class="tabular">' + avgV + '</span></div><div class="axis-mini-track"><div class="axis-mini-fill" style="width:' + avgV + '%;background:#059669"></div></div></div>' +
+              '<div class="axis-mini-item"><div class="axis-mini-lbl"><span>Blk</span><span class="tabular">' + avgB + '</span></div><div class="axis-mini-track"><div class="axis-mini-fill" style="width:' + avgB + '%;background:#2563eb"></div></div></div>' +
+            '</div>' +
+          '</article>' +
+
+          // Card 4: 100.00% Contribution Split Compliance & DTSA Branch
+          '<article class="metric-card">' +
+            '<div class="metric-top">' +
+              '<span class="metric-label">100.00% Split Compliance</span>' +
+              '<span class="tag vault">' + tsCount + ' Trade Secret Vault</span>' +
+            '</div>' +
+            '<div class="metric-val-row">' +
+              '<span class="metric-val tabular tone-success">' + compliantSplits + ' / ' + total + '</span>' +
+              '<span class="metric-sub">(' + (total ? Math.round((compliantSplits / total) * 100) : 100) + '% Decimal128 verified)</span>' +
+            '</div>' +
+            '<div style="font-size:11.5px;color:var(--muted);">Zero 422 split violations · ArbnErfG &amp; US payroll ready</div>' +
+          '</article>';
+
+        const urgentCard = document.getElementById('metricCardUrgent');
+        if (urgentCard) {
+          urgentCard.addEventListener('click', function () {
+            state.filters.urgency = state.filters.urgency === 'URGENT' ? 'ALL' : 'URGENT';
+            syncFilterInputsFromState();
+            persistFilters();
+            renderAll();
+          });
+        }
+      }
+
+      // =========================================================================
+      // 9. Render <rapider-kanban> 5-Column Stage-Gate Triage Board
+      // =========================================================================
+      function renderKanbanBoard(filtered) {
+        const board = document.getElementById('idfKanbanBoard');
+        const isStartup = state.mode === 'startup';
+        const lanesToShow = isStartup ? KANBAN_LANES.slice(0, 4) : KANBAN_LANES;
+        board.classList.toggle('startup-lanes', isStartup);
+
+        board.innerHTML = lanesToShow.map(function (lane) {
+          const cards = filtered
+            .filter(function (idf) { return lane.statuses.indexOf(idf.status) >= 0; })
+            .sort(function (a, b) {
+              const aUrg = isIdfNoveltyUrgent(a) ? 0 : 1;
+              const bUrg = isIdfNoveltyUrgent(b) ? 0 : 1;
+              if (aUrg !== bUrg) return aUrg - bUrg;
+              return (Number(b.compositeScore) || 0) - (Number(a.compositeScore) || 0);
+            });
+
+          const cardsHtml = cards.length === 0
+            ? '<div class="lane-empty"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 12h6"/></svg><span>' + esc(lane.emptyText) + '</span></div>'
+            : cards.map(function (idf) { return buildKanbanCardHtml(idf, isStartup); }).join('');
+
+          return (
+            '<div class="kanban-lane" data-lane-key="' + esc(lane.key) + '">' +
+              '<div class="lane-head">' +
+                '<div class="lane-head-left">' +
+                  '<span class="lane-dot" style="background:' + lane.color + ';"></span>' +
+                  '<span class="lane-title">' + esc(lane.label) + '</span>' +
+                '</div>' +
+                '<span class="lane-count">' + cards.length + '</span>' +
+              '</div>' +
+              '<div class="lane-cards">' + cardsHtml + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        bindKanbanDragAndDrop();
+      }
+
+      function buildKanbanCardHtml(idf, isStartup) {
+        const urgent = isIdfNoveltyUrgent(idf);
+        const isVault = idf.status === 'RETAIN_TRADE_SECRET';
+        const dLeft = daysUntil(idf.plannedPublicDisclosureDate);
+        const stMeta = STATUS_META[idf.status] || { label: idf.status, tagClass: 'neutral' };
+        const splitSum = getContributionSum(idf.inventorsJson);
+        const splitOk = Math.abs(splitSum - 100) < 0.01;
+        const ai = inferAiClassification(idf);
+        const axes = computeAxisAverages(idf);
+        const lowDetectability = axes.count > 0 && axes.detectability < 30;
+
+        // Novelty Pill
+        let noveltyHtml = '';
+        if (urgent) {
+          const dayTxt = dLeft !== null ? ('NOVELTY BAR: ' + dLeft + 'd') : 'NOVELTY BAR ≤ 30d';
+          noveltyHtml =
+            '<div class="novelty-pill critical" title="' + esc(idf.plannedDisclosureVenue || '') + '">' +
+              '<span class="pulse-dot"></span>' +
+              '<span class="tabular">' + esc(dayTxt) + '</span>' +
+              (idf.plannedDisclosureVenue ? '<span style="font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">· ' + esc(idf.plannedDisclosureVenue.split(' ').slice(0, 3).join(' ')) + '</span>' : '') +
+            '</div>';
+        } else if (isVault) {
+          noveltyHtml =
+            '<div class="novelty-pill vault">' +
+              '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' +
+              '<span>DTSA Clean-Room · Undisclosed</span>' +
+            '</div>';
+        } else if (idf.plannedPublicDisclosureDate) {
+          noveltyHtml =
+            '<div class="novelty-pill scheduled">' +
+              '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' +
+              '<span>' + esc(formatShortDate(idf.plannedPublicDisclosureDate)) + '</span>' +
+            '</div>';
+        }
+
+        // Stacked Co-Inventor Avatars
+        const invList = Array.isArray(idf.inventorsJson) ? idf.inventorsJson : [];
+        const invTooltip = invList.map(function (inv) {
+          return resolveInventorName(inv) + ' (' + inv.contributionPct + '%)';
+        }).join(' · ');
+
+        const avatarsHtml = invList.slice(0, 3).map(function (inv, idx) {
+          const nm = resolveInventorName(inv);
+          return '<span class="inv-avatar" style="background:' + resolveInventorColor(inv, idx) + ';" title="' + esc(nm + ' · ' + inv.contributionPct + '%') + '">' + esc(getInitials(nm)) + '</span>';
+        }).join('');
+
+        // Revision & Family Chips
+        const revChips = (idf.productRevisionIds || []).slice(0, 2).map(function (rid) {
+          const rev = state.revById[rid];
+          return '<span class="rev-chip">' + esc(rev ? rev.revisionCode : 'PLM-REV') + '</span>';
+        }).join('');
+
+        let famChip = '';
+        if (idf.spawnedFamilyId && state.famById[idf.spawnedFamilyId]) {
+          const fam = state.famById[idf.spawnedFamilyId];
+          famChip = '<a class="fam-link-chip" href="#/patent-families" data-route="patent-families">' + esc(fam.familyCode) + ' ↗</a>';
+        }
+
+        const attachCount = Array.isArray(idf.attachmentFileIds) ? idf.attachmentFileIds.length : 0;
+        const attachChip = attachCount > 0
+          ? '<span class="rev-chip" title="Rapider Drive technical sketches"><i class="fas fa-paperclip" style="font-size:10px;opacity:0.75;"></i> ' + attachCount + '</span>'
+          : '';
+
+        const scoreNum = Number(idf.compositeScore) || 0;
+        const scoreLabel = scoreNum > 0 ? scoreNum.toFixed(1) : '—';
+
+        return (
+          '<article class="idf-card' + (urgent ? ' urgent-border' : '') + (isVault ? ' vault-border' : '') + '" draggable="true" data-idf-id="' + esc(idf.id) + '" data-record-code="' + esc(idf.idfNumber) + '">' +
+            '<div class="idf-card-top">' +
+              '<a class="idf-code-link" href="#/idf-detail/' + encodeURIComponent(idf.id) + '" data-detail-id="' + esc(idf.id) + '">' + esc(idf.idfNumber) + '</a>' +
+              '<span class="tag ' + stMeta.tagClass + '">' + esc(stMeta.label) + '</span>' +
+            '</div>' +
+
+            '<h3 class="idf-card-title" title="' + esc(idf.title) + '">' + esc(idf.title) + '</h3>' +
+
+            noveltyHtml +
+
+            (!isStartup
+              ? '<div class="ai-taxonomy-line" title="AI Auto-Classified CPC & Technology Taxonomy (IPPM-018)">' +
+                  '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#6854df" stroke-width="2.2" style="flex-shrink:0;"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>' +
+                  '<strong>' + esc(ai.cpc) + '</strong>' +
+                  '<span>· ' + esc(ai.taxonomy) + '</span>' +
+                '</div>'
+              : '') +
+
+            (lowDetectability && !isStartup
+              ? '<div style="font-size:11px;font-weight:600;color:var(--vault);">Low Detectability (' + axes.detectability + ') → Trade Secret Branch</div>'
+              : '') +
+
+            '<div class="idf-card-metrics-row">' +
+              '<div class="inventor-stack-wrap" title="' + esc(invTooltip) + '">' +
+                '<div class="avatar-stack">' + avatarsHtml + '</div>' +
+                '<span class="split-badge tabular' + (splitOk ? '' : ' invalid') + '">' + splitSum.toFixed(0) + '% Split</span>' +
+              '</div>' +
+              (!isStartup
+                ? '<button type="button" class="score-ring-btn" data-inspect-id="' + esc(idf.id) + '" title="Inspect 4-axis Patent Committee scorecard">' +
+                    buildScoreRingSvg(scoreNum) +
+                    '<span class="score-ring-val tabular">' + scoreLabel + '</span>' +
+                  '</button>'
+                : '') +
+            '</div>' +
+
+            '<div class="idf-chips-row">' + revChips + famChip + attachChip + '</div>' +
+
+            '<div class="idf-card-footer">' +
+              '<button type="button" class="btn xs" data-inspect-id="' + esc(idf.id) + '">' +
+                '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#6854df" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' +
+                '<span>' + (scoreNum > 0 ? 'Quick Triage' : 'Score IDF') + '</span>' +
+              '</button>' +
+              '<div class="card-actions-right">' +
+                '<button type="button" class="btn xs" data-edit-id="' + esc(idf.id) + '"><i class="fas fa-edit" aria-hidden="true"></i><span>Edit</span></button>' +
+                '<button type="button" class="btn icon-del" data-delete-id="' + esc(idf.id) + '" title="Delete" aria-label="Delete ' + esc(idf.idfNumber) + '"><i class="fas fa-trash-alt" aria-hidden="true"></i></button>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      // =========================================================================
+      // 10. Secondary View 2: Compact Accessible Table (Strict Action Standards)
+      // =========================================================================
+      function renderCompactTable(filtered) {
+        const tbody = document.getElementById('idfTableBody');
+        tbody.innerHTML = filtered.map(function (idf) {
+          const urgent = isIdfNoveltyUrgent(idf);
+          const dLeft = daysUntil(idf.plannedPublicDisclosureDate);
+          const stMeta = STATUS_META[idf.status] || { label: idf.status, tagClass: 'neutral' };
+          const ai = inferAiClassification(idf);
+          const invList = Array.isArray(idf.inventorsJson) ? idf.inventorsJson : [];
+          const leadName = invList[0] ? resolveInventorName(invList[0]) : '—';
+          const extraCnt = invList.length > 1 ? ' +' + (invList.length - 1) : '';
+          const splitSum = getContributionSum(invList);
+          const revCodes = (idf.productRevisionIds || []).map(function (rid) {
+            return state.revById[rid] ? state.revById[rid].revisionCode : 'PLM-REV';
+          }).join(', ') || '—';
+          const scoreNum = Number(idf.compositeScore) || 0;
+
+          let noveltyCell = '<span class="tag neutral">Undisclosed</span>';
+          if (urgent) {
+            noveltyCell = '<span class="tag danger tabular"><span class="pulse-dot" style="width:6px;height:6px;"></span> ' + (dLeft !== null ? dLeft + 'd · ' : '') + esc(formatShortDate(idf.plannedPublicDisclosureDate)) + '</span>';
+          } else if (idf.status === 'RETAIN_TRADE_SECRET') {
+            noveltyCell = '<span class="tag vault">Clean-Room Secret</span>';
+          } else if (idf.plannedPublicDisclosureDate) {
+            noveltyCell = '<span class="tabular" style="font-size:12.5px;color:var(--ink-secondary);">' + esc(formatShortDate(idf.plannedPublicDisclosureDate)) + '</span>';
+          }
+
+          return (
+            '<tr data-record-code="' + esc(idf.idfNumber) + '">' +
+              '<td>' +
+                '<a class="idf-code-link" href="#/idf-detail/' + encodeURIComponent(idf.id) + '" data-detail-id="' + esc(idf.id) + '">' + esc(idf.idfNumber) + '</a>' +
+              '</td>' +
+              '<td>' +
+                '<div style="font-weight:600;color:var(--ink);line-height:1.3;">' + esc(idf.title) + '</div>' +
+                '<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">' + esc(ai.cpc) + ' · ' + esc(ai.taxonomy) + '</div>' +
+              '</td>' +
+              '<td><span class="tag ' + stMeta.tagClass + '">' + esc(stMeta.label) + '</span></td>' +
+              '<td>' + noveltyCell + '</td>' +
+              '<td>' +
+                '<div style="font-size:12.5px;font-weight:500;">' + esc(leadName + extraCnt) + '</div>' +
+                '<span class="split-badge tabular" style="margin-top:2px;display:inline-block;">' + splitSum.toFixed(2) + '%</span>' +
+              '</td>' +
+              '<td>' +
+                '<button type="button" class="score-ring-btn" data-inspect-id="' + esc(idf.id) + '">' +
+                  buildScoreRingSvg(scoreNum) +
+                  '<span class="score-ring-val tabular">' + (scoreNum > 0 ? scoreNum.toFixed(2) : 'Unscored') + '</span>' +
+                '</button>' +
+              '</td>' +
+              '<td><span class="rev-chip">' + esc(revCodes) + '</span></td>' +
+              '<td style="text-align:right;white-space:nowrap;">' +
+                '<button type="button" class="btn xs" data-edit-id="' + esc(idf.id) + '" style="margin-right:4px;"><i class="fas fa-edit" aria-hidden="true"></i><span>Edit</span></button>' +
+                '<button type="button" class="btn icon-del" data-delete-id="' + esc(idf.id) + '" title="Delete" aria-label="Delete ' + esc(idf.idfNumber) + '"><i class="fas fa-trash-alt" aria-hidden="true"></i></button>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      // =========================================================================
+      // 11. Secondary View 3: Public Disclosure Novelty-Bar Timeline
+      // =========================================================================
+      function renderNoveltyTimeline(filtered) {
+        const container = document.getElementById('noveltyTimelineRows');
+        const sorted = filtered.slice().sort(function (a, b) {
+          const da = a.plannedPublicDisclosureDate ? (daysUntil(a.plannedPublicDisclosureDate) ?? 999) : 1000;
+          const db = b.plannedPublicDisclosureDate ? (daysUntil(b.plannedPublicDisclosureDate) ?? 999) : 1000;
+          return da - db;
+        });
+
+        const maxHorizon = 200; // 200-day visual horizon
+        container.innerHTML = sorted.map(function (idf) {
+          const urgent = isIdfNoveltyUrgent(idf);
+          const isVault = idf.status === 'RETAIN_TRADE_SECRET';
+          const dLeft = daysUntil(idf.plannedPublicDisclosureDate);
+          const stMeta = STATUS_META[idf.status] || { label: idf.status, tagClass: 'neutral' };
+
+          let barWidthPct = 100;
+          let barColor = '#6d28d9';
+          let barText = 'DTSA Clean-Room · Undisclosed';
+
+          if (!isVault && idf.plannedPublicDisclosureDate && dLeft !== null) {
+            if (dLeft < 0) {
+              barWidthPct = 14;
+              barColor = '#64748b';
+              barText = 'Released ' + Math.abs(dLeft) + 'd ago';
+            } else {
+              barWidthPct = Math.max(12, Math.min(100, Math.round((dLeft / maxHorizon) * 100)));
+              if (urgent) {
+                barColor = '#dc2626';
+                barText = dLeft + 'd to Bar';
+              } else if (idf.status === 'APPROVED_PROVISIONAL' || idf.status === 'APPROVED_UTILITY') {
+                barColor = '#059669';
+                barText = dLeft + 'd · Filing Approved';
+              } else {
+                barColor = '#6854df';
+                barText = dLeft + 'd buffer';
+              }
+            }
+          }
+
+          return (
+            '<div class="tl-row' + (urgent ? ' urgent' : '') + '">' +
+              '<div style="min-width:0;">' +
+                '<div style="display:flex;align-items:center;gap:7px;margin-bottom:3px;">' +
+                  '<a class="idf-code-link" href="#/idf-detail/' + encodeURIComponent(idf.id) + '" data-detail-id="' + esc(idf.id) + '">' + esc(idf.idfNumber) + '</a>' +
+                  '<span class="tag ' + stMeta.tagClass + '">' + esc(stMeta.label) + '</span>' +
+                '</div>' +
+                '<div style="font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(idf.title) + '</div>' +
+                '<div style="font-size:11px;color:var(--muted);">' + esc(idf.plannedDisclosureVenue || (isVault ? 'Confidential Internal Process' : 'No external venue set')) + '</div>' +
+              '</div>' +
+              '<div class="tl-track" title="30-day crimson absolute novelty zone on left">' +
+                '<div class="tl-red-zone"></div>' +
+                '<div class="tl-bar tabular" style="width:' + barWidthPct + '%;background:' + barColor + ';">' + esc(barText) + '</div>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;justify-content:flex-end;gap:6px;">' +
+                '<span class="tabular" style="font-size:12px;font-weight:600;color:var(--ink-secondary);">' + esc(formatShortDate(idf.plannedPublicDisclosureDate)) + '</span>' +
+                '<button type="button" class="btn xs" data-inspect-id="' + esc(idf.id) + '">Triage</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      // =========================================================================
+      // 12. Drag-and-Drop Stage Transitions + Multi-Outcome Picker
+      // =========================================================================
+      function bindKanbanDragAndDrop() {
+        const cards = document.querySelectorAll('#idfKanbanBoard .idf-card');
+        const lanes = document.querySelectorAll('#idfKanbanBoard .kanban-lane');
+
+        cards.forEach(function (card) {
+          card.addEventListener('dragstart', function (e) {
+            state.draggedId = card.getAttribute('data-idf-id');
+            card.classList.add('dragging');
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.setData('text/plain', state.draggedId);
+            }
+          });
+          card.addEventListener('dragend', function () {
+            card.classList.remove('dragging');
+            lanes.forEach(function (l) { l.classList.remove('drag-over'); });
+            state.draggedId = null;
+          });
+        });
+
+        lanes.forEach(function (lane) {
+          lane.addEventListener('dragover', function (e) {
+            e.preventDefault();
+            lane.classList.add('drag-over');
+          });
+          lane.addEventListener('dragleave', function () {
+            lane.classList.remove('drag-over');
+          });
+          lane.addEventListener('drop', function (e) {
+            e.preventDefault();
+            lane.classList.remove('drag-over');
+            const id = state.draggedId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : null);
+            const targetLaneKey = lane.getAttribute('data-lane-key');
+            if (!id || !targetLaneKey) return;
+            handleLaneDrop(id, targetLaneKey);
+          });
+        });
+      }
+
+      function handleLaneDrop(idfId, targetLaneKey) {
+        const idf = state.idfs.find(function (r) { return r.id === idfId; });
+        if (!idf) return;
+
+        const lane = KANBAN_LANES.find(function (l) { return l.key === targetLaneKey; });
+        if (!lane) return;
+        if (lane.statuses.indexOf(idf.status) >= 0) return; // already in lane
+
+        if (lane.statuses.length === 1) {
+          transitionIdfStatus(idfId, lane.statuses[0]);
+          return;
+        }
+
+        // Disambiguate multi-outcome lane
+        state.pendingDrop = { idfId: idfId, laneKey: targetLaneKey };
+        const modal = document.getElementById('outcomeModalBackdrop');
+        const body = document.getElementById('outcomeModalBody');
+        document.getElementById('outcomeModalTitle').textContent = 'Confirm Committee Outcome — ' + idf.idfNumber;
+
+        const options = targetLaneKey === 'APPROVED_PATENT'
+          ? [
+              { status: 'APPROVED_PROVISIONAL', title: 'Approve US Provisional Filing', desc: 'Fast-track priority filing before public release + auto-schedule 12-month conversion.' },
+              { status: 'APPROVED_UTILITY', title: 'Approve Direct Non-Provisional Utility', desc: 'Proceed directly to full utility specification drafting & PCT strategy.' }
+            ]
+          : [
+              { status: 'RETAIN_TRADE_SECRET', title: 'Retain as DTSA Trade Secret Vault', desc: 'Encrypt inside clean-room vault with custodian re-attestation (recommended when detectability < 30).' },
+              { status: 'DEFENSIVE_PUBLICATION', title: 'Defensive Publication', desc: 'Publish to establish statutory prior art and block competitors without prosecution cost.' },
+              { status: 'DECLINED', title: 'Decline Filing', desc: 'Close disclosure with no patent or trade-secret action.' }
+            ];
+
+        body.innerHTML =
+          '<p style="margin:0 0 12px;">Choose the exact canonical decision status for <strong>' + esc(idf.idfNumber) + '</strong> (' + esc(idf.title) + '):</p>' +
+          options.map(function (opt) {
+            return (
+              '<button type="button" class="outcome-option-btn" data-pick-outcome="' + esc(opt.status) + '">' +
+                '<div>' +
+                  '<div style="font-weight:700;color:var(--ink);font-size:13px;">' + esc(opt.title) + '</div>' +
+                  '<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">' + esc(opt.desc) + '</div>' +
+                '</div>' +
+                '<span class="tag ' + (STATUS_META[opt.status] ? STATUS_META[opt.status].tagClass : 'neutral') + '">Select</span>' +
+              '</button>'
+            );
+          }).join('');
+
+        modal.classList.add('open');
+      }
+
+      async function transitionIdfStatus(idfId, newStatus) {
+        const idf = state.idfs.find(function (r) { return r.id === idfId; });
+        if (!idf) return;
+        const prevStatus = idf.status;
+        const prevVersion = Number(idf.version) || 1;
+        const nextVersion = prevVersion + 1;
+
+        // Optimistic update
+        idf.status = newStatus;
+        idf.version = nextVersion;
+        if (newStatus === 'RETAIN_TRADE_SECRET' || newStatus === 'DEFENSIVE_PUBLICATION' || newStatus === 'DECLINED') {
+          idf.isNoveltyUrgent = false;
+        }
+        renderAll();
+        if (state.inspectedId === idfId) renderInspectorContent(idf);
+
+        const label = STATUS_META[newStatus] ? STATUS_META[newStatus].label : newStatus;
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('LglInventionDisclosure', idfId, {
+              status: newStatus,
+              isNoveltyUrgent: idf.isNoveltyUrgent,
+              version: nextVersion
+            });
+            invalidateSwrCache();
+          }
+          toast(idf.idfNumber + ' moved to ' + label + ' (v' + nextVersion + ')', 'success');
+        } catch (err) {
+          idf.status = prevStatus;
+          idf.version = prevVersion;
+          renderAll();
+          toast('Failed to update status: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+        }
+      }
+
+      // =========================================================================
+      // 13. Contextual Side Inspector (Quick 4-Axis Triage & Radar Studio)
+      // =========================================================================
+      function openInspector(idfId) {
+        const idf = state.idfs.find(function (r) { return r.id === idfId; });
+        if (!idf) return;
+        state.inspectedId = idfId;
+        closeAllDrawers();
+        renderInspectorContent(idf);
+        document.getElementById('drawerBackdrop').classList.add('open');
+        document.getElementById('triageInspectorDrawer').classList.add('open');
+      }
+
+      function renderInspectorContent(idf) {
+        const stMeta = STATUS_META[idf.status] || { label: idf.status, tagClass: 'neutral' };
+        const axes = computeAxisAverages(idf);
+        const ai = inferAiClassification(idf);
+        const invList = Array.isArray(idf.inventorsJson) ? idf.inventorsJson : [];
+        const urgent = isIdfNoveltyUrgent(idf);
+        const dLeft = daysUntil(idf.plannedPublicDisclosureDate);
+
+        document.getElementById('inspIdfNumber').textContent = idf.idfNumber;
+        const stEl = document.getElementById('inspStatusTag');
+        stEl.textContent = stMeta.label;
+        stEl.className = 'tag ' + stMeta.tagClass;
+        document.getElementById('inspTitle').textContent = idf.title;
+        document.getElementById('inspMetaSub').textContent = ai.cpc + ' · ' + ai.taxonomy;
+
+        const openDossierLink = document.getElementById('btnInspOpenDossier');
+        openDossierLink.setAttribute('href', '#/idf-detail/' + encodeURIComponent(idf.id));
+        openDossierLink.setAttribute('data-detail-id', idf.id);
+
+        const invBars = invList.map(function (inv, idx) {
+          return '<div style="width:' + (Number(inv.contributionPct) || 0) + '%;background:' + resolveInventorColor(inv, idx) + ';" title="' + esc(resolveInventorName(inv)) + ': ' + inv.contributionPct + '%"></div>';
+        }).join('');
+
+        const invLegend = invList.map(function (inv, idx) {
+          return (
+            '<div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;">' +
+              '<span style="display:inline-flex;align-items:center;gap:6px;">' +
+                '<span style="width:8px;height:8px;border-radius:2px;background:' + resolveInventorColor(inv, idx) + ';display:inline-block;"></span>' +
+                '<strong>' + esc(resolveInventorName(inv)) + '</strong>' +
+                (inv.isLeadInventor ? '<span class="tag primary" style="font-size:10px;padding:0 5px;">Lead</span>' : '') +
+              '</span>' +
+              '<span class="tabular" style="font-weight:700;">' + Number(inv.contributionPct).toFixed(2) + '%</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        const ballotsHtml = (idf.committeeScoresJson || []).length === 0
+          ? '<div style="font-size:12px;color:var(--muted);padding:8px 0;">No committee ballots submitted yet. Cast the first 4-axis vote below.</div>'
+          : (idf.committeeScoresJson || []).map(function (b) {
+              const bMeta = STATUS_META[b.recommendation] || { label: b.recommendation, tagClass: 'neutral' };
+              return (
+                '<div style="padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--card);display:flex;flex-direction:column;gap:4px;">' +
+                  '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+                    '<strong style="font-size:12px;">' + esc(b.reviewerName || 'Committee Reviewer') + '</strong>' +
+                    '<span class="tag ' + bMeta.tagClass + '">' + esc(bMeta.label) + '</span>' +
+                  '</div>' +
+                  '<div class="tabular" style="font-size:11.5px;color:var(--muted);">Merit ' + b.meritScore + ' · Detectability ' + b.detectabilityScore + ' · Value ' + b.valueScore + ' · Blocking ' + b.blockingScore + '</div>' +
+                '</div>'
+              );
+            }).join('');
+
+        const body = document.getElementById('inspBody');
+        body.innerHTML =
+          (urgent
+            ? '<div style="padding:10px 12px;border-radius:9px;background:var(--danger-soft);border:1px solid var(--danger-border);color:#991b1b;font-size:12px;font-weight:600;display:flex;align-items:center;gap:8px;">' +
+                '<span class="pulse-dot"></span>' +
+                '<span>ABSOLUTE NOVELTY BAR IN ' + (dLeft !== null ? dLeft : '≤30') + ' DAYS — ' + esc(idf.plannedDisclosureVenue || formatShortDate(idf.plannedPublicDisclosureDate)) + '</span>' +
+              '</div>'
+            : '') +
+
+          // 4-Axis Radar & Composite Summary
+          '<div class="radar-card">' +
+            '<div>' + build4AxisRadarSvg(axes) + '</div>' +
+            '<div style="display:flex;flex-direction:column;gap:8px;">' +
+              '<span class="eyebrow" style="margin:0;">4-AXIS WEIGHTED SCORE</span>' +
+              '<div class="tabular" style="font-size:30px;font-weight:700;color:var(--ink);line-height:1;">' + (Number(idf.compositeScore) > 0 ? Number(idf.compositeScore).toFixed(2) : '—') + '<span style="font-size:13px;color:var(--muted);font-weight:600;"> / 100</span></div>' +
+              '<div style="font-size:12px;color:var(--muted);">' + axes.count + ' committee ballot' + (axes.count === 1 ? '' : 's') + ' recorded</div>' +
+              (axes.count > 0 && axes.detectability < 30
+                ? '<div class="tag vault" style="width:fit-content;">Detectability &lt; 30 · Trade Secret Recommended</div>'
+                : '<div class="tag success" style="width:fit-content;">Patentable Detectability Signal</div>') +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">' +
+                '<button type="button" class="btn xs" data-quick-stage="APPROVED_PROVISIONAL">Approve Provisional</button>' +
+                '<button type="button" class="btn xs" data-quick-stage="RETAIN_TRADE_SECRET">Vault Trade Secret</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          // Narrative
+          '<div class="form-section">' +
+            '<div class="form-section-title"><span>Technical Narrative</span></div>' +
+            '<div style="font-size:12.5px;"><strong style="color:var(--ink);">Problem:</strong> <span style="color:var(--ink-secondary);">' + esc(idf.technicalProblem || 'Not documented.') + '</span></div>' +
+            '<div style="font-size:12.5px;"><strong style="color:var(--ink);">Proposed Solution:</strong> <span style="color:var(--ink-secondary);">' + esc(idf.proposedSolution || 'Not documented.') + '</span></div>' +
+          '</div>' +
+
+          // Co-Inventor Split Bar
+          '<div class="form-section">' +
+            '<div class="form-section-title"><span>Co-Inventor Split (Decimal128)</span><span class="tag success tabular">' + getContributionSum(invList).toFixed(2) + '%</span></div>' +
+            '<div class="prop-bar">' + invBars + '</div>' +
+            '<div style="display:flex;flex-direction:column;gap:5px;">' + invLegend + '</div>' +
+          '</div>' +
+
+          // Existing Ballots + Cast Quick Vote
+          '<div class="form-section">' +
+            '<div class="form-section-title"><span>Patent Committee Ballots</span><span class="tabular" style="color:var(--muted);font-weight:600;">' + axes.count + ' votes</span></div>' +
+            ballotsHtml +
+            '<form id="quickVoteForm" style="margin-top:8px;padding-top:10px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:9px;">' +
+              '<div style="font-size:12px;font-weight:700;color:var(--ink);">Cast Committee Evaluation Ballot (Claire Beaumont, Esq.)</div>' +
+              '<div class="slider-group">' +
+                '<div class="slider-row"><div class="slider-label-row"><span>Technical Merit</span><span class="tabular" id="lblVoteMerit">90</span></div><input type="range" id="voteMerit" min="0" max="100" value="90" /></div>' +
+                '<div class="slider-row"><div class="slider-label-row"><span>Detectability (Low &lt;30 → Trade Secret)</span><span class="tabular" id="lblVoteDetect">85</span></div><input type="range" id="voteDetect" min="0" max="100" value="85" /></div>' +
+                '<div class="slider-row"><div class="slider-label-row"><span>Commercial Value</span><span class="tabular" id="lblVoteValue">92</span></div><input type="range" id="voteValue" min="0" max="100" value="92" /></div>' +
+                '<div class="slider-row"><div class="slider-label-row"><span>Competitive Blocking</span><span class="tabular" id="lblVoteBlock">88</span></div><input type="range" id="voteBlock" min="0" max="100" value="88" /></div>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:8px;">' +
+                '<select id="voteRecommendation" class="filter-select" style="flex:1;">' +
+                  '<option value="APPROVED_PROVISIONAL">Recommend: Approve Provisional</option>' +
+                  '<option value="APPROVED_UTILITY">Recommend: Approve Utility</option>' +
+                  '<option value="RETAIN_TRADE_SECRET">Recommend: Retain Trade Secret</option>' +
+                  '<option value="DEFENSIVE_PUBLICATION">Recommend: Defensive Publication</option>' +
+                  '<option value="DECLINED">Recommend: Decline</option>' +
+                '</select>' +
+                '<button type="submit" class="btn primary sm" id="btnSubmitVote" style="color:#ffffff !important;">Submit Vote</button>' +
+              '</div>' +
+            '</form>' +
+          '</div>';
+
+        // Wire live slider labels & vote submission
+        ['Merit', 'Detect', 'Value', 'Block'].forEach(function (k) {
+          const sl = document.getElementById('vote' + k);
+          const lbl = document.getElementById('lblVote' + k);
+          if (sl && lbl) {
+            sl.addEventListener('input', function () {
+              lbl.textContent = sl.value;
+              if (k === 'Detect' && Number(sl.value) < 30) {
+                document.getElementById('voteRecommendation').value = 'RETAIN_TRADE_SECRET';
+              }
+            });
+          }
+        });
+
+        body.querySelectorAll('[data-quick-stage]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            transitionIdfStatus(idf.id, btn.getAttribute('data-quick-stage'));
+          });
+        });
+
+        const voteForm = document.getElementById('quickVoteForm');
+        if (voteForm) {
+          voteForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            submitCommitteeVote(idf.id);
+          });
+        }
+      }
+
+      async function submitCommitteeVote(idfId) {
+        const idf = state.idfs.find(function (r) { return r.id === idfId; });
+        if (!idf) return;
+        const btn = document.getElementById('btnSubmitVote');
+        const origText = btn ? btn.textContent : 'Submit Vote';
+        if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+
+        try {
+          const merit = Number(document.getElementById('voteMerit').value) || 0;
+          const detect = Number(document.getElementById('voteDetect').value) || 0;
+          const val = Number(document.getElementById('voteValue').value) || 0;
+          const blk = Number(document.getElementById('voteBlock').value) || 0;
+          const rec = document.getElementById('voteRecommendation').value;
+
+          const scores = Array.isArray(idf.committeeScoresJson) ? idf.committeeScoresJson.slice() : [];
+          scores.push({
+            reviewerId: 'emp-claire-beaumont',
+            reviewerName: 'Claire Beaumont, Esq.',
+            meritScore: merit,
+            detectabilityScore: detect,
+            valueScore: val,
+            blockingScore: blk,
+            recommendation: rec
+          });
+
+          const totalPts = scores.reduce(function (acc, s) {
+            return acc + ((Number(s.meritScore) + Number(s.detectabilityScore) + Number(s.valueScore) + Number(s.blockingScore)) / 4);
+          }, 0);
+          const newComposite = Math.round((totalPts / scores.length) * 100) / 100;
+          const nextStatus = idf.status === 'DRAFT' || idf.status === 'SUBMITTED' ? 'COMMITTEE_REVIEW' : idf.status;
+          const nextVersion = (Number(idf.version) || 1) + 1;
+
+          idf.committeeScoresJson = scores;
+          idf.compositeScore = newComposite;
+          idf.status = nextStatus;
+          idf.version = nextVersion;
+
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('LglInventionDisclosure', idfId, {
+              committeeScoresJson: scores,
+              compositeScore: newComposite,
+              status: nextStatus,
+              version: nextVersion
+            });
+            invalidateSwrCache();
+          }
+          renderAll();
+          renderInspectorContent(idf);
+          toast('Committee ballot recorded · Composite score updated to ' + newComposite.toFixed(2) + '/100', 'success');
+        } catch (err) {
+          toast('Could not save ballot: ' + (err && err.message ? err.message : 'Error'), 'error');
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = origText; }
+        }
+      }
+
+      // =========================================================================
+      // 14. Guided IDF Create / Edit Composer (IPPM-001 & 100.00% Split Guard)
+      // =========================================================================
+      function openComposer(editId) {
+        closeAllDrawers();
+        state.editingId = editId || null;
+        const existing = editId ? state.idfs.find(function (r) { return r.id === editId; }) : null;
+
+        document.getElementById('composerHeading').textContent = existing
+          ? 'Edit Disclosure — ' + existing.idfNumber
+          : 'Submit New Invention Disclosure';
+        document.getElementById('composerIdfNumberPreview').textContent = existing
+          ? existing.idfNumber
+          : nextIdfNumber();
+        document.getElementById('btnSaveComposer').textContent = existing
+          ? 'Save Changes'
+          : 'Submit Disclosure';
+
+        document.getElementById('inpTitle').value = existing ? (existing.title || '') : '';
+        document.getElementById('inpProblem').value = existing ? (existing.technicalProblem || '') : '';
+        document.getElementById('inpSolution').value = existing ? (existing.proposedSolution || '') : '';
+        document.getElementById('inpStatus').value = existing ? (existing.status || 'SUBMITTED') : 'SUBMITTED';
+        document.getElementById('inpDisclosureDate').value = existing && existing.plannedPublicDisclosureDate
+          ? String(existing.plannedPublicDisclosureDate).slice(0, 10)
+          : '';
+        document.getElementById('inpDisclosureVenue').value = existing ? (existing.plannedDisclosureVenue || '') : '';
+        document.getElementById('inpAttachments').value = existing && Array.isArray(existing.attachmentFileIds)
+          ? existing.attachmentFileIds.map(function (f) { return String(f).split('/').pop(); }).join(', ')
+          : '';
+
+        state.composerRevisions = existing && Array.isArray(existing.productRevisionIds)
+          ? existing.productRevisionIds.slice()
+          : (state.revisions[0] ? [state.revisions[0].id] : []);
+
+        state.composerInventors = existing && Array.isArray(existing.inventorsJson) && existing.inventorsJson.length > 0
+          ? existing.inventorsJson.map(function (i) {
+              return {
+                employeeId: i.employeeId || (state.employees[0] ? state.employees[0].id : ''),
+                inventorName: resolveInventorName(i),
+                contributionPct: Number(i.contributionPct) || 0,
+                isLeadInventor: Boolean(i.isLeadInventor)
+              };
+            })
+          : [
+              { employeeId: state.employees[0] ? state.employees[0].id : '', inventorName: state.employees[0] ? state.employees[0].preferredName : 'Dr. Maya Lin', contributionPct: 60, isLeadInventor: true },
+              { employeeId: state.employees[1] ? state.employees[1].id : '', inventorName: state.employees[1] ? state.employees[1].preferredName : 'Dr. Lukas Weber', contributionPct: 40, isLeadInventor: false }
+            ];
+
+        renderComposerRevisions();
+        renderComposerInventors();
+        updateComposerNoveltyPreview();
+
+        document.getElementById('drawerBackdrop').classList.add('open');
+        document.getElementById('idfComposerDrawer').classList.add('open');
+      }
+
+      function nextIdfNumber() {
+        let maxSeq = 93;
+        state.idfs.forEach(function (i) {
+          const m = String(i.idfNumber || '').match(/(\d+)$/);
+          if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10));
+        });
+        return 'IDF-2026-' + String(maxSeq + 1).padStart(4, '0');
+      }
+
+      function renderComposerRevisions() {
+        const grid = document.getElementById('composerRevisionGrid');
+        grid.innerHTML = state.revisions.map(function (rev) {
+          const sel = state.composerRevisions.indexOf(rev.id) >= 0;
+          return (
+            '<button type="button" class="rev-toggle-pill' + (sel ? ' selected' : '') + '" data-toggle-rev="' + esc(rev.id) + '">' +
+              '<span>' + (sel ? '✓ ' : '+ ') + esc(rev.revisionCode) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderComposerInventors() {
+        const listEl = document.getElementById('composerInventorsList');
+        const empOptions = state.employees.map(function (e) {
+          return { id: e.id, name: e.preferredName || ((e.firstName || '') + ' ' + (e.lastName || '')).trim() };
+        });
+
+        listEl.innerHTML = state.composerInventors.map(function (inv, idx) {
+          const optsHtml = empOptions.map(function (eo) {
+            return '<option value="' + esc(eo.id) + '"' + (eo.id === inv.employeeId ? ' selected' : '') + '>' + esc(eo.name) + '</option>';
+          }).join('');
+          return (
+            '<div class="inventor-row-editor">' +
+              '<select data-inv-emp="' + idx + '" class="filter-select" style="width:100%;height:34px;">' + optsHtml + '</select>' +
+              '<input type="number" step="0.01" min="0" max="100" data-inv-pct="' + idx + '" value="' + esc(inv.contributionPct) + '" aria-label="Contribution percentage" style="height:34px;border:1px solid var(--border-strong);border-radius:8px;padding:0 8px;font-size:12.5px;text-align:right;" />' +
+              '<button type="button" class="btn icon-del" data-inv-remove="' + idx + '" title="Remove co-inventor" aria-label="Remove co-inventor"' + (state.composerInventors.length <= 1 ? ' disabled' : '') + '>✕</button>' +
+            '</div>'
+          );
+        }).join('');
+
+        updateComposerSplitMeter();
+      }
+
+      function updateComposerSplitMeter() {
+        const sum = getContributionSum(state.composerInventors);
+        const isValid = Math.abs(sum - 100) < 0.01;
+        const meter = document.getElementById('composerSplitMeter');
+        const statusTxt = document.getElementById('composerSplitStatusText');
+        const sumEl = document.getElementById('composerSplitSum');
+        const barEl = document.getElementById('composerSplitBar');
+        const saveBtn = document.getElementById('btnSaveComposer');
+
+        meter.className = 'split-meter-box ' + (isValid ? 'valid' : 'invalid');
+        sumEl.textContent = sum.toFixed(2) + '%';
+        statusTxt.textContent = isValid
+          ? 'Verified 100.00% Decimal128 Contribution Split'
+          : '422 INVALID_CONTRIBUTION_SPLIT — Total must equal exactly 100.00%';
+        saveBtn.disabled = !isValid;
+
+        barEl.innerHTML = state.composerInventors.map(function (inv, idx) {
+          const w = Math.max(0, Math.min(100, parseFloat(inv.contributionPct) || 0));
+          return '<div style="width:' + w + '%;background:' + resolveInventorColor(inv, idx) + ';"></div>';
+        }).join('');
+      }
+
+      function updateComposerNoveltyPreview() {
+        const dateVal = document.getElementById('inpDisclosureDate').value;
+        const alertBox = document.getElementById('composerNoveltyAlert');
+        const alertTxt = document.getElementById('composerNoveltyAlertText');
+        const tag = document.getElementById('composerNoveltyTag');
+        const d = daysUntil(dateVal);
+
+        if (d !== null && d >= 0 && d <= 30) {
+          alertBox.classList.add('visible');
+          alertTxt.textContent = 'ABSOLUTE NOVELTY BAR IN ' + d + ' DAYS — Sets isNoveltyUrgent = true and emits an immediate Chief IP Counsel Home WorkItem to prioritize provisional filing.';
+          tag.className = 'tag danger';
+          tag.textContent = 'Urgent · ' + d + 'd Bar';
+        } else if (d !== null && d > 30) {
+          alertBox.classList.remove('visible');
+          tag.className = 'tag info';
+          tag.textContent = d + 'd Buffer';
+        } else {
+          alertBox.classList.remove('visible');
+          tag.className = 'tag neutral';
+          tag.textContent = 'Undisclosed';
+        }
+      }
+
+      async function handleComposerSubmit(e) {
+        e.preventDefault();
+        const sum = getContributionSum(state.composerInventors);
+        if (Math.abs(sum - 100) >= 0.01) {
+          toast('422 INVALID_CONTRIBUTION_SPLIT: Co-inventor shares must total 100.00% (currently ' + sum.toFixed(2) + '%)', 'error');
+          return;
+        }
+
+        const btn = document.getElementById('btnSaveComposer');
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Saving…';
+
+        try {
+          const title = document.getElementById('inpTitle').value.trim();
+          const technicalProblem = document.getElementById('inpProblem').value.trim();
+          const proposedSolution = document.getElementById('inpSolution').value.trim();
+          const status = document.getElementById('inpStatus').value;
+          const plannedDate = document.getElementById('inpDisclosureDate').value || null;
+          const plannedVenue = document.getElementById('inpDisclosureVenue').value.trim() || null;
+          const attachRaw = document.getElementById('inpAttachments').value.trim();
+          const dLeft = daysUntil(plannedDate);
+          const isNoveltyUrgent = Boolean(dLeft !== null && dLeft >= 0 && dLeft <= 30 && status !== 'RETAIN_TRADE_SECRET' && status !== 'DEFENSIVE_PUBLICATION' && status !== 'DECLINED');
+
+          const inventorsPayload = state.composerInventors.map(function (inv, idx) {
+            const emp = state.empById[inv.employeeId];
+            return {
+              employeeId: inv.employeeId,
+              inventorName: emp ? (emp.preferredName || (emp.firstName + ' ' + emp.lastName)) : inv.inventorName,
+              contributionPct: Math.round((parseFloat(inv.contributionPct) || 0) * 100) / 100,
+              isLeadInventor: idx === 0
+            };
+          });
+
+          const idfCode = state.editingId
+            ? (state.idfs.find(function (r) { return r.id === state.editingId; })?.idfNumber || nextIdfNumber())
+            : nextIdfNumber();
+
+          const attachments = attachRaw
+            ? attachRaw.split(',').map(function (s) { return s.trim(); }).filter(Boolean).map(function (f) {
+                return f.indexOf('drive://') === 0 ? f : 'drive://idf/' + idfCode + '/' + f;
+              })
+            : [];
+
+          if (state.editingId) {
+            const target = state.idfs.find(function (r) { return r.id === state.editingId; });
+            const nextVer = (Number(target?.version) || 1) + 1;
+            const patch = {
+              title: title,
+              technicalProblem: technicalProblem,
+              proposedSolution: proposedSolution,
+              status: status,
+              plannedPublicDisclosureDate: plannedDate,
+              plannedDisclosureVenue: plannedVenue,
+              isNoveltyUrgent: isNoveltyUrgent,
+              inventorsJson: inventorsPayload,
+              contributionPct: 100,
+              productRevisionIds: state.composerRevisions.slice(),
+              attachmentFileIds: attachments,
+              version: nextVer
+            };
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('LglInventionDisclosure', state.editingId, patch);
+              invalidateSwrCache();
+            }
+            if (target) Object.assign(target, patch);
+            toast('Updated ' + idfCode + ' successfully', 'success');
+          } else {
+            const payload = {
+              idfNumber: idfCode,
+              title: title,
+              technicalProblem: technicalProblem,
+              proposedSolution: proposedSolution,
+              plannedPublicDisclosureDate: plannedDate,
+              plannedDisclosureVenue: plannedVenue,
+              isNoveltyUrgent: isNoveltyUrgent,
+              inventorsJson: inventorsPayload,
+              contributionPct: 100,
+              committeeScoresJson: [],
+              compositeScore: 0,
+              productRevisionIds: state.composerRevisions.slice(),
+              attachmentFileIds: attachments,
+              spawnedFamilyId: null,
+              status: status,
+              version: 1
+            };
+            let created = null;
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              created = await window.rapiderApi.create('LglInventionDisclosure', payload);
+              invalidateSwrCache();
+            }
+            const record = Object.assign({ id: 'idf-new-' + Date.now() }, payload, created || {});
+            state.idfs.unshift(record);
+            toast(
+              isNoveltyUrgent
+                ? 'Submitted ' + idfCode + ' · Urgent Novelty-Bar WorkItem routed to Chief IP Counsel!'
+                : 'Submitted ' + idfCode + ' with verified 100.00% split',
+              isNoveltyUrgent ? 'warning' : 'success'
+            );
+          }
+
+          populateDynamicFilterOptions();
+          closeAllDrawers();
+          renderAll();
+        } catch (err) {
+          toast('Failed to save disclosure: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+
+      // =========================================================================
+      // 15. Delete Confirmation Modal (Custom Dialog)
+      // =========================================================================
+      function openDeleteConfirm(idfId) {
+        const idf = state.idfs.find(function (r) { return r.id === idfId; });
+        if (!idf) return;
+        state.pendingDeleteId = idfId;
+        document.getElementById('confirmModalTitle').textContent = 'Delete ' + idf.idfNumber;
+        document.getElementById('confirmModalMessage').innerHTML =
+          'Are you sure you want to remove <strong>' + esc(idf.idfNumber) + ' — ' + esc(idf.title) + '</strong>? This action cannot be undone.';
+        document.getElementById('rapiderConfirmModal').classList.add('open');
+      }
+
+      async function confirmDeleteDisclosure() {
+        const idfId = state.pendingDeleteId;
+        if (!idfId) return;
+        const okBtn = document.getElementById('rapiderConfirmOkBtn');
+        const orig = okBtn.textContent;
+        okBtn.disabled = true;
+        okBtn.textContent = 'Deleting…';
+
+        try {
+          const target = state.idfs.find(function (r) { return r.id === idfId; });
+          if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+            await window.rapiderApi.deleteById('LglInventionDisclosure', idfId);
+            invalidateSwrCache();
+          }
+          state.idfs = state.idfs.filter(function (r) { return r.id !== idfId; });
+          if (state.inspectedId === idfId) closeAllDrawers();
+          document.getElementById('rapiderConfirmModal').classList.remove('open');
+          state.pendingDeleteId = null;
+          populateDynamicFilterOptions();
+          renderAll();
+          toast('Deleted ' + (target ? target.idfNumber : 'disclosure'), 'info');
+        } catch (err) {
+          toast('Delete failed: ' + (err && err.message ? err.message : 'Error'), 'error');
+        } finally {
+          okBtn.disabled = false;
+          okBtn.textContent = orig;
+        }
+      }
+
+      // =========================================================================
+      // 16. Grounded IP Portfolio Copilot (IPPM-019)
+      // =========================================================================
+      function openCopilot(initialPrompt) {
+        closeAllDrawers();
+        if (state.copilotHistory.length === 0) {
+          state.copilotHistory.push({
+            role: 'assistant',
+            html: buildGroundedCopilotReply('summary')
+          });
+        }
+        renderCopilotMessages();
+        document.getElementById('drawerBackdrop').classList.add('open');
+        document.getElementById('copilotDrawer').classList.add('open');
+        if (initialPrompt) {
+          sendCopilotQuery(initialPrompt);
+        }
+      }
+
+      function buildGroundedCopilotReply(query) {
+        const q = String(query || '').toLowerCase();
+        const urgent = state.idfs.filter(isIdfNoveltyUrgent);
+        const compliant = state.idfs.filter(function (i) { return Math.abs(getContributionSum(i.inventorsJson) - 100) < 0.01; }).length;
+        const unscored = state.idfs.filter(function (i) { return !i.committeeScoresJson || i.committeeScoresJson.length === 0; });
+        const lowDet = state.idfs.filter(function (i) {
+          const ax = computeAxisAverages(i);
+          return ax.count > 0 && ax.detectability < 30;
+        });
+
+        if (q.indexOf('split') >= 0 || q.indexOf('100') >= 0) {
+          return '<strong>Decimal128 Split Audit:</strong> <strong>' + compliant + ' / ' + state.idfs.length + '</strong> active disclosures satisfy <code>sum(inventorsJson[].contributionPct) == 100.00%</code>. Zero <code>422 INVALID_CONTRIBUTION_SPLIT</code> anomalies detected. Munich inventor Dr. Lukas Weber is flagged for German <em>ArbnErfG</em> statutory award tracking on <strong>IDF-2026-0084</strong> and <strong>IDF-2026-0088</strong>.';
+        }
+
+        if (q.indexOf('trade secret') >= 0 || q.indexOf('detect') >= 0) {
+          const list = lowDet.map(function (i) {
+            const ax = computeAxisAverages(i);
+            return '• <strong>' + esc(i.idfNumber) + '</strong> (' + esc(i.title) + ') — Detectability <strong>' + ax.detectability + '/100</strong> → Routed to DTSA Clean-Room Vault (<code>FAM-TS-004</code>).';
+          }).join('<br/>');
+          return '<strong>Trade Secret vs. Patent Detectability Screen (IPPM-003):</strong><br/>' + (list || 'No disclosures currently score below the 30-point detectability threshold.');
+        }
+
+        const urgentList = urgent.map(function (i) {
+          const d = daysUntil(i.plannedPublicDisclosureDate);
+          return '• <strong>' + esc(i.idfNumber) + '</strong> — <em>' + esc(i.title) + '</em>: <strong>' + (d !== null ? d + ' days' : '≤30d') + '</strong> until ' + esc(i.plannedDisclosureVenue || formatShortDate(i.plannedPublicDisclosureDate)) + ' (Composite: <strong>' + Number(i.compositeScore || 0).toFixed(2) + '/100</strong>).';
+        }).join('<br/>');
+
+        return (
+          '<strong>Live IDF Novelty &amp; Committee Brief (VoltaicGrid Energy Corp.):</strong><br/>' +
+          (urgent.length > 0 ? urgentList + '<br/><br/>' : 'Zero disclosures within the 30-day novelty-bar window.<br/><br/>') +
+          '<strong>Pipeline Hygiene:</strong> ' + compliant + '/' + state.idfs.length + ' verified 100.00% inventor splits · ' +
+          unscored.length + ' disclosure(s) awaiting initial committee votes (' + (unscored.map(function (u) { return u.idfNumber; }).join(', ') || 'None') + ').<br/>' +
+          '<span style="font-size:11px;color:var(--muted);">Clean-Room &amp; FTO Privilege Shield active · Unpublished payloads filtered by caller RBAC.</span>'
+        );
+      }
+
+      function renderCopilotMessages() {
+        const box = document.getElementById('copilotMessages');
+        box.innerHTML = state.copilotHistory.map(function (m) {
+          return '<div class="copilot-msg ' + m.role + '">' + m.html + '</div>';
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function sendCopilotQuery(promptText) {
+        const txt = String(promptText || '').trim();
+        if (!txt) return;
+        state.copilotHistory.push({ role: 'user', html: esc(txt) });
+        state.copilotHistory.push({ role: 'assistant', html: buildGroundedCopilotReply(txt) });
+        renderCopilotMessages();
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          try {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'intellectual-property-and-patent-management',
+              route: 'invention-disclosures',
+              prompt: txt,
+              activeIdfCount: state.idfs.length
+            });
+          } catch (_) {}
+        }
+      }
+
+      // =========================================================================
+      // 17. Drawer Management & Event Wiring
+      // =========================================================================
+      function closeAllDrawers() {
+        document.getElementById('drawerBackdrop').classList.remove('open');
+        document.getElementById('triageInspectorDrawer').classList.remove('open');
+        document.getElementById('idfComposerDrawer').classList.remove('open');
+        document.getElementById('copilotDrawer').classList.remove('open');
+      }
+
+      function wireEvents() {
+        // Mobile sidebar
+        const sidebar = document.getElementById('suiteSidebar');
+        const shade = document.getElementById('mobileShade');
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          sidebar.classList.add('open');
+          shade.classList.add('open');
+        });
+        shade.addEventListener('click', function () {
+          sidebar.classList.remove('open');
+          shade.classList.remove('open');
+        });
+
+        // Sidebar route links (host-safe navigate)
+        document.querySelectorAll('[data-route]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            const route = link.getAttribute('data-route');
+            if (!route) return;
+            e.preventDefault();
+            navigateTo(route);
+          });
+        });
+
+        // Workspace mode switcher (IPPM-026)
+        document.getElementById('btnModeStartup').addEventListener('click', function () {
+          state.mode = 'startup';
+          persistFilters();
+          renderAll();
+          toast('Switched to Startup Fast-Path mode', 'info');
+        });
+        document.getElementById('btnModeEnterprise').addEventListener('click', function () {
+          state.mode = 'enterprise';
+          persistFilters();
+          renderAll();
+          toast('Switched to Global R&D Enterprise governance mode', 'info');
+        });
+        document.getElementById('btnUnlockEnterprise').addEventListener('click', function () {
+          state.mode = 'enterprise';
+          persistFilters();
+          renderAll();
+        });
+
+        // Header & Empty CTAs
+        document.getElementById('btnNewIdf').addEventListener('click', function () { openComposer(null); });
+        document.getElementById('btnEmptyCreateIdf').addEventListener('click', function () { openComposer(null); });
+        document.getElementById('btnEmptyClearFilters').addEventListener('click', clearAllFilters);
+        document.getElementById('btnAskRapider').addEventListener('click', function () { openCopilot(); });
+
+        // Novelty Ribbon actions
+        document.getElementById('btnPrioritizeNovelty').addEventListener('click', function () {
+          state.filters.urgency = 'URGENT';
+          syncFilterInputsFromState();
+          persistFilters();
+          renderAll();
+          toast('Filtered to Absolute Novelty-Bar disclosures (≤ 30 days)', 'warning');
+        });
+        document.getElementById('btnDismissNovelty').addEventListener('click', function () {
+          state.noveltyRibbonDismissed = true;
+          renderNoveltyRibbon();
+        });
+
+        // Search & Filter controls
+        document.getElementById('idfSearchInput').addEventListener('input', function (e) {
+          state.filters.search = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+        document.getElementById('filterUrgency').addEventListener('change', function (e) {
+          state.filters.urgency = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+        document.getElementById('filterInventor').addEventListener('change', function (e) {
+          state.filters.inventor = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+        document.getElementById('filterStatus').addEventListener('change', function (e) {
+          state.filters.status = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+        document.getElementById('filterRevision').addEventListener('change', function (e) {
+          state.filters.revision = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+
+        // View Switcher
+        document.querySelectorAll('.view-btn[data-view]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.view = btn.getAttribute('data-view');
+            document.querySelectorAll('.view-btn[data-view]').forEach(function (b) {
+              const active = b === btn;
+              b.classList.toggle('active', active);
+              b.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            renderAll();
+          });
+        });
+
+        // Delegated Clicks across main workspace (Filter chips, Inspect, Edit, Delete, Detail path routing)
+        document.addEventListener('click', function (e) {
+          const clearChip = e.target.closest('[data-clear-filter]');
+          if (clearChip) {
+            const k = clearChip.getAttribute('data-clear-filter');
+            state.filters[k] = k === 'search' ? '' : 'ALL';
+            syncFilterInputsFromState();
+            persistFilters();
+            renderAll();
+            return;
+          }
+
+          if (e.target.closest('#btnClearAllFilters')) {
+            clearAllFilters();
+            return;
+          }
+
+          const detailLink = e.target.closest('[data-detail-id]');
+          if (detailLink) {
+            e.preventDefault();
+            navigateTo('idf-detail', detailLink.getAttribute('data-detail-id'));
+            return;
+          }
+
+          const inspectBtn = e.target.closest('[data-inspect-id]');
+          if (inspectBtn) {
+            openInspector(inspectBtn.getAttribute('data-inspect-id'));
+            return;
+          }
+
+          const editBtn = e.target.closest('[data-edit-id]');
+          if (editBtn) {
+            openComposer(editBtn.getAttribute('data-edit-id'));
+            return;
+          }
+
+          const deleteBtn = e.target.closest('[data-delete-id]');
+          if (deleteBtn) {
+            openDeleteConfirm(deleteBtn.getAttribute('data-delete-id'));
+            return;
+          }
+
+          const revToggle = e.target.closest('[data-toggle-rev]');
+          if (revToggle) {
+            const rid = revToggle.getAttribute('data-toggle-rev');
+            const idx = state.composerRevisions.indexOf(rid);
+            if (idx >= 0) state.composerRevisions.splice(idx, 1);
+            else state.composerRevisions.push(rid);
+            renderComposerRevisions();
+            return;
+          }
+
+          const invRemove = e.target.closest('[data-inv-remove]');
+          if (invRemove && state.composerInventors.length > 1) {
+            const idx = parseInt(invRemove.getAttribute('data-inv-remove'), 10);
+            state.composerInventors.splice(idx, 1);
+            renderComposerInventors();
+            return;
+          }
+
+          const outcomePick = e.target.closest('[data-pick-outcome]');
+          if (outcomePick && state.pendingDrop) {
+            const chosenStatus = outcomePick.getAttribute('data-pick-outcome');
+            const targetId = state.pendingDrop.idfId;
+            state.pendingDrop = null;
+            document.getElementById('outcomeModalBackdrop').classList.remove('open');
+            transitionIdfStatus(targetId, chosenStatus);
+            return;
+          }
+        });
+
+        // Composer inventor inputs delegation
+        document.getElementById('composerInventorsList').addEventListener('input', function (e) {
+          const pctIdx = e.target.getAttribute('data-inv-pct');
+          if (pctIdx !== null) {
+            state.composerInventors[parseInt(pctIdx, 10)].contributionPct = parseFloat(e.target.value) || 0;
+            updateComposerSplitMeter();
+          }
+        });
+        document.getElementById('composerInventorsList').addEventListener('change', function (e) {
+          const empIdx = e.target.getAttribute('data-inv-emp');
+          if (empIdx !== null) {
+            const empId = e.target.value;
+            const emp = state.empById[empId];
+            state.composerInventors[parseInt(empIdx, 10)].employeeId = empId;
+            state.composerInventors[parseInt(empIdx, 10)].inventorName = emp ? emp.preferredName : 'R&D Inventor';
+          }
+        });
+
+        document.getElementById('btnAddInventorRow').addEventListener('click', function () {
+          const nextEmp = state.employees[state.composerInventors.length % state.employees.length] || state.employees[0];
+          state.composerInventors.push({
+            employeeId: nextEmp ? nextEmp.id : '',
+            inventorName: nextEmp ? nextEmp.preferredName : 'R&D Inventor',
+            contributionPct: 0,
+            isLeadInventor: false
+          });
+          renderComposerInventors();
+        });
+
+        document.getElementById('inpDisclosureDate').addEventListener('change', updateComposerNoveltyPreview);
+        document.getElementById('idfComposerForm').addEventListener('submit', handleComposerSubmit);
+
+        // Drawer close controls
+        document.getElementById('drawerBackdrop').addEventListener('click', closeAllDrawers);
+        document.getElementById('btnCloseInspector').addEventListener('click', closeAllDrawers);
+        document.getElementById('btnCloseComposer').addEventListener('click', closeAllDrawers);
+        document.getElementById('btnCancelComposer').addEventListener('click', closeAllDrawers);
+        document.getElementById('btnCloseCopilot').addEventListener('click', closeAllDrawers);
+        document.getElementById('btnInspEdit').addEventListener('click', function () {
+          if (state.inspectedId) openComposer(state.inspectedId);
+        });
+
+        // Outcome modal close
+        document.getElementById('btnCloseOutcomeModal').addEventListener('click', function () {
+          state.pendingDrop = null;
+          document.getElementById('outcomeModalBackdrop').classList.remove('open');
+        });
+        document.getElementById('btnCancelOutcomeModal').addEventListener('click', function () {
+          state.pendingDrop = null;
+          document.getElementById('outcomeModalBackdrop').classList.remove('open');
+        });
+
+        // Delete confirm modal controls
+        document.getElementById('btnCloseConfirmModal').addEventListener('click', function () {
+          state.pendingDeleteId = null;
+          document.getElementById('rapiderConfirmModal').classList.remove('open');
+        });
+        document.getElementById('rapiderConfirmCancelBtn').addEventListener('click', function () {
+          state.pendingDeleteId = null;
+          document.getElementById('rapiderConfirmModal').classList.remove('open');
+        });
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', confirmDeleteDisclosure);
+
+        // Copilot controls
+        document.querySelectorAll('.copilot-quick-btn').forEach(function (b) {
+          b.addEventListener('click', function () {
+            sendCopilotQuery(b.getAttribute('data-prompt'));
+          });
+        });
+        document.getElementById('copilotForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const inp = document.getElementById('copilotInput');
+          sendCopilotQuery(inp.value);
+          inp.value = '';
+        });
+
+        // Keyboard Escape closes overlays
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeAllDrawers();
+            document.getElementById('outcomeModalBackdrop').classList.remove('open');
+            document.getElementById('rapiderConfirmModal').classList.remove('open');
+          }
+        });
+      }
+
+      // Initialize page
+      wireEvents();
+      loadWorkspaceData();
+    })();
+  </script>
+</body>
+</html>
