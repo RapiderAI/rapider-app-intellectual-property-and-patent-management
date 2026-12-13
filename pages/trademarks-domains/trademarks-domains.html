@@ -1,0 +1,4547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trademarks, Designs &amp; Domains — Rapider Intellectual Property &amp; Patent Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5541cc;
+      --primary-soft: #f1eefe;
+      --primary-border: #d9d2fa;
+      --hero-bg: #252840;
+      --hero-surface: #2f3352;
+      --hero-border: rgba(255, 255, 255, 0.12);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --ink: #172137;
+      --ink-secondary: #3c475f;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d5dce8;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --info: #2563eb;
+      --info-soft: #eff6ff;
+      --info-border: #bfdbfe;
+      --vault: #6d28d9;
+      --vault-soft: #f5f3ff;
+      --vault-border: #ddd6fe;
+      --radius-card: 14px;
+      --radius-sm: 8px;
+      --radius-tag: 5px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* 2-Column Editorial Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 14px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-section {
+      margin-bottom: 14px;
+    }
+
+    .nav-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 6px 10px 5px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: background 0.14s ease, color 0.14s ease;
+      margin-bottom: 2px;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.82;
+    }
+
+    .nav-link.active svg {
+      opacity: 1;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .nav-badge.muted {
+      background: var(--canvas);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .entity-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 9px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+    }
+
+    .entity-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .entity-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .entity-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .entity-role {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .mobile-shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.45);
+      z-index: 25;
+    }
+
+    .mobile-shade.open {
+      display: block;
+    }
+
+    /* Main Canvas */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 24px 28px 48px;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .page-head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.18;
+    }
+
+    .page-subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    /* Progressive Disclosure Mode Switcher (IPPM-026) */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-btn.active {
+      background: var(--hero-bg);
+      color: #ffffff;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f9fafc;
+      border-color: #c2ccdc;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover:not(:disabled) {
+      background: #b91c1c;
+      border-color: #b91c1c;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+
+    .btn.ghost:hover:not(:disabled) {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .btn.sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      gap: 5px;
+    }
+
+    .btn.xs {
+      padding: 4px 8px;
+      font-size: 11.5px;
+      gap: 5px;
+      border-radius: 6px;
+    }
+
+    .btn.icon-del {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .btn.icon-del:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    /* Semantic Tags (5px radius, flat hairline borders) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      line-height: 1.45;
+    }
+
+    .tag.primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .tag.success {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .tag.warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .tag.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .tag.info {
+      background: var(--info-soft);
+      color: var(--info);
+      border-color: var(--info-border);
+    }
+
+    .tag.vault {
+      background: var(--vault-soft);
+      color: var(--vault);
+      border-color: var(--vault-border);
+    }
+
+    .tag.neutral {
+      background: var(--canvas);
+      color: var(--ink-secondary);
+      border-color: var(--border);
+    }
+
+    /* Fast-Path Banner (IPPM-026) */
+    .fastpath-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 15px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--ink);
+      font-size: 12.5px;
+      margin-bottom: 16px;
+    }
+
+    .fastpath-banner.visible {
+      display: flex;
+    }
+
+    /* Top Editorial Brand Command Bento (Hero + 3 Supporting KPI Cards) */
+    .brand-hero-strip {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .hero-card {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      right: -28px;
+      top: -28px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(104, 84, 223, 0.34), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.68);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hero-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(110, 231, 183, 0.25);
+    }
+
+    .hero-main-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .hero-figure {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    .hero-caption {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .hero-mix-bar {
+      display: flex;
+      height: 7px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.12);
+      gap: 2px;
+    }
+
+    .hero-mix-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.76);
+      padding-top: 2px;
+    }
+
+    .hero-mix-legend a {
+      color: #c4b5fd;
+      font-weight: 600;
+    }
+
+    .hero-mix-legend a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.14s ease;
+    }
+
+    .kpi-card.clickable {
+      cursor: pointer;
+    }
+
+    .kpi-card.clickable:hover {
+      border-color: var(--primary-border);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    .kpi-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .kpi-icon.primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .kpi-icon.warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .kpi-icon.success {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .kpi-value.accent-primary {
+      color: var(--primary);
+    }
+
+    .kpi-value.accent-warning {
+      color: var(--warning);
+    }
+
+    .kpi-value.accent-success {
+      color: var(--success);
+    }
+
+    .kpi-foot {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* §8/§15 Specimen Compliance Spotlight Ribbon (IPPM-010) */
+    .specimen-spotlight {
+      background: var(--card);
+      border: 1px solid var(--warning-border);
+      border-left: 4px solid #d97706;
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .specimen-spotlight-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .specimen-spotlight-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .specimen-spotlight-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .specimen-spotlight-desc {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Interactive Nice Class (1-45) & Subtype Filter Deck */
+    .filter-deck {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filter-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-and-selects {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0 11px;
+      height: 36px;
+      min-width: 260px;
+      flex: 1;
+      max-width: 400px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--primary);
+      background: var(--card);
+    }
+
+    .search-box svg {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    .filter-select {
+      height: 36px;
+      padding: 0 28px 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .filter-select:focus {
+      border-color: var(--primary);
+    }
+
+    /* Workspace View Switcher */
+    .view-switcher {
+      display: inline-flex;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .view-tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .view-tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    /* Nice International Class Pill Strip */
+    .nice-strip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nice-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nice-strip-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .nice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+
+    .nice-pill:hover {
+      border-color: var(--primary-border);
+      color: var(--ink);
+      background: var(--card);
+    }
+
+    .nice-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .nice-pill .pill-count {
+      font-size: 10.5px;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: rgba(23, 33, 55, 0.07);
+      color: inherit;
+    }
+
+    .nice-pill.active .pill-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Subtype Filter Row */
+    .subtype-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .subtype-pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .subtype-pill:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .subtype-pill.active {
+      background: var(--hero-bg);
+      border-color: var(--hero-bg);
+      color: #ffffff;
+    }
+
+    /* #activeFilterTagsBar (Journey 5 Persistence) */
+    .active-filters-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .active-filters-bar.visible {
+      display: flex;
+    }
+
+    .active-filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .filter-chip button:hover {
+      color: var(--danger);
+    }
+
+    /* ============================================================
+       VIEW 1 (DEFAULT): VISUAL BRAND & MARK SPECIMEN CARD GALLERY
+       ============================================================ */
+    .brand-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .brand-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .brand-card:hover {
+      border-color: var(--primary-border);
+    }
+
+    /* Bespoke Visual Specimen Header Canvas */
+    .specimen-stage {
+      position: relative;
+      height: 156px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .specimen-stage.word-mark {
+      background: linear-gradient(135deg, #1d2138 0%, #2b2f52 60%, #37306b 100%);
+      color: #ffffff;
+    }
+
+    .specimen-stage.logo-mark {
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 55%, #f3f0ff 100%);
+      color: var(--ink);
+    }
+
+    .specimen-stage.design-patent {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #172554 100%);
+      color: #e2e8f0;
+    }
+
+    .specimen-stage.domain-name {
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 55%, #f5f3ff 100%);
+      color: var(--ink);
+    }
+
+    .specimen-stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .specimen-stage.word-mark .stage-badge,
+    .specimen-stage.design-patent .stage-badge {
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .specimen-stage.logo-mark .stage-badge,
+    .specimen-stage.domain-name .stage-badge {
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    .jurisdiction-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(23, 33, 55, 0.72);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .specimen-stage.logo-mark .jurisdiction-pill,
+    .specimen-stage.domain-name .jurisdiction-pill {
+      background: var(--hero-bg);
+      color: #ffffff;
+    }
+
+    .specimen-visual-center {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      padding: 6px 0;
+    }
+
+    .wordmark-display {
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    .wordmark-reg-symbol {
+      font-size: 13px;
+      font-weight: 600;
+      color: #a5b4fc;
+      margin-top: 2px;
+    }
+
+    .domain-address-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 9px 16px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .domain-lock-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+
+    .specimen-stage-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      z-index: 2;
+    }
+
+    .specimen-stage.word-mark .specimen-stage-foot,
+    .specimen-stage.design-patent .specimen-stage-foot {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .specimen-stage.logo-mark .specimen-stage-foot,
+    .specimen-stage.domain-name .specimen-stage-foot {
+      color: var(--muted);
+    }
+
+    /* Card Body */
+    .brand-card-body {
+      padding: 16px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .brand-id-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .asset-code-link {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .asset-code-link:hover {
+      text-decoration: underline;
+    }
+
+    .asset-card-title {
+      margin: 2px 0 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .asset-reg-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Nice Class Badges inside Card */
+    .card-classes-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nice-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      cursor: pointer;
+    }
+
+    .nice-chip:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* §8/§15/§71 Specimen Progress Box inside Card */
+    .specimen-ring-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .specimen-ring-box:hover {
+      border-color: var(--primary-border);
+      background: #f8f7fe;
+    }
+
+    .specimen-ring-svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .specimen-ring-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .specimen-ring-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .specimen-ring-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Metadata 2-col Grid */
+    .card-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+      padding-top: 4px;
+    }
+
+    .meta-kv {
+      min-width: 0;
+    }
+
+    .meta-k {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .meta-v {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Foreign Associate & Watch Footer Strip */
+    .associate-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #fafbfe;
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .associate-info {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .associate-phone {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .brand-card-footer {
+      padding: 11px 18px;
+      border-top: 1px solid var(--border);
+      background: #fbfbfd;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-left-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ============================================================
+       VIEW 2: NICE CLASS x JURISDICTION COVERAGE MATRIX
+       ============================================================ */
+    .matrix-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+    }
+
+    .matrix-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .matrix-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .matrix-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .matrix-grid-wrap {
+      overflow-x: auto;
+    }
+
+    .coverage-matrix {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px;
+      min-width: 720px;
+    }
+
+    .coverage-matrix th {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .coverage-matrix th:first-child {
+      text-align: left;
+      width: 240px;
+    }
+
+    .matrix-class-label {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .matrix-class-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .matrix-class-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .matrix-cell {
+      border-radius: 9px;
+      padding: 10px;
+      text-align: center;
+      vertical-align: middle;
+      border: 1px solid var(--border);
+      background: #fbfbfd;
+      min-width: 112px;
+    }
+
+    .matrix-cell.covered {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+    }
+
+    .matrix-cell.madrid {
+      background: var(--info-soft);
+      border-color: var(--info-border);
+    }
+
+    .matrix-cell.whitespace {
+      background: var(--canvas);
+      border-style: dashed;
+      border-color: var(--border-strong);
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .matrix-asset-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      margin: 2px;
+      cursor: pointer;
+      transition: border-color 0.14s ease;
+    }
+
+    .matrix-asset-pill:hover {
+      border-color: var(--primary);
+    }
+
+    /* ============================================================
+       VIEW 3: §8 / §15 / §71 STATUTORY SPECIMEN TIMELINE
+       ============================================================ */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+    }
+
+    .timeline-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+    }
+
+    .milestone-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .milestone-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .milestone-date-col {
+      width: 96px;
+      flex-shrink: 0;
+      text-align: center;
+      padding: 7px 6px;
+      border-radius: 8px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+    }
+
+    .milestone-date-col.urgent {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .milestone-yr {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .milestone-md {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 44px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    /* ============================================================
+       SLIDE-OVER DRAWERS (SPECIMEN INSPECTOR / COMPOSER / COPILOT)
+       ============================================================ */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.42);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(560px, 100vw);
+      background: var(--card);
+      border-left: 1px solid var(--border);
+      box-shadow: -12px 0 36px rgba(23, 33, 55, 0.14);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-title {
+      margin: 2px 0 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .drawer-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .drawer-body {
+      padding: 18px 22px 24px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .drawer-foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: #fbfbfd;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .drawer-section {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-section-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Specimen Evidence Preview Card in Drawer */
+    .specimen-evidence-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .specimen-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 8px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+    }
+
+    .check-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .check-dot.done {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .check-dot.due {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
+    .check-dot.upcoming {
+      background: var(--canvas);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Forms & Progressive-Enhanced <rapider-phone-input> */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      padding: 8px 10px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .phone-fallback-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .phone-fallback-cc {
+      width: 112px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px;
+      padding: 8px 6px;
+    }
+
+    .phone-fallback-num {
+      flex: 1;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      padding: 8px 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nice-picker-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nice-toggle-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink-secondary);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .nice-toggle-chip.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Copilot Chat Messages */
+    .copilot-shield {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--vault-soft);
+      border: 1px solid var(--vault-border);
+      color: var(--vault);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .chat-bubble {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .chat-bubble.user {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--ink);
+      align-self: flex-end;
+      max-width: 92%;
+    }
+
+    .chat-bubble.ai {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .citation-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-size: 11px;
+      font-weight: 700;
+      margin: 0 2px;
+    }
+
+    /* Custom Confirmation Modal (Zero Native alert/confirm/prompt) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.48);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      width: min(440px, 100%);
+      padding: 22px;
+      box-shadow: 0 20px 44px rgba(23, 33, 55, 0.22);
+    }
+
+    .modal-title {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .modal-msg {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Toast Notification Stack */
+    .toast-stack {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 11px 15px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 10px 26px rgba(23, 33, 55, 0.24);
+      max-width: 390px;
+    }
+
+    .toast-item.success {
+      border-left: 4px solid #10b981;
+    }
+
+    .toast-item.warning {
+      border-left: 4px solid #f59e0b;
+    }
+
+    .toast-item.error {
+      border-left: 4px solid #ef4444;
+    }
+
+    /* Enterprise-only utility for IPPM-026 */
+    body.mode-startup .enterprise-only {
+      display: none !important;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1180px) {
+      .brand-hero-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .timeline-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 244px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .brand-gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .page {
+        padding: 18px 16px 36px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .brand-hero-strip {
+        grid-template-columns: 1fr;
+      }
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <!-- Canonical 3x3 Balanced Legal IP Sidebar -->
+    <aside class="sidebar" id="suiteSidebar" aria-label="IP Portfolio navigation">
+      <div class="brand-header">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <span class="brand-title">Rapider IP &amp; Patents</span>
+          <span class="brand-sub">LGL · VoltaicGrid Corp.</span>
+        </div>
+      </div>
+
+      <nav class="nav-section" aria-label="Overview">
+        <div class="nav-section-label">Overview</div>
+        <a class="nav-link" href="#/ip-dashboard" data-route="ip-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Docket Command</span>
+        </a>
+        <a class="nav-link" href="#/invention-disclosures" data-route="invention-disclosures">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+          <span>Invention Disclosures</span>
+          <span class="nav-badge" title="Urgent novelty-bar IDFs">2</span>
+        </a>
+        <a class="nav-link" href="#/patent-families" data-route="patent-families">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4m0 0-5.5 4.5M12 12l5.5 4.5"/></svg>
+          <span>Patents &amp; Trade Secrets</span>
+        </a>
+      </nav>
+
+      <nav class="nav-section" aria-label="Prosecution and Brand">
+        <div class="nav-section-label">Prosecution &amp; Brand</div>
+        <a class="nav-link" href="#/prosecution-docket" data-route="prosecution-docket">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg>
+          <span>Prosecution &amp; IDS</span>
+          <span class="nav-badge" title="Uncited cross-family IDS items">4</span>
+        </a>
+        <a class="nav-link active" href="#/trademarks-domains" data-route="trademarks-domains" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9h6M12 9v6"/><path d="M15.5 15V9"/></svg>
+          <span>Trademarks &amp; Domains</span>
+        </a>
+        <a class="nav-link" href="#/brand-watch-disputes" data-route="brand-watch-disputes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          <span>Brand Watch &amp; Disputes</span>
+          <span class="nav-badge muted" id="navBadgeWatch">2</span>
+        </a>
+      </nav>
+
+      <nav class="nav-section" aria-label="Renewals and Value">
+        <div class="nav-section-label">Renewals &amp; Value</div>
+        <a class="nav-link" href="#/annuities-pruning" data-route="annuities-pruning">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Annuities &amp; Pruning</span>
+        </a>
+        <a class="nav-link" href="#/product-marking-licensing" data-route="product-marking-licensing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span>Virtual Marking &amp; FTO</span>
+        </a>
+        <a class="nav-link" href="#/inventor-awards" data-route="inventor-awards">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <span>Inventor Awards</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="entity-chip">
+          <div class="entity-avatar">RM</div>
+          <div class="entity-info">
+            <span class="entity-name">Rafael Morales, Esq.</span>
+            <span class="entity-role">Brand Counsel · lgl.ip.counsel</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="mobile-shade" id="mobileShade"></div>
+
+    <!-- Main Trademarks, Designs & Domains Workspace -->
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+
+        <!-- 1. Editorial Page Header -->
+        <header class="page-head">
+          <div class="page-head-left">
+            <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div>
+              <span class="eyebrow">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M9 9h6M12 9v6"/></svg>
+                LGL · GLOBAL BRAND &amp; DESIGN PORTFOLIO
+              </span>
+              <h1 class="page-title">Trademarks, Designs &amp; Domains</h1>
+              <p class="page-subtitle">VoltaicGrid Energy Corp. · Visual brand specimen gallery, Nice International Classes (1–45), USPTO §8/§15/§71 declarations of use, and foreign associate coordination.</p>
+            </div>
+          </div>
+
+          <div class="head-actions">
+            <!-- IPPM-026 Progressive Disclosure Toggle -->
+            <div class="mode-switch" role="group" aria-label="Workspace disclosure mode">
+              <button type="button" class="mode-btn" id="btnModeStartup" data-mode="startup">Startup Fast-Path</button>
+              <button type="button" class="mode-btn active" id="btnModeEnterprise" data-mode="enterprise">Global R&amp;D Enterprise</button>
+            </div>
+
+            <button type="button" class="btn" id="btnAskCopilot">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6854df" stroke-width="2.2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+              <span>Ask IP Copilot</span>
+            </button>
+
+            <button type="button" class="btn primary" id="btnRegisterBrandAsset" style="color:#ffffff !important;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Register Mark / Domain</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Startup Fast-Path Banner (IPPM-026) -->
+        <div class="fastpath-banner" id="fastPathBanner">
+          <div>
+            <strong>Startup Fast-Path Active (IPPM-026):</strong> Focused on core Word Marks, Logos, Defensive Domains, and USPTO §8/§15 specimen readiness. Madrid Protocol coverage matrices and advanced chain-of-title / FTO clearance annotations are simplified.
+          </div>
+          <button type="button" class="btn sm" id="btnUnlockEnterprise">Unlock Global Brand Governance →</button>
+        </div>
+
+        <!-- 2. Editorial Brand Command Hero + 3 KPI Strip -->
+        <section class="brand-hero-strip" id="brandHeroStrip" aria-label="Brand portfolio summary">
+          <!-- Dynamically hydrated via JS -->
+        </section>
+
+        <!-- 3. USPTO §8/§15 Specimen Compliance Spotlight Ribbon (IPPM-010) -->
+        <section class="specimen-spotlight" id="specimenSpotlight" aria-label="Upcoming trademark specimen compliance deadline">
+          <!-- Dynamically hydrated via JS -->
+        </section>
+
+        <!-- 4. Interactive Nice Class (1-45), Subtype & Search Filter Deck -->
+        <section class="filter-deck" aria-label="Filter trademarks, designs, and domains">
+          <div class="filter-top-row">
+            <div class="search-and-selects">
+              <div class="search-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="brandSearchInput" placeholder="Search asset #, mark text (VOLTAIC), reg #, or counsel..." aria-label="Search brand portfolio" />
+              </div>
+
+              <select id="filterJurisdiction" class="filter-select" aria-label="Filter by jurisdiction">
+                <option value="ALL">All Jurisdictions</option>
+                <option value="US">United States (USPTO / ICANN)</option>
+                <option value="EU">European Union (EUIPO)</option>
+                <option value="WO">WIPO Madrid Protocol</option>
+                <option value="GB">United Kingdom (UKIPO)</option>
+                <option value="JP">Japan (JPO)</option>
+              </select>
+
+              <select id="filterSpecimenState" class="filter-select" aria-label="Filter by specimen status">
+                <option value="ALL">All Maintenance States</option>
+                <option value="SEC8_DUE">§8 / §15 Specimen Window Due</option>
+                <option value="VERIFIED">Genuine Use / Lock Verified</option>
+                <option value="WATCH_ALERT">Active Watch Conflict</option>
+              </select>
+            </div>
+
+            <div class="view-switcher" role="tablist" aria-label="Portfolio view mode">
+              <button type="button" class="view-tab-btn active" data-view="gallery" role="tab" aria-selected="true">
+                <i class="fas fa-th-large"></i>
+                <span>Brand Gallery</span>
+              </button>
+              <button type="button" class="view-tab-btn enterprise-only" data-view="matrix" role="tab" aria-selected="false">
+                <i class="fas fa-border-all"></i>
+                <span>Nice Class Matrix</span>
+              </button>
+              <button type="button" class="view-tab-btn" data-view="specimens" role="tab" aria-selected="false">
+                <i class="fas fa-stamp"></i>
+                <span>§8/§15 Schedule</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Nice Class 1-45 Interactive Filter Strip + Subtype Segmented Pills -->
+          <div class="nice-strip-row">
+            <div class="nice-pills" id="niceClassPills" aria-label="Filter by Nice International Class">
+              <!-- Dynamically rendered via JS -->
+            </div>
+
+            <div class="subtype-pills" id="subtypePills" role="group" aria-label="Filter by asset subtype">
+              <button type="button" class="subtype-pill active" data-subtype="ALL">All Types</button>
+              <button type="button" class="subtype-pill" data-subtype="WORD_MARK">Word Marks</button>
+              <button type="button" class="subtype-pill" data-subtype="LOGO_MARK">Logo Marks</button>
+              <button type="button" class="subtype-pill" data-subtype="DESIGN_PATENT">Designs</button>
+              <button type="button" class="subtype-pill" data-subtype="DOMAIN_NAME">Domains</button>
+            </div>
+          </div>
+
+          <!-- Active Filter Tags Bar (Journey 5 sessionStorage restoration) -->
+          <div class="active-filters-bar" id="activeFilterTagsBar" aria-live="polite">
+            <div class="active-filter-chips" id="activeFilterChips"></div>
+            <button type="button" class="btn ghost xs" id="btnClearAllFilters">Clear all</button>
+          </div>
+        </section>
+
+        <!-- 5. Primary Dynamic Workspace Stage -->
+        <section id="workspaceGalleryView" aria-label="Visual brand specimen card gallery">
+          <div class="brand-gallery-grid" id="brandGalleryGrid">
+            <!-- Dynamically hydrated via JS -->
+          </div>
+        </section>
+
+        <section id="workspaceMatrixView" style="display:none;" aria-label="Nice class territorial coverage matrix">
+          <!-- Dynamically hydrated via JS -->
+        </section>
+
+        <section id="workspaceSpecimensView" style="display:none;" aria-label="Declaration of use and specimen timeline">
+          <!-- Dynamically hydrated via JS -->
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Shared Drawer Backdrop -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- Slide-Over 1: §8/§15/§71 Specimen & Foreign Associate Inspector Drawer -->
+  <aside class="drawer" id="specimenInspectorDrawer" aria-label="Specimen evidence and foreign associate inspector">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow" id="inspectorEyebrow">SPECIMEN &amp; FOREIGN ASSOCIATE INSPECTOR</span>
+        <h2 class="drawer-title" id="inspectorTitle">Asset Specimen Inspector</h2>
+        <p class="drawer-sub" id="inspectorSub">Inspect commercial use specimens, §8/§15 windows, and outside counsel contact.</p>
+      </div>
+      <button type="button" class="btn ghost sm" data-close-drawer aria-label="Close inspector">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="inspectorBody">
+      <!-- Dynamically rendered when opened -->
+    </div>
+
+    <div class="drawer-foot">
+      <button type="button" class="btn" data-close-drawer>Close</button>
+      <button type="button" class="btn primary" id="btnOpenFullAsset360" style="color:#ffffff !important;">
+        <span>Open Full Asset 360</span>
+        <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Slide-Over 2: Register / Edit Brand, Design or Domain Asset Drawer -->
+  <aside class="drawer" id="brandComposerDrawer" aria-label="Register or edit brand asset">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow" id="composerEyebrow">BRAND PORTFOLIO DOCKET</span>
+        <h2 class="drawer-title" id="composerTitle">Register Mark, Design or Domain</h2>
+        <p class="drawer-sub">Create or update a brand asset with Nice Classes (1–45) and foreign associate contact.</p>
+      </div>
+      <button type="button" class="btn ghost sm" data-close-drawer aria-label="Close composer">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <form id="brandAssetForm" class="drawer-body" novalidate>
+      <input type="hidden" id="formAssetId" />
+
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="formAssetNumber">Asset Docket Number *</label>
+          <input type="text" id="formAssetNumber" required placeholder="e.g., TM-US-0029" />
+        </div>
+        <div class="field">
+          <label for="formSubtype">Brand / Design Subtype *</label>
+          <select id="formSubtype" required>
+            <option value="WORD_MARK">Word Mark (Standard Character)</option>
+            <option value="LOGO_MARK">Logo Mark (Stylized / Figurative)</option>
+            <option value="DESIGN_PATENT">Industrial Design Patent</option>
+            <option value="DOMAIN_NAME">Corporate / Defensive Domain</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="formMarkText">Mark Literal / Domain Text *</label>
+          <input type="text" id="formMarkText" required placeholder="e.g., VOLTAICCORE or voltaicgrid.ai" />
+        </div>
+
+        <div class="field full">
+          <label for="formTitle">Full Asset Title *</label>
+          <input type="text" id="formTitle" required placeholder="e.g., VOLTAICCORE (Standard Character Word Mark)" />
+        </div>
+
+        <div class="field">
+          <label for="formJurisdiction">Jurisdiction Code *</label>
+          <select id="formJurisdiction" required>
+            <option value="US">US — United States (USPTO / ICANN)</option>
+            <option value="EU">EU — European Union (EUIPO)</option>
+            <option value="WO">WO — WIPO Madrid Protocol</option>
+            <option value="GB">GB — United Kingdom (UKIPO)</option>
+            <option value="JP">JP — Japan (JPO)</option>
+            <option value="DE">DE — Germany (DPMA)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="formStatus">Registration Status</label>
+          <select id="formStatus">
+            <option value="GRANTED_REGISTERED">GRANTED_REGISTERED</option>
+            <option value="FILED_PENDING">FILED_PENDING</option>
+            <option value="PUBLISHED">PUBLISHED</option>
+            <option value="OFFICE_ACTION_OPEN">OFFICE_ACTION_OPEN</option>
+            <option value="OPPOSED">OPPOSED</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="formAppNumber">Application / Serial Number</label>
+          <input type="text" id="formAppNumber" placeholder="e.g., 90/448,120" />
+        </div>
+        <div class="field">
+          <label for="formRegNumber">Registration / Grant Number</label>
+          <input type="text" id="formRegNumber" placeholder="e.g., US Reg. 6,712,445" />
+        </div>
+
+        <div class="field">
+          <label for="formGrantDate">Registration / Grant Date</label>
+          <input type="date" id="formGrantDate" />
+        </div>
+        <div class="field">
+          <label for="formExpirationDate">Next Renewal / Expiration Date</label>
+          <input type="date" id="formExpirationDate" />
+        </div>
+
+        <div class="field">
+          <label for="formAssignee">Legal Entity Assignee</label>
+          <select id="formAssignee"></select>
+        </div>
+        <div class="field">
+          <label for="formCounsel">Foreign / Outside Trademark Counsel</label>
+          <select id="formCounsel"></select>
+        </div>
+
+        <div class="field full">
+          <label for="composerCounselPhone">Foreign Associate Direct Phone (E.164)</label>
+          <rapider-phone-input id="composerCounselPhone" default-country="GB"></rapider-phone-input>
+        </div>
+
+        <div class="field">
+          <label for="formReelFrame">Chain-of-Title Reel/Frame or Lock</label>
+          <input type="text" id="formReelFrame" placeholder="e.g., TM-007412/0219" />
+        </div>
+        <div class="field">
+          <label for="formSpecimenStatus">§8/§15 / Genuine Use Status</label>
+          <select id="formSpecimenStatus">
+            <option value="SPECIMEN_VERIFIED_SEC8_DUE_2027">Specimen Verified · §8/§15 Window Due</option>
+            <option value="EUIPO_GENUINE_USE_VERIFIED">EUIPO Genuine Use Verified</option>
+            <option value="DESIGN_TERM_ACTIVE">15-Year Design Term Active</option>
+            <option value="REGISTRAR_LOCK_ACTIVE">Registrar Lock &amp; DNSSEC Active</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>Nice International Classes (1–45) — Quick Select &amp; Custom</label>
+          <div class="nice-picker-grid" id="formNiceClassPicker"></div>
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <input type="number" id="formCustomNiceClass" min="1" max="45" placeholder="Add Nice Class (1–45)..." style="max-width:190px;" />
+            <button type="button" class="btn sm" id="btnAddCustomNiceClass">+ Add Class</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-foot" style="margin:auto -22px -24px;">
+        <button type="button" class="btn" data-close-drawer>Cancel</button>
+        <button type="submit" class="btn primary" id="btnSaveBrandAsset" style="color:#ffffff !important;">
+          <i class="fas fa-check"></i>
+          <span>Save Brand Asset</span>
+        </button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- Slide-Over 3: Grounded IP Portfolio Copilot (IPPM-019) -->
+  <aside class="drawer" id="copilotDrawer" aria-label="Grounded IP Portfolio Copilot">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">GROUNDED IP PORTFOLIO COPILOT · IPPM-019</span>
+        <h2 class="drawer-title">Brand &amp; Specimen Intelligence</h2>
+        <p class="drawer-sub">Cites exact LglIpAsset, LglIpProsecutionAction &amp; OpsSupplierProfile records.</p>
+      </div>
+      <button type="button" class="btn ghost sm" data-close-drawer aria-label="Close copilot">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="copilotMessages">
+      <div class="copilot-shield">
+        <i class="fas fa-shield-halved"></i>
+        <span>Clean-Room &amp; FTO Privilege Shield Active · Role: lgl.ip.counsel</span>
+      </div>
+      <div id="copilotThread" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </div>
+
+    <form id="copilotForm" class="drawer-foot" style="flex-direction:column;align-items:stretch;gap:8px;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn xs" data-copilot-prompt="Which registered trademarks cover Nice Class 9 and have upcoming USPTO §8/§15 Declaration of Use specimen deadlines in 2027? Include outside counsel contact details.">§8/§15 Class 9 Audit</button>
+        <button type="button" class="btn xs" data-copilot-prompt="Summarize active brand watch conflicts impacting VOLTAICCORE, GRIDPULSE, and voltaicgrid.ai.">Active Watch Conflicts</button>
+        <button type="button" class="btn xs" data-copilot-prompt="Verify chain-of-title reel/frame recordation and Madrid territorial coverage gaps across Nice Classes 9, 11, and 42.">Madrid &amp; Chain-of-Title</button>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="copilotInput" placeholder="Ask about trademarks, Nice classes, specimens, or foreign associates..." style="flex:1;border:1px solid var(--border-strong);border-radius:8px;padding:8px 11px;font-size:13px;" />
+        <button type="submit" class="btn primary" id="btnSendCopilot" style="color:#ffffff !important;">Ask</button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- Custom Delete Confirmation Modal (Zero Native confirm()) -->
+  <div class="modal-backdrop" id="confirmModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card">
+      <h3 class="modal-title" id="confirmModalTitle">Delete Brand Asset</h3>
+      <p class="modal-msg" id="confirmModalMsg">Are you sure you want to remove this brand record?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="rapiderConfirmCancelBtn">Cancel</button>
+        <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color:#ffffff !important;">Delete Asset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==============================================================
+         1. SECURITY, FORMATTING & NAVIGATION HELPERS
+         ============================================================== */
+      function esc(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toast(message, type) {
+        var tone = type || 'success';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: tone, message: message });
+          return;
+        }
+        var stack = document.getElementById('toastStack');
+        if (!stack) return;
+        var item = document.createElement('div');
+        item.className = 'toast-item ' + tone;
+        var icon = tone === 'error' ? 'fa-circle-exclamation' : tone === 'warning' ? 'fa-triangle-exclamation' : 'fa-circle-check';
+        item.innerHTML = '<i class="fas ' + icon + '"></i><span>' + esc(message) + '</span>';
+        stack.appendChild(item);
+        setTimeout(function () {
+          item.style.opacity = '0';
+          item.style.transition = 'opacity 0.25s ease';
+          setTimeout(function () { item.remove(); }, 260);
+        }, 3600);
+      }
+      window.toast = toast;
+
+      function navigateRoute(route, entityId) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          if (entityId) {
+            window.rapiderApi.navigate([route, entityId]);
+          } else {
+            window.rapiderApi.navigate(route);
+          }
+          return;
+        }
+        window.location.hash = entityId ? '#/' + route + '/' + encodeURIComponent(entityId) : '#/' + route;
+      }
+
+      function invalidateSwrCache() {
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.indexOf('swr_find_') === 0 || k.indexOf('swr_count_') === 0) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (e) { /* ignore */ }
+      }
+
+      function daysUntil(dateStr) {
+        if (!dateStr) return null;
+        var refNow = new Date('2026-12-12T00:00:00Z');
+        var target = new Date(dateStr + 'T00:00:00Z');
+        if (isNaN(target.getTime())) return null;
+        return Math.ceil((target.getTime() - refNow.getTime()) / 86400000);
+      }
+
+      function formatCurrency(amount, currency) {
+        var num = Number(amount || 0);
+        var cur = currency || 'USD';
+        var symbol = cur === 'EUR' ? '€' : cur === 'GBP' ? '£' : cur === 'JPY' ? '¥' : '$';
+        return symbol + num.toLocaleString('en-US', { minimumFractionDigits: cur === 'JPY' ? 0 : 2, maximumFractionDigits: cur === 'JPY' ? 0 : 2 }) + ' ' + cur;
+      }
+
+      /* ==============================================================
+         2. NICE INTERNATIONAL CLASSIFICATION DICTIONARY (1-45)
+         ============================================================== */
+      var NICE_CLASS_CATALOG = {
+        1: 'Industrial Chemicals & Electrolytes',
+        7: 'Manufacturing & Calendering Machinery',
+        9: 'Batteries, Solid-State Cells & BMS Software',
+        11: 'Thermal Management & Cooling Apparatus',
+        12: 'Electric Vehicles & Powertrain Modules',
+        13: 'Locarno Cl. 13 · Electrical Equipment Enclosures',
+        35: 'Wholesale & Online Retail Brand Services',
+        37: 'EV Charging Installation & Maintenance',
+        40: 'Custom Battery & Electrode Manufacturing',
+        42: 'Energy Analytics SaaS & Electrochemical R&D'
+      };
+
+      function getNiceClassLabel(cls) {
+        return NICE_CLASS_CATALOG[cls] || ('Nice Class ' + cls + ' Goods & Services');
+      }
+
+      var SUBTYPE_META = {
+        WORD_MARK: { label: 'Word Mark', short: 'WORD MARK', stageClass: 'word-mark', tagClass: 'primary' },
+        LOGO_MARK: { label: 'Logo Mark', short: 'LOGO MARK', stageClass: 'logo-mark', tagClass: 'info' },
+        DESIGN_PATENT: { label: 'Industrial Design', short: 'DESIGN PATENT', stageClass: 'design-patent', tagClass: 'vault' },
+        DOMAIN_NAME: { label: 'Defensive Domain', short: 'DOMAIN NAME', stageClass: 'domain-name', tagClass: 'success' }
+      };
+
+      var BRAND_SUBTYPES = ['WORD_MARK', 'LOGO_MARK', 'DESIGN_PATENT', 'DOMAIN_NAME'];
+
+      /* ==============================================================
+         3. AUTHENTIC PREVIEW HYDRATION DATASET (ALIGNED WITH sample-data.json)
+         ============================================================== */
+      var PREVIEW_LEGAL_ENTITIES = [
+        { id: 'ent-vg-us-hq', code: 'VG-US-HQ', name: 'VoltaicGrid Energy Corp.', countryCode: 'US', baseCurrency: 'USD' },
+        { id: 'ent-vg-ie-ip', code: 'VG-IE-IP', name: 'VoltaicGrid IP Holdings Ltd.', countryCode: 'IE', baseCurrency: 'EUR' },
+        { id: 'ent-vg-de-muc', code: 'VG-DE-MUC', name: 'VoltaicGrid Europe GmbH', countryCode: 'DE', baseCurrency: 'EUR' },
+        { id: 'ent-vg-jp-tyo', code: 'VG-JP-TYO', name: 'VoltaicGrid Asia-Pacific K.K.', countryCode: 'JP', baseCurrency: 'JPY' }
+      ];
+
+      var PREVIEW_SUPPLIERS = [
+        {
+          id: 'sup-bramble-tm',
+          supplierCode: 'SUP-IP-TM-05',
+          name: 'Bramble & Sterling Brand Protection LLP',
+          email: 'brandwatch@bramblesterling.co.uk',
+          phoneE164: '+442079460821',
+          city: 'London',
+          country: 'United Kingdom',
+          categories: 'EUIPO/UKIPO Trademarks, Gazette Watch, UDRP Domain Disputes'
+        },
+        {
+          id: 'sup-sterling-us',
+          supplierCode: 'SUP-IP-US-01',
+          name: 'Sterling, Voss & Nakamura LLP',
+          email: 'docket-voltaicgrid@svn-iplaw.com',
+          phoneE164: '+16505550192',
+          city: 'Palo Alto',
+          country: 'United States',
+          categories: 'US Patent & Design Prosecution, Clearance Opinions'
+        },
+        {
+          id: 'sup-krauss-ep',
+          supplierCode: 'SUP-IP-EP-02',
+          name: 'Krauss & Lindner Patentanwälte PartG mbB',
+          email: 'ep-prosecution@krauss-lindner.de',
+          phoneE164: '+498955501480',
+          city: 'Munich',
+          country: 'Germany',
+          categories: 'EPO Prosecution, EUIPO & DE Oppositions'
+        }
+      ];
+
+      var PREVIEW_FAMILIES = [
+        {
+          id: 'fam-tm-001',
+          familyCode: 'FAM-TM-001',
+          familyTitle: 'VOLTAICCORE & GRIDPULSE Global Brand Portfolio',
+          assetCategory: 'TRADEMARK',
+          strategicTier: 'CORE_CROWN_JEWEL',
+          coveredProductSkus: ['SKU-ANODE-PRO', 'SKU-BMS-AI'],
+          madridDesignations: ['US', 'EU', 'GB', 'JP']
+        },
+        {
+          id: 'fam-des-012',
+          familyCode: 'FAM-DES-012',
+          familyTitle: 'HyperCharge Modular Enclosure Design & Defensive Domains',
+          assetCategory: 'INDUSTRIAL_DESIGN',
+          strategicTier: 'DEFENSIVE',
+          coveredProductSkus: ['SKU-CHARGER-HV'],
+          madridDesignations: ['US', 'EU']
+        }
+      ];
+
+      var PREVIEW_ASSETS = [
+        {
+          id: 'tm-asset-us-0019',
+          familyId: 'fam-tm-001',
+          assetNumber: 'TM-US-0019',
+          title: 'VOLTAICCORE (Standard Character Word Mark)',
+          markText: 'VOLTAICCORE',
+          assetSubtype: 'WORD_MARK',
+          jurisdictionCode: 'US',
+          applicationNumber: '90/448,120',
+          filingDate: '2021-01-06',
+          publicationNumber: 'OG-2022-02-08',
+          grantOrRegNumber: 'US Reg. 6,712,445',
+          grantDate: '2022-04-26',
+          calculatedExpirationDate: '2032-04-26',
+          firstUseCommerceDate: '2021-09-14',
+          niceClasses: [9, 42],
+          goodsServicesSummary: 'Cl. 9: Solid-state sulfide battery anode modules and packs. Cl. 42: Cloud-hosted battery electrochemical diagnostics software.',
+          madridDesignations: ['US (Base)', 'EU (EUTM)', 'GB (Comparable)', 'JP (Pending)'],
+          specimenStatus: 'SPECIMEN_VERIFIED_SEC8_DUE_2027',
+          specimens: [
+            {
+              id: 'sp-01',
+              title: 'voltaicgrid.ai/products/voltaiccore-v4 — Product Ordering Page',
+              classNum: 9,
+              captureDate: '2026-10-18',
+              driveRef: 'drive://brand-specimens/TM-US-0019/web-checkout-cl9-2026.png',
+              verifiedBy: 'Rafael Morales, Esq.',
+              status: 'ACCEPTED_READY'
+            },
+            {
+              id: 'sp-02',
+              title: 'VoltaicCore Cloud Telemetry Portal Login & Header',
+              classNum: 42,
+              captureDate: '2026-10-19',
+              driveRef: 'drive://brand-specimens/TM-US-0019/saas-portal-cl42-2026.png',
+              verifiedBy: 'Rafael Morales, Esq.',
+              status: 'ACCEPTED_READY'
+            }
+          ],
+          chainOfTitleVerified: true,
+          reelFrameRef: 'TM-007412/0219',
+          assigneeLegalEntityId: 'ent-vg-us-hq',
+          outsideCounselSupplierId: 'sup-bramble-tm',
+          outsideCounselPhoneE164: '+442079460821',
+          isPrivilegedFtoAttached: true,
+          ftoOpinionFileId: 'drive://privileged-fto/TM-CLEARANCE-VOLTAICCORE.pdf',
+          status: 'GRANTED_REGISTERED',
+          version: 3,
+          isDeleted: false
+        },
+        {
+          id: 'tm-asset-eu-0024',
+          familyId: 'fam-tm-001',
+          assetNumber: 'TM-EU-0024',
+          title: 'GRIDPULSE [Stylized Bolt Logo Mark]',
+          markText: 'GRIDPULSE',
+          assetSubtype: 'LOGO_MARK',
+          jurisdictionCode: 'EU',
+          applicationNumber: '018492105',
+          filingDate: '2021-06-14',
+          publicationNumber: 'EUTM-2021-155',
+          grantOrRegNumber: 'EUTM 018492105',
+          grantDate: '2021-11-29',
+          calculatedExpirationDate: '2031-11-29',
+          firstUseCommerceDate: '2021-10-03',
+          niceClasses: [9, 11, 42],
+          goodsServicesSummary: 'Cl. 9: Embedded AI BMS controllers. Cl. 11: Thermal pack cooling monitors. Cl. 42: Predictive State-of-Health SaaS.',
+          madridDesignations: ['EU (27 States)', 'WO IR 1624110', 'GB'],
+          specimenStatus: 'EUIPO_GENUINE_USE_VERIFIED',
+          specimens: [
+            {
+              id: 'sp-03',
+              title: 'GridPulse BMS Controller Laser-Etched Housing Badge (DE/NL Invoices)',
+              classNum: 9,
+              captureDate: '2026-09-12',
+              driveRef: 'drive://brand-specimens/TM-EU-0024/hardware-badge-eu-2026.png',
+              verifiedBy: 'Bramble & Sterling LLP',
+              status: 'VERIFIED_GENUINE_USE'
+            },
+            {
+              id: 'sp-04',
+              title: 'GridPulse Thermal Controller Spec Sheet (Munich Delivery)',
+              classNum: 11,
+              captureDate: '2026-08-29',
+              driveRef: 'drive://brand-specimens/TM-EU-0024/thermal-spec-cl11.pdf',
+              verifiedBy: 'Rafael Morales, Esq.',
+              status: 'VERIFIED_GENUINE_USE'
+            }
+          ],
+          chainOfTitleVerified: true,
+          reelFrameRef: 'EUIPO-REC-018492105',
+          assigneeLegalEntityId: 'ent-vg-ie-ip',
+          outsideCounselSupplierId: 'sup-bramble-tm',
+          outsideCounselPhoneE164: '+442079460821',
+          isPrivilegedFtoAttached: false,
+          status: 'GRANTED_REGISTERED',
+          version: 3,
+          isDeleted: false
+        },
+        {
+          id: 'des-asset-us-0031',
+          familyId: 'fam-des-012',
+          assetNumber: 'DES-US-0031',
+          title: 'HyperCharge Modular 800V Inverter Ribbed Chassis Design',
+          markText: 'HYPERCHARGE CHASSIS',
+          assetSubtype: 'DESIGN_PATENT',
+          jurisdictionCode: 'US',
+          applicationNumber: '29/891,402',
+          filingDate: '2023-05-02',
+          publicationNumber: null,
+          grantOrRegNumber: 'US D1,044,219 S',
+          grantDate: '2024-10-08',
+          calculatedExpirationDate: '2039-10-08',
+          firstUseCommerceDate: '2024-11-15',
+          niceClasses: [13],
+          goodsServicesSummary: 'Locarno Class 13-02: Ornamental ribbed aluminum cooling fin enclosure for 800V SiC bi-directional EV charger.',
+          madridDesignations: ['US Design (15yr)', 'Hague DM/231908 (EU)'],
+          specimenStatus: 'DESIGN_TERM_ACTIVE',
+          specimens: [
+            {
+              id: 'sp-05',
+              title: 'Fig. 1–7 Formal USPTO Line Drawings & §287(a) Virtual Marking Link',
+              classNum: 13,
+              captureDate: '2024-10-08',
+              driveRef: 'drive://brand-specimens/DES-US-0031/us-d1044219-figures.pdf',
+              verifiedBy: 'Sterling, Voss & Nakamura LLP',
+              status: 'GRANTED_DRAWINGS'
+            }
+          ],
+          chainOfTitleVerified: true,
+          reelFrameRef: '065018/0774',
+          assigneeLegalEntityId: 'ent-vg-us-hq',
+          outsideCounselSupplierId: 'sup-sterling-us',
+          outsideCounselPhoneE164: '+16505550192',
+          isPrivilegedFtoAttached: false,
+          status: 'GRANTED_REGISTERED',
+          version: 2,
+          isDeleted: false
+        },
+        {
+          id: 'dom-asset-gl-0042',
+          familyId: 'fam-des-012',
+          assetNumber: 'DOM-GL-0042',
+          title: 'voltaicgrid.ai (Primary Corporate & Virtual Marking Domain)',
+          markText: 'voltaicgrid.ai',
+          assetSubtype: 'DOMAIN_NAME',
+          jurisdictionCode: 'US',
+          applicationNumber: 'ICANN-VG-AI-001',
+          filingDate: '2021-03-10',
+          publicationNumber: null,
+          grantOrRegNumber: 'REG-VOLTAICGRID-AI',
+          grantDate: '2021-03-10',
+          calculatedExpirationDate: '2028-03-10',
+          firstUseCommerceDate: '2021-03-15',
+          niceClasses: [9, 42],
+          goodsServicesSummary: 'Primary corporate web property, SSL EV certificate, and live 35 U.S.C. § 287(a) Virtual Patent Marking host (/patents).',
+          madridDesignations: ['ICANN .ai (CSC MultiLock)', 'DNSSEC Signed', 'Auto-Renew 2028'],
+          specimenStatus: 'REGISTRAR_LOCK_ACTIVE',
+          specimens: [
+            {
+              id: 'sp-06',
+              title: 'CSC Corporate Domains Registry Lock Certificate & DNSSEC DS Record',
+              classNum: 42,
+              captureDate: '2026-11-04',
+              driveRef: 'drive://brand-specimens/DOM-GL-0042/csc-multilock-cert-2026.pdf',
+              verifiedBy: 'Rafael Morales, Esq.',
+              status: 'LOCK_VERIFIED'
+            }
+          ],
+          chainOfTitleVerified: true,
+          reelFrameRef: 'REGISTRAR-LOCK-CSC',
+          assigneeLegalEntityId: 'ent-vg-us-hq',
+          outsideCounselSupplierId: 'sup-bramble-tm',
+          outsideCounselPhoneE164: '+442079460821',
+          isPrivilegedFtoAttached: false,
+          status: 'GRANTED_REGISTERED',
+          version: 2,
+          isDeleted: false
+        }
+      ];
+
+      var PREVIEW_ACTIONS = [
+        {
+          id: 'act-sec8-0918',
+          actionRef: 'ACT-2026-0918',
+          ipAssetId: 'tm-asset-us-0019',
+          assetNumber: 'TM-US-0019',
+          actionType: 'TRADEMARK_SEC8_SPECIMEN',
+          mailingOrTriggerDate: '2026-10-26',
+          shortenedStatutoryDueDate: '2027-04-26',
+          finalNonExtendableBarDate: '2027-10-26',
+          currency: 'USD',
+          summaryNotes: 'USPTO Combined §8 Declaration of Use & §15 Incontestability filing with dated Class 9/42 product website specimens.',
+          status: 'OPEN_UPCOMING'
+        }
+      ];
+
+      var PREVIEW_ANNUITIES = [
+        {
+          id: 'ann-tm-0707',
+          annuityRef: 'ANN-2026-0707',
+          ipAssetId: 'tm-asset-us-0019',
+          assetNumber: 'TM-US-0019',
+          renewalCycleLabel: 'USPTO §8/§15 Maintenance & Renewal',
+          dueDate: '2027-04-26',
+          surchargeGraceEndDate: '2027-10-26',
+          officialPtoFee: 850,
+          agentServiceFee: 325,
+          totalAmount: 1175,
+          currency: 'USD',
+          decision: 'PAY_RENEW',
+          status: 'UPCOMING'
+        }
+      ];
+
+      var PREVIEW_WATCHES = [
+        {
+          id: 'wtc-0501',
+          watchRef: 'WTC-2026-0501',
+          protectedAssetId: 'tm-asset-us-0019',
+          protectedAssetNumber: 'TM-US-0019',
+          watchType: 'TRADEMARK_GAZETTE_WATCH',
+          adverseMarkOrAsset: 'VOLTAICORE ENERGY (Class 9 Battery Packs)',
+          adverseApplicantName: 'VoltCore Dynamics GmbH',
+          jurisdictionOrPlatform: 'EUIPO Official Gazette',
+          oppositionDeadline: '2026-12-28',
+          similarityScore: 0.94,
+          resolutionOutcome: 'OPEN_TRIAGE',
+          status: 'OPEN_TRIAGE'
+        },
+        {
+          id: 'wtc-0502',
+          watchRef: 'WTC-2026-0502',
+          protectedAssetId: 'dom-asset-gl-0042',
+          protectedAssetNumber: 'DOM-GL-0042',
+          watchType: 'DOMAIN_CYBERSQUAT_UDRP',
+          adverseMarkOrAsset: 'voltaicgrid-battery.com',
+          adverseApplicantName: 'PrivacyGuard Registrant #8841',
+          jurisdictionOrPlatform: 'WIPO UDRP / ICANN',
+          oppositionDeadline: '2027-01-09',
+          similarityScore: 0.91,
+          resolutionOutcome: 'CEASE_AND_DESIST_SENT',
+          status: 'CEASE_AND_DESIST_SENT'
+        },
+        {
+          id: 'wtc-0503',
+          watchRef: 'WTC-2026-0503',
+          protectedAssetId: 'tm-asset-eu-0024',
+          protectedAssetNumber: 'TM-EU-0024',
+          watchType: 'MARKETPLACE_COUNTERFEIT',
+          adverseMarkOrAsset: 'GridPulse BMS Pro Clone Module (#AMZ-DE-9182)',
+          adverseApplicantName: 'Shenzhen E-Power Direct',
+          jurisdictionOrPlatform: 'Amazon EU Brand Registry',
+          oppositionDeadline: '2026-12-30',
+          similarityScore: 0.89,
+          resolutionOutcome: 'TAKEDOWN_REMOVED',
+          status: 'TAKEDOWN_REMOVED'
+        },
+        {
+          id: 'wtc-0505',
+          watchRef: 'WTC-2026-0505',
+          protectedAssetId: 'tm-asset-eu-0024',
+          protectedAssetNumber: 'TM-EU-0024',
+          watchType: 'TRADEMARK_GAZETTE_WATCH',
+          adverseMarkOrAsset: 'GRIDPULSAR SOLAR (Class 37 Rooftop)',
+          adverseApplicantName: 'SolarPulsar Installations LLC',
+          jurisdictionOrPlatform: 'USPTO Official Gazette',
+          oppositionDeadline: '2027-01-22',
+          similarityScore: 0.62,
+          resolutionOutcome: 'MONITORING_NO_ACTION',
+          status: 'MONITORING_NO_ACTION'
+        }
+      ];
+
+      /* ==============================================================
+         4. APPLICATION STATE & JOURNEY 5 SESSION STORAGE PERSISTENCE
+         ============================================================== */
+      var FILTER_STORAGE_KEY = 'ippm_trademarks_filters_v1';
+      var MODE_STORAGE_KEY = 'ippm_workspace_mode';
+
+      var state = {
+        assets: [],
+        families: [],
+        legalEntities: [],
+        suppliers: [],
+        actions: [],
+        annuities: [],
+        watches: [],
+        usingLiveApi: false,
+        viewMode: 'gallery',
+        workspaceMode: 'enterprise',
+        selectedInspectorAssetId: null,
+        composerNiceClasses: [9, 42],
+        pendingDeleteId: null,
+        filters: {
+          search: '',
+          niceClass: 'ALL',
+          subtype: 'ALL',
+          jurisdiction: 'ALL',
+          specimenState: 'ALL'
+        }
+      };
+
+      function loadPersistedState() {
+        try {
+          var savedMode = localStorage.getItem(MODE_STORAGE_KEY);
+          if (savedMode === 'startup' || savedMode === 'enterprise') {
+            state.workspaceMode = savedMode;
+          }
+          var rawFilters = sessionStorage.getItem(FILTER_STORAGE_KEY);
+          if (rawFilters) {
+            var parsed = JSON.parse(rawFilters);
+            if (parsed && typeof parsed === 'object') {
+              state.filters.search = typeof parsed.search === 'string' ? parsed.search : '';
+              state.filters.niceClass = parsed.niceClass !== undefined ? String(parsed.niceClass) : 'ALL';
+              state.filters.subtype = parsed.subtype || 'ALL';
+              state.filters.jurisdiction = parsed.jurisdiction || 'ALL';
+              state.filters.specimenState = parsed.specimenState || 'ALL';
+            }
+          }
+        } catch (e) { /* ignore */ }
+      }
+
+      function persistFilters() {
+        try {
+          sessionStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify(state.filters));
+        } catch (e) { /* ignore */ }
+      }
+
+      /* ==============================================================
+         5. PROGRESSIVE ENHANCEMENT FOR <rapider-phone-input>
+         ============================================================== */
+      function upgradePhoneInput(el, initialValue) {
+        if (!el) return;
+        if (window.customElements && window.customElements.get('rapider-phone-input')) {
+          if (initialValue !== undefined) el.value = initialValue;
+          return;
+        }
+        if (!el._fallbackMounted) {
+          el._fallbackMounted = true;
+          var codes = [
+            { cc: '+44', label: '🇬🇧 +44' },
+            { cc: '+1', label: '🇺🇸 +1' },
+            { cc: '+49', label: '🇩🇪 +49' },
+            { cc: '+81', label: '🇯🇵 +81' },
+            { cc: '+353', label: '🇮🇪 +353' },
+            { cc: '+41', label: '🇨🇭 +41' },
+            { cc: '+33', label: '🇫🇷 +33' }
+          ];
+          el.innerHTML =
+            '<div class="phone-fallback-wrap">' +
+              '<select class="phone-fallback-cc" aria-label="Country dial code">' +
+                codes.map(function (c) { return '<option value="' + c.cc + '">' + c.label + '</option>'; }).join('') +
+              '</select>' +
+              '<input type="tel" class="phone-fallback-num" placeholder="20 7946 0821" aria-label="Foreign associate phone number" />' +
+            '</div>';
+          var ccSelect = el.querySelector('.phone-fallback-cc');
+          var numInput = el.querySelector('.phone-fallback-num');
+          Object.defineProperty(el, 'value', {
+            configurable: true,
+            get: function () {
+              var digits = (numInput.value || '').replace(/[^\d]/g, '');
+              return digits ? (ccSelect.value + digits) : '';
+            },
+            set: function (val) {
+              var raw = String(val || '').trim();
+              if (!raw) {
+                numInput.value = '';
+                return;
+              }
+              var matched = codes.slice().sort(function (a, b) { return b.cc.length - a.cc.length; }).find(function (c) {
+                return raw.indexOf(c.cc) === 0;
+              });
+              if (matched) {
+                ccSelect.value = matched.cc;
+                numInput.value = raw.slice(matched.cc.length).trim();
+              } else {
+                numInput.value = raw.replace(/^\+/, '');
+              }
+            }
+          });
+        }
+        if (initialValue !== undefined) {
+          el.value = initialValue;
+        }
+      }
+
+      /* ==============================================================
+         6. LIVE SWR DATA LOADING + PREVIEW RESILIENCE
+         ============================================================== */
+      function normalizeAssetEnrichment(asset) {
+        var previewMatch = PREVIEW_ASSETS.find(function (p) { return p.assetNumber === asset.assetNumber; });
+        var niceArr = Array.isArray(asset.niceClasses) ? asset.niceClasses.map(Number).filter(Boolean) : [];
+        return Object.assign({}, previewMatch || {}, asset, {
+          niceClasses: niceArr.length ? niceArr : (previewMatch ? previewMatch.niceClasses : []),
+          markText: asset.markText || (previewMatch ? previewMatch.markText : (asset.title || asset.assetNumber)),
+          specimenStatus: asset.specimenStatus || (previewMatch ? previewMatch.specimenStatus : (asset.assetSubtype === 'DOMAIN_NAME' ? 'REGISTRAR_LOCK_ACTIVE' : 'SPECIMEN_VERIFIED_SEC8_DUE_2027')),
+          specimens: Array.isArray(asset.specimens) ? asset.specimens : (previewMatch ? previewMatch.specimens : []),
+          madridDesignations: Array.isArray(asset.madridDesignations) ? asset.madridDesignations : (previewMatch ? previewMatch.madridDesignations : [asset.jurisdictionCode || 'US']),
+          goodsServicesSummary: asset.goodsServicesSummary || (previewMatch ? previewMatch.goodsServicesSummary : 'Registered brand asset covering listed Nice International classes.')
+        });
+      }
+
+      async function loadPortfolioData() {
+        var api = window.rapiderApi;
+        if (api && typeof api.findSWR === 'function') {
+          try {
+            var results = await Promise.all([
+              api.findSWR('LglIpAsset', {}),
+              api.findSWR('LglIpFamily', {}),
+              api.findSWR('FinLegalEntity', {}),
+              api.findSWR('OpsSupplierProfile', {}),
+              api.findSWR('LglIpProsecutionAction', {}),
+              api.findSWR('LglIpRenewalAnnuity', {}),
+              api.findSWR('LglIpWatchDispute', {})
+            ]);
+            var rawAssets = (Array.isArray(results[0]) ? results[0] : []).filter(function (r) {
+              return r && r.isDeleted !== true && BRAND_SUBTYPES.indexOf(r.assetSubtype) !== -1;
+            });
+            state.usingLiveApi = true;
+            state.assets = rawAssets.map(normalizeAssetEnrichment);
+            state.families = (Array.isArray(results[1]) ? results[1] : []).filter(function (r) { return r && r.isDeleted !== true; });
+            state.legalEntities = (Array.isArray(results[2]) ? results[2] : []).filter(function (r) { return r && r.isDeleted !== true; });
+            state.suppliers = (Array.isArray(results[3]) ? results[3] : []).filter(function (r) { return r && r.isDeleted !== true; });
+            state.actions = (Array.isArray(results[4]) ? results[4] : []).filter(function (r) { return r && r.isDeleted !== true; });
+            state.annuities = (Array.isArray(results[5]) ? results[5] : []).filter(function (r) { return r && r.isDeleted !== true; });
+            state.watches = (Array.isArray(results[6]) ? results[6] : []).filter(function (r) { return r && r.isDeleted !== true; });
+            renderAll();
+            return;
+          } catch (err) {
+            console.warn('SWR fetch fallback to domain preview:', err);
+          }
+        }
+        /* Standalone Stage 1 preview hydration */
+        state.usingLiveApi = false;
+        state.assets = PREVIEW_ASSETS.map(function (a) { return Object.assign({}, a, { specimens: a.specimens.slice(), niceClasses: a.niceClasses.slice() }); });
+        state.families = PREVIEW_FAMILIES.slice();
+        state.legalEntities = PREVIEW_LEGAL_ENTITIES.slice();
+        state.suppliers = PREVIEW_SUPPLIERS.slice();
+        state.actions = PREVIEW_ACTIONS.slice();
+        state.annuities = PREVIEW_ANNUITIES.slice();
+        state.watches = PREVIEW_WATCHES.slice();
+        renderAll();
+      }
+
+      /* ==============================================================
+         7. RELATIONAL LOOKUP HELPERS (ZERO RAW UUIDS)
+         ============================================================== */
+      function getLegalEntity(id) {
+        return state.legalEntities.find(function (e) { return e.id === id; }) || { name: 'VoltaicGrid Energy Corp.', code: 'VG-US-HQ' };
+      }
+
+      function getSupplier(id) {
+        return state.suppliers.find(function (s) { return s.id === id; }) || { name: 'Bramble & Sterling Brand Protection LLP', phoneE164: '+442079460821', city: 'London', email: 'brandwatch@bramblesterling.co.uk' };
+      }
+
+      function getFamily(id) {
+        return state.families.find(function (f) { return f.id === id; }) || { familyCode: 'FAM-TM-001', familyTitle: 'Global Brand Portfolio', strategicTier: 'CORE_CROWN_JEWEL' };
+      }
+
+      function getAssetActions(asset) {
+        return state.actions.filter(function (act) {
+          return act.ipAssetId === asset.id || (act.assetNumber && act.assetNumber === asset.assetNumber);
+        });
+      }
+
+      function getAssetAnnuity(asset) {
+        return state.annuities.find(function (ann) {
+          return ann.ipAssetId === asset.id || (ann.assetNumber && ann.assetNumber === asset.assetNumber);
+        }) || null;
+      }
+
+      function getAssetWatches(asset) {
+        return state.watches.filter(function (w) {
+          return w.protectedAssetId === asset.id || (w.protectedAssetNumber && w.protectedAssetNumber === asset.assetNumber);
+        });
+      }
+
+      function getOpenAssetWatches(asset) {
+        return getAssetWatches(asset).filter(function (w) {
+          return ['OPEN_TRIAGE', 'CEASE_AND_DESIST_SENT', 'OPPOSITION_FILED'].indexOf(w.resolutionOutcome || w.status) !== -1;
+        });
+      }
+
+      function hasUpcomingSec8(asset) {
+        var acts = getAssetActions(asset);
+        return acts.some(function (a) {
+          return a.actionType === 'TRADEMARK_SEC8_SPECIMEN' && a.status !== 'FILED_COMPLETED';
+        }) || String(asset.specimenStatus || '').indexOf('SEC8_DUE') !== -1;
+      }
+
+      /* ==============================================================
+         8. FILTERING ENGINE & #activeFilterTagsBar
+         ============================================================== */
+      function getFilteredAssets() {
+        var q = (state.filters.search || '').trim().toLowerCase();
+        return state.assets.filter(function (asset) {
+          if (state.filters.subtype !== 'ALL' && asset.assetSubtype !== state.filters.subtype) return false;
+          if (state.filters.jurisdiction !== 'ALL' && asset.jurisdictionCode !== state.filters.jurisdiction) return false;
+          if (state.filters.niceClass !== 'ALL') {
+            var clsNum = Number(state.filters.niceClass);
+            if (!Array.isArray(asset.niceClasses) || asset.niceClasses.indexOf(clsNum) === -1) return false;
+          }
+          if (state.filters.specimenState === 'SEC8_DUE' && !hasUpcomingSec8(asset)) return false;
+          if (state.filters.specimenState === 'VERIFIED' && hasUpcomingSec8(asset)) return false;
+          if (state.filters.specimenState === 'WATCH_ALERT' && getOpenAssetWatches(asset).length === 0) return false;
+
+          if (q) {
+            var entity = getLegalEntity(asset.assigneeLegalEntityId);
+            var counsel = getSupplier(asset.outsideCounselSupplierId);
+            var haystack = [
+              asset.assetNumber,
+              asset.markText,
+              asset.title,
+              asset.grantOrRegNumber,
+              asset.applicationNumber,
+              asset.jurisdictionCode,
+              asset.reelFrameRef,
+              entity.name,
+              counsel.name,
+              (asset.niceClasses || []).map(function (c) { return 'class ' + c; }).join(' ')
+            ].join(' ').toLowerCase();
+            if (haystack.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function syncFilterControls() {
+        var searchInput = document.getElementById('brandSearchInput');
+        if (searchInput && searchInput.value !== state.filters.search) {
+          searchInput.value = state.filters.search;
+        }
+        var jSel = document.getElementById('filterJurisdiction');
+        if (jSel) jSel.value = state.filters.jurisdiction;
+        var sSel = document.getElementById('filterSpecimenState');
+        if (sSel) sSel.value = state.filters.specimenState;
+
+        document.querySelectorAll('#subtypePills .subtype-pill').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-subtype') === state.filters.subtype);
+        });
+      }
+
+      function renderActiveFilterTagsBar() {
+        var bar = document.getElementById('activeFilterTagsBar');
+        var container = document.getElementById('activeFilterChips');
+        var chips = [];
+
+        if (state.filters.niceClass !== 'ALL') {
+          chips.push({ key: 'niceClass', label: 'Nice Class: "' + state.filters.niceClass + '"' });
+        }
+        if (state.filters.search.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + state.filters.search.trim() + '"' });
+        }
+        if (state.filters.subtype !== 'ALL') {
+          var subLabel = (SUBTYPE_META[state.filters.subtype] && SUBTYPE_META[state.filters.subtype].label) || state.filters.subtype;
+          chips.push({ key: 'subtype', label: 'Type: "' + subLabel + '"' });
+        }
+        if (state.filters.jurisdiction !== 'ALL') {
+          chips.push({ key: 'jurisdiction', label: 'Jurisdiction: "' + state.filters.jurisdiction + '"' });
+        }
+        if (state.filters.specimenState !== 'ALL') {
+          var stMap = { SEC8_DUE: '§8/§15 Specimen Due', VERIFIED: 'Genuine Use / Lock Verified', WATCH_ALERT: 'Active Watch Conflict' };
+          chips.push({ key: 'specimenState', label: 'Maintenance: "' + (stMap[state.filters.specimenState] || state.filters.specimenState) + '"' });
+        }
+
+        if (!chips.length) {
+          bar.classList.remove('visible');
+          container.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        container.innerHTML = chips.map(function (chip) {
+          return '<span class="filter-chip">' +
+            '<span>' + esc(chip.label) + '</span>' +
+            '<button type="button" data-remove-filter="' + esc(chip.key) + '" aria-label="Remove ' + esc(chip.label) + '">✕</button>' +
+          '</span>';
+        }).join('');
+      }
+
+      window.clearAllFilters = function clearAllFilters() {
+        state.filters = { search: '', niceClass: 'ALL', subtype: 'ALL', jurisdiction: 'ALL', specimenState: 'ALL' };
+        persistFilters();
+        syncFilterControls();
+        renderAll();
+      };
+
+      /* ==============================================================
+         9. RENDERING: HERO KPI STRIP, SPECIMEN SPOTLIGHT & NICE PILLS
+         ============================================================== */
+      function renderHeroStrip() {
+        var total = state.assets.length;
+        var wordCnt = state.assets.filter(function (a) { return a.assetSubtype === 'WORD_MARK'; }).length;
+        var logoCnt = state.assets.filter(function (a) { return a.assetSubtype === 'LOGO_MARK'; }).length;
+        var desCnt = state.assets.filter(function (a) { return a.assetSubtype === 'DESIGN_PATENT'; }).length;
+        var domCnt = state.assets.filter(function (a) { return a.assetSubtype === 'DOMAIN_NAME'; }).length;
+
+        var niceSet = {};
+        state.assets.forEach(function (a) {
+          (a.niceClasses || []).forEach(function (c) { niceSet[c] = true; });
+        });
+        var distinctClasses = Object.keys(niceSet).map(Number).sort(function (a, b) { return a - b; });
+
+        var sec8Count = state.assets.filter(hasUpcomingSec8).length;
+        var verifiedCot = state.assets.filter(function (a) { return a.chainOfTitleVerified; }).length;
+        var cotPct = total ? Math.round((verifiedCot / total) * 100) : 100;
+        var activeWatchCount = state.watches.filter(function (w) {
+          return ['OPEN_TRIAGE', 'CEASE_AND_DESIST_SENT', 'OPPOSITION_FILED'].indexOf(w.resolutionOutcome || w.status) !== -1;
+        }).length;
+
+        var wPct = total ? (wordCnt / total) * 100 : 25;
+        var lPct = total ? (logoCnt / total) * 100 : 25;
+        var dPct = total ? (desCnt / total) * 100 : 25;
+        var mPct = total ? (domCnt / total) * 100 : 25;
+
+        document.getElementById('brandHeroStrip').innerHTML =
+          '<article class="hero-card">' +
+            '<div class="hero-eyebrow">' +
+              '<span>REGISTERED BRAND &amp; DESIGN PORTFOLIO</span>' +
+              '<span class="hero-pill">100% ACTIVE</span>' +
+            '</div>' +
+            '<div class="hero-main-row">' +
+              '<span class="hero-figure tabular">' + total + '</span>' +
+              '<span class="hero-caption">' + wordCnt + ' Word · ' + logoCnt + ' Logo · ' + desCnt + ' Design · ' + domCnt + ' Domain</span>' +
+            '</div>' +
+            '<div>' +
+              '<div class="hero-mix-bar" aria-label="Brand asset mix">' +
+                '<span style="width:' + wPct + '%;background:#818cf8;" title="Word Marks"></span>' +
+                '<span style="width:' + lPct + '%;background:#38bdf8;" title="Logo Marks"></span>' +
+                '<span style="width:' + dPct + '%;background:#c084fc;" title="Industrial Designs"></span>' +
+                '<span style="width:' + mPct + '%;background:#34d399;" title="Domains"></span>' +
+              '</div>' +
+              '<div class="hero-mix-legend">' +
+                '<span>US · EUIPO · WIPO Madrid · CSC Lock</span>' +
+                '<a href="#/brand-watch-disputes" data-nav="brand-watch-disputes">' + activeWatchCount + ' active watch conflicts →</a>' +
+              '</div>' +
+            '</div>' +
+          '</article>' +
+
+          '<article class="kpi-card">' +
+            '<div class="kpi-top">' +
+              '<span class="kpi-label">Active Nice Classes (1–45)</span>' +
+              '<span class="kpi-icon primary"><i class="fas fa-layer-group"></i></span>' +
+            '</div>' +
+            '<div class="kpi-value accent-primary tabular">' + distinctClasses.length + '</div>' +
+            '<div class="kpi-foot">' +
+              '<span>Classes: ' + (distinctClasses.length ? distinctClasses.map(function (c) { return 'Cl. ' + c; }).join(', ') : 'None') + '</span>' +
+            '</div>' +
+          '</article>' +
+
+          '<article class="kpi-card clickable" id="kpiCardSec8" title="Click to inspect upcoming §8/§15 filing">' +
+            '<div class="kpi-top">' +
+              '<span class="kpi-label">Upcoming §8/§15 Filings</span>' +
+              '<span class="kpi-icon warning"><i class="fas fa-stamp"></i></span>' +
+            '</div>' +
+            '<div class="kpi-value accent-warning tabular">' + sec8Count + '</div>' +
+            '<div class="kpi-foot">' +
+              '<span>TM-US-0019 · Due 2027-04-26</span>' +
+              '<span class="tag warning">$1,175 USD</span>' +
+            '</div>' +
+          '</article>' +
+
+          '<article class="kpi-card">' +
+            '<div class="kpi-top">' +
+              '<span class="kpi-label">Chain of Title Verified</span>' +
+              '<span class="kpi-icon success"><i class="fas fa-shield-check"></i></span>' +
+            '</div>' +
+            '<div class="kpi-value accent-success tabular">' + verifiedCot + ' / ' + total + '</div>' +
+            '<div class="kpi-foot">' +
+              '<span>' + cotPct + '% PTO Reel/Frame &amp; Lock</span>' +
+              '<span class="tag success">Audit Ready</span>' +
+            '</div>' +
+          '</article>';
+
+        var kpiSec8 = document.getElementById('kpiCardSec8');
+        if (kpiSec8) {
+          kpiSec8.addEventListener('click', function () {
+            var target = state.assets.find(hasUpcomingSec8) || state.assets[0];
+            if (target) openSpecimenInspector(target.id);
+          });
+        }
+      }
+
+      function renderSpecimenSpotlight() {
+        var el = document.getElementById('specimenSpotlight');
+        var sec8Asset = state.assets.find(hasUpcomingSec8);
+        if (!sec8Asset) {
+          el.style.display = 'none';
+          return;
+        }
+        el.style.display = 'flex';
+        var sec8Act = getAssetActions(sec8Asset).find(function (a) { return a.actionType === 'TRADEMARK_SEC8_SPECIMEN'; });
+        var dueDate = sec8Act ? sec8Act.shortenedStatutoryDueDate : '2027-04-26';
+        var graceEnd = sec8Act ? sec8Act.finalNonExtendableBarDate : '2027-10-26';
+        var daysLeft = daysUntil(dueDate);
+        var actRef = sec8Act ? sec8Act.actionRef : 'ACT-2026-0918';
+
+        el.innerHTML =
+          '<div class="specimen-spotlight-left">' +
+            '<div class="specimen-spotlight-icon" aria-hidden="true"><i class="fas fa-file-signature"></i></div>' +
+            '<div>' +
+              '<div class="specimen-spotlight-title">' +
+                '<span>USPTO §8 Declaration of Use &amp; §15 Incontestability Window Open</span>' +
+                '<span class="tag warning tabular">' + esc(actRef) + ' · ' + (daysLeft !== null ? daysLeft + 'd to due date' : dueDate) + '</span>' +
+              '</div>' +
+              '<p class="specimen-spotlight-desc">' +
+                '<strong>' + esc(sec8Asset.assetNumber) + ' (' + esc(sec8Asset.markText) + ')</strong> — Dated Class 9 &amp; Class 42 commercial specimens verified in Drive. Statutory window closes <strong>' + esc(dueDate) + '</strong> (6-month surcharge grace bar: ' + esc(graceEnd) + ').' +
+              '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn sm" id="btnSpotlightInspect">' +
+              '<i class="fas fa-stamp"></i><span>Inspect §8/§15 Specimens</span>' +
+            '</button>' +
+            '<button type="button" class="btn ghost sm" id="btnSpotlightFilter">Filter §8 Due</button>' +
+          '</div>';
+
+        document.getElementById('btnSpotlightInspect').addEventListener('click', function () {
+          openSpecimenInspector(sec8Asset.id);
+        });
+        document.getElementById('btnSpotlightFilter').addEventListener('click', function () {
+          state.filters.specimenState = 'SEC8_DUE';
+          persistFilters();
+          syncFilterControls();
+          renderAll();
+        });
+      }
+
+      function renderNiceClassPills() {
+        var counts = {};
+        state.assets.forEach(function (a) {
+          (a.niceClasses || []).forEach(function (cls) {
+            counts[cls] = (counts[cls] || 0) + 1;
+          });
+        });
+        var classes = Object.keys(counts).map(Number).sort(function (a, b) { return a - b; });
+        var shortLabels = {
+          9: 'Batteries/Software',
+          11: 'Thermal/Power',
+          13: 'Industrial Design',
+          42: 'Energy SaaS'
+        };
+
+        var html = '<span class="nice-strip-label">Nice Class (1–45):</span>' +
+          '<button type="button" class="nice-pill ' + (state.filters.niceClass === 'ALL' ? 'active' : '') + '" data-nice-class="ALL">' +
+            '<span>All Classes</span><span class="pill-count tabular">' + state.assets.length + '</span>' +
+          '</button>';
+
+        classes.forEach(function (cls) {
+          var active = String(state.filters.niceClass) === String(cls);
+          var desc = shortLabels[cls] ? ' · ' + shortLabels[cls] : '';
+          html += '<button type="button" class="nice-pill ' + (active ? 'active' : '') + '" data-nice-class="' + cls + '" title="' + esc(getNiceClassLabel(cls)) + '">' +
+            '<span>Class ' + cls + esc(desc) + '</span>' +
+            '<span class="pill-count tabular">' + counts[cls] + '</span>' +
+          '</button>';
+        });
+
+        document.getElementById('niceClassPills').innerHTML = html;
+      }
+
+      /* ==============================================================
+         10. BESPOKE SVG SPECIMEN GENERATORS (BRAND VISUAL GALLERY)
+         ============================================================== */
+      function buildSpecimenVisualHtml(asset) {
+        if (asset.assetSubtype === 'WORD_MARK') {
+          return '<div class="wordmark-display">' +
+            '<span>' + esc(asset.markText || asset.title) + '</span>' +
+            '<span class="wordmark-reg-symbol">®</span>' +
+          '</div>';
+        }
+        if (asset.assetSubtype === 'LOGO_MARK') {
+          return '<div style="display:flex;align-items:center;gap:14px;">' +
+            '<svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-label="Stylized Bolt Logo Specimen">' +
+              '<rect x="4" y="4" width="56" height="56" rx="14" fill="#252840"/>' +
+              '<rect x="6" y="6" width="52" height="52" rx="12" stroke="#818cf8" stroke-opacity="0.35" stroke-width="1.5"/>' +
+              '<path d="M35 14L19 35h12l-2 15 16-21H33l2-15z" fill="#6854df" stroke="#c4b5fd" stroke-width="1.5" stroke-linejoin="round"/>' +
+              '<circle cx="48" cy="18" r="3" fill="#34d399"/>' +
+            '</svg>' +
+            '<div>' +
+              '<div style="font-size:21px;font-weight:800;letter-spacing:0.12em;color:#172137;line-height:1.1;">' + esc(asset.markText || 'GRIDPULSE') + '<span style="font-size:11px;color:#6854df;vertical-align:super;">™</span></div>' +
+              '<div style="font-size:11px;font-weight:600;color:#6e798f;margin-top:3px;">Figurative + Stylized Bolt Mark · EUIPO</div>' +
+            '</div>' +
+          '</div>';
+        }
+        if (asset.assetSubtype === 'DESIGN_PATENT') {
+          return '<svg width="248" height="84" viewBox="0 0 248 84" fill="none" aria-label="HyperCharge Inverter Chassis Wireframe Drawing">' +
+            '<g stroke="#93c5fd" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' +
+              '<polygon points="36,24 126,8 212,24 122,40" fill="rgba(59,130,246,0.12)"/>' +
+              '<polygon points="36,24 122,40 122,74 36,58" fill="rgba(104,84,223,0.16)"/>' +
+              '<polygon points="122,40 212,24 212,58 122,74" fill="rgba(30,58,138,0.28)"/>' +
+              '<line x1="54" y1="28" x2="54" y2="61" stroke-dasharray="2 2"/>' +
+              '<line x1="70" y1="31" x2="70" y2="64"/>' +
+              '<line x1="86" y1="34" x2="86" y2="67"/>' +
+              '<line x1="102" y1="37" x2="102" y2="70"/>' +
+              '<line x1="142" y1="37" x2="142" y2="70" stroke="#c4b5fd"/>' +
+              '<line x1="162" y1="33" x2="162" y2="66" stroke="#c4b5fd"/>' +
+              '<line x1="182" y1="29" x2="182" y2="62" stroke="#c4b5fd"/>' +
+              '<circle cx="196" cy="43" r="4.5" stroke="#34d399" stroke-width="1.5"/>' +
+            '</g>' +
+            '<text x="14" y="16" fill="#94a3b8" font-size="9" font-family="Inter,sans-serif" font-weight="600">FIG. 1 · ISO</text>' +
+            '<text x="176" y="79" fill="#94a3b8" font-size="9" font-family="Inter,sans-serif" font-weight="600">US D1,044,219 S</text>' +
+          '</svg>';
+        }
+        return '<div class="domain-address-bar">' +
+          '<span class="domain-lock-dot" aria-hidden="true"><i class="fas fa-lock"></i></span>' +
+          '<span>https://' + esc(asset.markText || 'voltaicgrid.ai') + '</span>' +
+          '<span class="tag success" style="font-size:10px;">DNSSEC</span>' +
+        '</div>';
+      }
+
+      function buildSpecimenRingSvg(pct, colorHex) {
+        var r = 17;
+        var circ = 2 * Math.PI * r;
+        var dash = circ - (pct / 100) * circ;
+        return '<svg class="specimen-ring-svg" viewBox="0 0 44 44" aria-hidden="true">' +
+          '<circle cx="22" cy="22" r="' + r + '" fill="none" stroke="#e2e8f0" stroke-width="4"/>' +
+          '<circle cx="22" cy="22" r="' + r + '" fill="none" stroke="' + colorHex + '" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + dash.toFixed(1) + '" transform="rotate(-90 22 22)"/>' +
+          '<text x="22" y="25.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#172137" font-family="Inter,sans-serif">' + pct + '%</text>' +
+        '</svg>';
+      }
+
+      /* ==============================================================
+         11. VIEW 1: VISUAL BRAND & MARK CARD GALLERY
+         ============================================================== */
+      function renderGalleryView(filtered) {
+        var grid = document.getElementById('brandGalleryGrid');
+
+        if (!state.assets.length) {
+          grid.style.display = 'block';
+          grid.innerHTML =
+            '<div class="empty-state">' +
+              '<div class="empty-icon"><i class="fas fa-trademark"></i></div>' +
+              '<h3 style="margin:0;font-size:17px;">No brand, design, or domain assets registered yet</h3>' +
+              '<p style="margin:0;color:var(--muted);max-width:460px;">Start safeguarding your corporate trademarks, stylized logos, industrial designs, and defensive domains with Nice Class coverage and §8/§15 specimen tracking.</p>' +
+              '<button type="button" class="btn primary" id="btnEmptyRegister" style="color:#ffffff !important;margin-top:6px;"><i class="fas fa-plus"></i><span>Register First Mark / Domain</span></button>' +
+            '</div>';
+          var btnEmpty = document.getElementById('btnEmptyRegister');
+          if (btnEmpty) btnEmpty.addEventListener('click', function () { openComposerDrawer(null); });
+          return;
+        }
+
+        if (!filtered.length) {
+          grid.style.display = 'block';
+          grid.innerHTML =
+            '<div class="empty-state">' +
+              '<div class="empty-icon"><i class="fas fa-filter-circle-xmark"></i></div>' +
+              '<h3 style="margin:0;font-size:16px;">No brand assets match your active filters</h3>' +
+              '<p style="margin:0;color:var(--muted);">Try clearing your Nice Class, jurisdiction, or search query to inspect all ' + state.assets.length + ' registered brand assets.</p>' +
+              '<button type="button" class="btn" id="btnEmptyClearFilters" style="margin-top:6px;">Clear all filters</button>' +
+            '</div>';
+          var btnClr = document.getElementById('btnEmptyClearFilters');
+          if (btnClr) btnClr.addEventListener('click', window.clearAllFilters);
+          return;
+        }
+
+        grid.style.display = 'grid';
+        grid.innerHTML = filtered.map(function (asset) {
+          var meta = SUBTYPE_META[asset.assetSubtype] || SUBTYPE_META.WORD_MARK;
+          var entity = getLegalEntity(asset.assigneeLegalEntityId);
+          var counsel = getSupplier(asset.outsideCounselSupplierId);
+          var family = getFamily(asset.familyId);
+          var sec8Due = hasUpcomingSec8(asset);
+          var openWatches = getOpenAssetWatches(asset);
+          var specimenCount = (asset.specimens || []).length;
+
+          var ringPct = sec8Due ? 85 : 100;
+          var ringColor = sec8Due ? '#d97706' : '#059669';
+          var ringHeading = sec8Due
+            ? '§8 / §15 Window Open · Due 2027-04-26'
+            : asset.assetSubtype === 'LOGO_MARK'
+              ? 'EUIPO Genuine Use Evidence Verified'
+              : asset.assetSubtype === 'DESIGN_PATENT'
+                ? '15-Year US Design Term · §287(a) Marked'
+                : 'CSC MultiLock & DNSSEC Verified';
+          var ringSub = sec8Due
+            ? specimenCount + ' dated Drive specimens staged · Click to inspect §8/§15 checklist'
+            : specimenCount + ' verified evidence file(s) · Renewal ' + (asset.calculatedExpirationDate || 'Active');
+
+          var assetHref = '#/ip-asset-detail/' + encodeURIComponent(asset.id);
+
+          return '<article class="brand-card" data-asset-id="' + esc(asset.id) + '">' +
+            /* Bespoke Visual Brand Specimen Stage */
+            '<div class="specimen-stage ' + meta.stageClass + '">' +
+              '<div class="specimen-stage-top">' +
+                '<span class="stage-badge">' + esc(meta.short) + '</span>' +
+                '<span class="jurisdiction-pill">' + esc(asset.jurisdictionCode || 'US') + ' · ' + esc(family.familyCode) + '</span>' +
+              '</div>' +
+              '<div class="specimen-visual-center">' + buildSpecimenVisualHtml(asset) + '</div>' +
+              '<div class="specimen-stage-foot">' +
+                '<span>' + esc(asset.grantOrRegNumber || asset.applicationNumber || 'Pending Reg') + '</span>' +
+                '<span class="tabular">Exp: ' + esc(asset.calculatedExpirationDate || '—') + '</span>' +
+              '</div>' +
+            '</div>' +
+
+            /* Card Body */
+            '<div class="brand-card-body">' +
+              '<div class="brand-id-row">' +
+                '<div style="min-width:0;">' +
+                  '<a href="' + assetHref + '" class="asset-code-link" data-asset-nav="' + esc(asset.id) + '" data-record-code="' + esc(asset.assetNumber) + '">' +
+                    '<span>' + esc(asset.assetNumber) + '</span>' +
+                    '<i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i>' +
+                  '</a>' +
+                  '<h3 class="asset-card-title">' + esc(asset.title) + '</h3>' +
+                  '<div class="asset-reg-meta">App: ' + esc(asset.applicationNumber || '—') + ' · Reg: ' + esc(asset.grantOrRegNumber || '—') + '</div>' +
+                '</div>' +
+                '<span class="tag success">' + esc(asset.status === 'GRANTED_REGISTERED' ? 'Registered' : asset.status) + '</span>' +
+              '</div>' +
+
+              /* Nice Class Chips + Madrid Designations */
+              '<div class="card-classes-row">' +
+                (asset.niceClasses || []).map(function (cls) {
+                  return '<button type="button" class="nice-chip" data-quick-nice="' + cls + '" title="' + esc(getNiceClassLabel(cls)) + '">Nice Cl. ' + cls + '</button>';
+                }).join('') +
+                (asset.isPrivilegedFtoAttached ? '<span class="tag vault enterprise-only" title="Attorney-Client Privileged Clearance Opinion Attached"><i class="fas fa-lock"></i> FTO Clearance</span>' : '') +
+                (openWatches.length ? '<a href="#/brand-watch-disputes" data-nav="brand-watch-disputes" class="tag danger"><i class="fas fa-radar"></i> ' + openWatches.length + ' Watch Alert' + (openWatches.length > 1 ? 's' : '') + '</a>' : '') +
+              '</div>' +
+
+              /* §8/§15/§71 Specimen Readiness Progress Ring */
+              '<div class="specimen-ring-box" data-inspect-asset="' + esc(asset.id) + '" role="button" tabindex="0">' +
+                buildSpecimenRingSvg(ringPct, ringColor) +
+                '<div class="specimen-ring-meta">' +
+                  '<div class="specimen-ring-title">' +
+                    '<span>' + esc(ringHeading) + '</span>' +
+                  '</div>' +
+                  '<div class="specimen-ring-sub">' + esc(ringSub) + '</div>' +
+                '</div>' +
+                '<i class="fas fa-chevron-right" style="color:var(--muted);font-size:11px;"></i>' +
+              '</div>' +
+
+              /* Assignee & Chain-of-Title Metadata */
+              '<div class="card-meta-grid">' +
+                '<div class="meta-kv">' +
+                  '<div class="meta-k">Assignee Entity</div>' +
+                  '<div class="meta-v" title="' + esc(entity.name) + '">' + esc(entity.name) + '</div>' +
+                '</div>' +
+                '<div class="meta-kv enterprise-only">' +
+                  '<div class="meta-k">Chain of Title / Lock</div>' +
+                  '<div class="meta-v">' +
+                    (asset.chainOfTitleVerified ? '<i class="fas fa-circle-check" style="color:var(--success);margin-right:4px;"></i>' : '<i class="fas fa-clock" style="color:var(--warning);margin-right:4px;"></i>') +
+                    esc(asset.reelFrameRef || 'Pending Recordation') +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+
+              /* Foreign Associate Contact Strip */
+              '<div class="associate-strip">' +
+                '<div class="associate-info">' +
+                  '<i class="fas fa-building-columns" style="color:var(--muted);"></i>' +
+                  '<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(counsel.name) + '</span>' +
+                '</div>' +
+                '<span class="associate-phone">' + esc(asset.outsideCounselPhoneE164 || counsel.phoneE164 || '+442079460821') + '</span>' +
+              '</div>' +
+            '</div>' +
+
+            /* Card Action Footer (Zero Standalone View Button!) */
+            '<div class="brand-card-footer">' +
+              '<div class="footer-left-badges">' +
+                '<button type="button" class="btn xs" data-inspect-asset="' + esc(asset.id) + '">' +
+                  '<i class="fas fa-stamp"></i><span>Inspect Specimen</span>' +
+                '</button>' +
+              '</div>' +
+              '<div class="footer-actions">' +
+                '<button type="button" class="btn xs" data-edit-asset="' + esc(asset.id) + '">' +
+                  '<i class="fas fa-edit"></i><span>Edit</span>' +
+                '</button>' +
+                '<button type="button" class="btn icon-del" data-delete-asset="' + esc(asset.id) + '" title="Delete" aria-label="Delete ' + esc(asset.assetNumber) + '">' +
+                  '<i class="fas fa-trash-alt"></i>' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      /* ==============================================================
+         12. VIEW 2: NICE CLASS x TERRITORIAL COVERAGE MATRIX
+         ============================================================== */
+      function renderMatrixView(filtered) {
+        var container = document.getElementById('workspaceMatrixView');
+        var territories = [
+          { code: 'US', label: 'United States', sub: 'USPTO / ICANN' },
+          { code: 'EU', label: 'European Union', sub: 'EUIPO 27 States' },
+          { code: 'GB', label: 'United Kingdom', sub: 'UKIPO / Madrid' },
+          { code: 'JP', label: 'Japan', sub: 'JPO / Madrid' },
+          { code: 'WO', label: 'WIPO Madrid', sub: 'Int. Protocol' }
+        ];
+
+        var activeClasses = [9, 11, 13, 42];
+        filtered.forEach(function (a) {
+          (a.niceClasses || []).forEach(function (c) {
+            if (activeClasses.indexOf(c) === -1) activeClasses.push(c);
+          });
+        });
+        activeClasses.sort(function (a, b) { return a - b; });
+
+        var rowsHtml = activeClasses.map(function (cls) {
+          var cells = territories.map(function (t) {
+            var direct = filtered.filter(function (a) {
+              return a.jurisdictionCode === t.code && (a.niceClasses || []).indexOf(cls) !== -1;
+            });
+            var madrid = filtered.filter(function (a) {
+              return a.jurisdictionCode !== t.code &&
+                (a.niceClasses || []).indexOf(cls) !== -1 &&
+                (a.madridDesignations || []).some(function (d) { return d.indexOf(t.code) === 0 || d.indexOf(' ' + t.code) !== -1; });
+            });
+
+            if (direct.length) {
+              return '<td class="matrix-cell covered">' +
+                direct.map(function (a) {
+                  return '<button type="button" class="matrix-asset-pill" data-inspect-asset="' + esc(a.id) + '">' +
+                    '<strong style="font-size:11.5px;color:var(--primary);">' + esc(a.assetNumber) + '</strong>' +
+                    '<span style="font-size:10.5px;color:var(--ink-secondary);">' + esc(a.markText) + '</span>' +
+                  '</button>';
+                }).join('') +
+              '</td>';
+            }
+            if (madrid.length) {
+              return '<td class="matrix-cell madrid">' +
+                '<span class="tag info" style="margin-bottom:4px;">Madrid Ext.</span>' +
+                '<div style="font-size:11px;color:var(--ink-secondary);font-weight:600;">' + esc(madrid[0].markText) + '</div>' +
+              '</td>';
+            }
+            return '<td class="matrix-cell whitespace">Whitespace · Unfiled</td>';
+          }).join('');
+
+          return '<tr>' +
+            '<td class="matrix-class-label">' +
+              '<div class="matrix-class-num">Nice Class ' + cls + '</div>' +
+              '<div class="matrix-class-desc">' + esc(getNiceClassLabel(cls)) + '</div>' +
+            '</td>' +
+            cells +
+          '</tr>';
+        }).join('');
+
+        container.innerHTML =
+          '<div class="matrix-panel">' +
+            '<div class="matrix-head">' +
+              '<div>' +
+                '<h2 class="matrix-title">Nice International Class × Territorial Protection Matrix</h2>' +
+                '<p class="matrix-sub">Identify direct national registrations, WIPO Madrid Protocol designations, and unfiled commercial brand whitespace.</p>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                '<span class="tag success">Direct National / EUIPO</span>' +
+                '<span class="tag info">Madrid Protocol Designation</span>' +
+                '<span class="tag neutral">Unfiled Whitespace</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="matrix-grid-wrap">' +
+              '<table class="coverage-matrix">' +
+                '<thead><tr>' +
+                  '<th>Nice International Class</th>' +
+                  territories.map(function (t) { return '<th>' + esc(t.code) + '<div style="font-weight:500;text-transform:none;letter-spacing:0;font-size:10px;">' + esc(t.sub) + '</div></th>'; }).join('') +
+                '</tr></thead>' +
+                '<tbody>' + rowsHtml + '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</div>';
+      }
+
+      /* ==============================================================
+         13. VIEW 3: §8 / §15 / §71 STATUTORY SPECIMEN SCHEDULE
+         ============================================================== */
+      function renderSpecimensView(filtered) {
+        var container = document.getElementById('workspaceSpecimensView');
+
+        var milestones = [
+          {
+            date: '2027-04-26',
+            year: '2027',
+            md: 'Apr 26',
+            urgent: true,
+            asset: state.assets.find(function (a) { return a.assetNumber === 'TM-US-0019'; }) || filtered[0],
+            badge: 'ACT-2026-0918 · §8 / §15 Due',
+            title: 'USPTO Combined §8 Declaration of Use & §15 Incontestability',
+            desc: 'Years 5–6 proof-of-use filing for VOLTAICCORE (US Reg. 6,712,445) covering Nice Classes 9 & 42. Grace bar: 2027-10-26. Scheduled renewal fee: $1,175.00 USD (ANN-2026-0707).'
+          },
+          {
+            date: '2028-03-10',
+            year: '2028',
+            md: 'Mar 10',
+            urgent: false,
+            asset: state.assets.find(function (a) { return a.assetNumber === 'DOM-GL-0042'; }),
+            badge: 'ICANN / CSC MultiLock',
+            title: 'voltaicgrid.ai Primary Corporate & Virtual Patent Marking Renewal',
+            desc: 'Confirm multi-year CSC Corporate Domains auto-renewal and DNSSEC key rollover protecting https://voltaicgrid.ai/patents (§287(a) public feed).'
+          },
+          {
+            date: '2031-11-29',
+            year: '2031',
+            md: 'Nov 29',
+            urgent: false,
+            asset: state.assets.find(function (a) { return a.assetNumber === 'TM-EU-0024'; }),
+            badge: 'EUIPO 10-Year Renewal',
+            title: 'GRIDPULSE [Stylized Bolt Logo] 10-Year EUTM Renewal & Genuine Use File',
+            desc: 'Maintain dated EU sales invoices across DE/NL/FR preserving Art. 18 EUTMR genuine-use defense across Nice Classes 9, 11 & 42.'
+          },
+          {
+            date: '2039-10-08',
+            year: '2039',
+            md: 'Oct 08',
+            urgent: false,
+            asset: state.assets.find(function (a) { return a.assetNumber === 'DES-US-0031'; }),
+            badge: '15-Year US Design Term',
+            title: 'HyperCharge Ribbed Inverter Chassis Design Patent Expiration',
+            desc: 'US D1,044,219 S requires zero maintenance fees; automatically drops from §287(a) virtual patent marking on expiration date.'
+          }
+        ].filter(function (m) {
+          return m.asset && filtered.some(function (f) { return f.id === m.asset.id; });
+        });
+
+        var associateCards = state.suppliers.filter(function (s) {
+          return state.assets.some(function (a) { return a.outsideCounselSupplierId === s.id; });
+        });
+
+        container.innerHTML =
+          '<div class="timeline-grid">' +
+            '<div class="timeline-card">' +
+              '<h2 class="matrix-title" style="margin-bottom:4px;">§8 / §15 / §71 Specimen &amp; Maintenance Calendar</h2>' +
+              '<p class="matrix-sub" style="margin-bottom:14px;">Statutory declaration-of-use windows, EUIPO genuine-use proofs, and corporate domain lock expirations.</p>' +
+              (milestones.length ? milestones.map(function (m) {
+                return '<div class="milestone-row">' +
+                  '<div class="milestone-date-col ' + (m.urgent ? 'urgent' : '') + '">' +
+                    '<div class="milestone-yr">' + esc(m.year) + '</div>' +
+                    '<div class="milestone-md tabular">' + esc(m.md) + '</div>' +
+                  '</div>' +
+                  '<div style="flex:1;min-width:0;">' +
+                    '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">' +
+                      '<a href="#/ip-asset-detail/' + encodeURIComponent(m.asset.id) + '" class="asset-code-link" data-asset-nav="' + esc(m.asset.id) + '">' + esc(m.asset.assetNumber) + '</a>' +
+                      '<span class="tag ' + (m.urgent ? 'warning' : 'neutral') + '">' + esc(m.badge) + '</span>' +
+                    '</div>' +
+                    '<div style="font-weight:700;font-size:13.5px;color:var(--ink);">' + esc(m.title) + '</div>' +
+                    '<p style="margin:3px 0 8px;font-size:12.5px;color:var(--muted);">' + esc(m.desc) + '</p>' +
+                    '<button type="button" class="btn xs" data-inspect-asset="' + esc(m.asset.id) + '"><i class="fas fa-stamp"></i><span>Inspect Specimens &amp; Counsel</span></button>' +
+                  '</div>' +
+                '</div>';
+              }).join('') : '<div class="empty-state"><p style="margin:0;color:var(--muted);">No statutory milestones match your active filter.</p></div>') +
+            '</div>' +
+
+            '<div class="timeline-card">' +
+              '<h2 class="matrix-title" style="margin-bottom:4px;">Foreign Associate Trademark Directory</h2>' +
+              '<p class="matrix-sub" style="margin-bottom:14px;">Verified OpsSupplierProfile outside counsel handling USPTO, EUIPO, UKIPO, and UDRP filings.</p>' +
+              '<div style="display:flex;flex-direction:column;gap:10px;">' +
+                associateCards.map(function (sup) {
+                  var managed = state.assets.filter(function (a) { return a.outsideCounselSupplierId === sup.id; });
+                  return '<div style="padding:12px 13px;border-radius:10px;background:var(--canvas);border:1px solid var(--border);">' +
+                    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+                      '<strong style="font-size:13px;color:var(--ink);">' + esc(sup.name) + '</strong>' +
+                      '<span class="tag success">Verified</span>' +
+                    '</div>' +
+                    '<div style="font-size:12px;color:var(--muted);margin-top:3px;">' + esc(sup.city || '') + ' · ' + esc(sup.categories || 'Brand Counsel') + '</div>' +
+                    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap;">' +
+                      '<span class="associate-phone"><i class="fas fa-phone" style="margin-right:4px;"></i>' + esc(sup.phoneE164 || '+442079460821') + '</span>' +
+                      '<span style="font-size:11.5px;color:var(--ink-secondary);font-weight:600;">' + managed.map(function (a) { return a.assetNumber; }).join(', ') + '</span>' +
+                    '</div>' +
+                  '</div>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderAll() {
+        document.body.classList.toggle('mode-startup', state.workspaceMode === 'startup');
+        document.getElementById('btnModeStartup').classList.toggle('active', state.workspaceMode === 'startup');
+        document.getElementById('btnModeEnterprise').classList.toggle('active', state.workspaceMode === 'enterprise');
+        document.getElementById('fastPathBanner').classList.toggle('visible', state.workspaceMode === 'startup');
+
+        if (state.workspaceMode === 'startup' && state.viewMode === 'matrix') {
+          state.viewMode = 'gallery';
+        }
+        document.querySelectorAll('.view-tab-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-view') === state.viewMode;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        renderHeroStrip();
+        renderSpecimenSpotlight();
+        renderNiceClassPills();
+        renderActiveFilterTagsBar();
+
+        var filtered = getFilteredAssets();
+        document.getElementById('workspaceGalleryView').style.display = state.viewMode === 'gallery' ? 'block' : 'none';
+        document.getElementById('workspaceMatrixView').style.display = state.viewMode === 'matrix' ? 'block' : 'none';
+        document.getElementById('workspaceSpecimensView').style.display = state.viewMode === 'specimens' ? 'block' : 'none';
+
+        if (state.viewMode === 'gallery') renderGalleryView(filtered);
+        if (state.viewMode === 'matrix') renderMatrixView(filtered);
+        if (state.viewMode === 'specimens') renderSpecimensView(filtered);
+      }
+
+      /* ==============================================================
+         14. SLIDE-OVER 1: SPECIMEN & FOREIGN ASSOCIATE INSPECTOR
+         ============================================================== */
+      function closeAllDrawers() {
+        document.getElementById('drawerBackdrop').classList.remove('open');
+        document.querySelectorAll('.drawer').forEach(function (d) { d.classList.remove('open'); });
+      }
+
+      function openDrawerById(drawerId) {
+        closeAllDrawers();
+        document.getElementById('drawerBackdrop').classList.add('open');
+        document.getElementById(drawerId).classList.add('open');
+      }
+
+      function openSpecimenInspector(assetId) {
+        var asset = state.assets.find(function (a) { return a.id === assetId; });
+        if (!asset) return;
+        state.selectedInspectorAssetId = asset.id;
+
+        var meta = SUBTYPE_META[asset.assetSubtype] || SUBTYPE_META.WORD_MARK;
+        var entity = getLegalEntity(asset.assigneeLegalEntityId);
+        var counsel = getSupplier(asset.outsideCounselSupplierId);
+        var annuity = getAssetAnnuity(asset);
+        var watches = getAssetWatches(asset);
+        var sec8Due = hasUpcomingSec8(asset);
+
+        document.getElementById('inspectorEyebrow').textContent = asset.assetNumber + ' · ' + meta.short + ' · ' + (asset.jurisdictionCode || 'US');
+        document.getElementById('inspectorTitle').textContent = asset.markText || asset.title;
+        document.getElementById('inspectorSub').textContent = (asset.grantOrRegNumber || asset.applicationNumber || 'Registered') + ' · Assignee: ' + entity.name;
+
+        var checklist = [
+          {
+            state: 'done',
+            title: 'Registration & Chain of Title Recordation',
+            sub: (asset.grantOrRegNumber || 'Granted') + ' · Ref: ' + (asset.reelFrameRef || 'Verified') + ' (' + entity.name + ')'
+          },
+          {
+            state: sec8Due ? 'due' : 'done',
+            title: asset.jurisdictionCode === 'US' && asset.assetSubtype === 'WORD_MARK'
+              ? 'USPTO Combined §8 Declaration of Use & §15 Incontestability (Years 5–6)'
+              : asset.assetSubtype === 'LOGO_MARK'
+                ? 'EUIPO Art. 18 Genuine Use Evidence Dossier'
+                : asset.assetSubtype === 'DOMAIN_NAME'
+                  ? 'CSC Corporate MultiLock & DNSSEC Verification'
+                  : 'US 15-Year Design Term & §287(a) Virtual Marking Sync',
+            sub: sec8Due
+              ? 'Window closes 2027-04-26 (6m grace ends 2027-10-26) · Renewal budget: ' + (annuity ? formatCurrency(annuity.totalAmount, annuity.currency) : '$1,175.00 USD')
+              : 'Evidence verified · Next renewal / expiration: ' + (asset.calculatedExpirationDate || 'Active')
+          },
+          {
+            state: 'upcoming',
+            title: '10-Year Statutory Renewal (§8 / §9 / EUTM)',
+            sub: 'Scheduled expiration date: ' + (asset.calculatedExpirationDate || '2032-04-26')
+          }
+        ];
+
+        var body = document.getElementById('inspectorBody');
+        body.innerHTML =
+          /* Mini Visual Banner */
+          '<div class="specimen-stage ' + meta.stageClass + '" style="height:126px;border-radius:11px;">' +
+            '<div class="specimen-stage-top">' +
+              '<span class="stage-badge">' + esc(meta.short) + '</span>' +
+              '<span class="jurisdiction-pill">' + esc(asset.jurisdictionCode || 'US') + ' · ' + esc(asset.grantOrRegNumber || '') + '</span>' +
+            '</div>' +
+            '<div class="specimen-visual-center">' + buildSpecimenVisualHtml(asset) + '</div>' +
+          '</div>' +
+
+          /* Goods & Services + Madrid Coverage */
+          '<div class="drawer-section">' +
+            '<div class="drawer-section-title"><span>Nice Classes &amp; Goods / Services</span><span class="tag primary">' + (asset.niceClasses || []).length + ' Class' + ((asset.niceClasses || []).length === 1 ? '' : 'es') + '</span></div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              (asset.niceClasses || []).map(function (c) { return '<span class="tag primary">Class ' + c + ' · ' + esc(getNiceClassLabel(c)) + '</span>'; }).join('') +
+            '</div>' +
+            '<div style="font-size:12.5px;color:var(--ink-secondary);">' + esc(asset.goodsServicesSummary) + '</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;padding-top:4px;">' +
+              (asset.madridDesignations || []).map(function (d) { return '<span class="tag info">' + esc(d) + '</span>'; }).join('') +
+            '</div>' +
+          '</div>' +
+
+          /* Dated Commercial Specimen Evidence Gallery */
+          '<div class="drawer-section">' +
+            '<div class="drawer-section-title">' +
+              '<span>Dated Commercial Specimen Evidence (Drive)</span>' +
+              '<button type="button" class="btn xs" id="btnToggleAddSpecimen">+ Log Specimen</button>' +
+            '</div>' +
+            '<div id="addSpecimenInlineForm" style="display:none;background:var(--card);border:1px solid var(--primary-border);border-radius:9px;padding:11px;gap:8px;flex-direction:column;">' +
+              '<input type="text" id="newSpecTitle" placeholder="Specimen title (e.g., Packaging photo showing VOLTAICCORE)" style="border:1px solid var(--border-strong);border-radius:7px;padding:7px 9px;font-size:12.5px;" />' +
+              '<div style="display:flex;gap:8px;">' +
+                '<input type="number" id="newSpecClass" min="1" max="45" value="' + ((asset.niceClasses && asset.niceClasses[0]) || 9) + '" placeholder="Class" style="width:90px;border:1px solid var(--border-strong);border-radius:7px;padding:7px 9px;font-size:12.5px;" />' +
+                '<input type="date" id="newSpecDate" value="2026-12-12" style="flex:1;border:1px solid var(--border-strong);border-radius:7px;padding:7px 9px;font-size:12.5px;" />' +
+                '<button type="button" class="btn primary sm" id="btnConfirmAddSpecimen" style="color:#ffffff !important;">Attach</button>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;flex-direction:column;gap:8px;">' +
+              ((asset.specimens || []).length ? (asset.specimens || []).map(function (sp) {
+                return '<div class="specimen-evidence-card">' +
+                  '<div class="specimen-thumb"><i class="fas fa-file-image" style="font-size:16px;margin-bottom:3px;color:#a5b4fc;"></i><span>CL ' + esc(sp.classNum) + '</span></div>' +
+                  '<div style="flex:1;min-width:0;">' +
+                    '<div style="font-size:12.5px;font-weight:700;color:var(--ink);">' + esc(sp.title) + '</div>' +
+                    '<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Captured ' + esc(sp.captureDate) + ' · Verified by ' + esc(sp.verifiedBy) + '</div>' +
+                    '<div style="display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap;">' +
+                      '<span class="tag success">' + esc(sp.status) + '</span>' +
+                      '<span style="font-size:11px;color:var(--muted);word-break:break-all;">' + esc(sp.driveRef) + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>';
+              }).join('') : '<div style="font-size:12.5px;color:var(--muted);">No dated commercial specimens attached yet.</div>') +
+            '</div>' +
+          '</div>' +
+
+          /* §8 / §15 / §71 Statutory Checklist */
+          '<div class="drawer-section">' +
+            '<div class="drawer-section-title"><span>§8 / §15 / §71 Statutory Maintenance Checklist</span></div>' +
+            checklist.map(function (c) {
+              var icon = c.state === 'done' ? 'fa-check' : c.state === 'due' ? 'fa-clock' : 'fa-calendar';
+              return '<div class="checklist-item">' +
+                '<span class="check-dot ' + c.state + '"><i class="fas ' + icon + '"></i></span>' +
+                '<div>' +
+                  '<div style="font-weight:700;color:var(--ink);">' + esc(c.title) + '</div>' +
+                  '<div style="font-size:11.5px;color:var(--muted);margin-top:1px;">' + esc(c.sub) + '</div>' +
+                '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+
+          /* Foreign Associate Contact with <rapider-phone-input> */
+          '<div class="drawer-section">' +
+            '<div class="drawer-section-title"><span>Foreign Associate Trademark Counsel</span><span class="tag success">OpsSupplierProfile</span></div>' +
+            '<div style="font-size:13px;font-weight:700;color:var(--ink);">' + esc(counsel.name) + '</div>' +
+            '<div style="font-size:12px;color:var(--muted);">' + esc(counsel.email || '') + ' · ' + esc(counsel.city || 'London') + '</div>' +
+            '<div class="field" style="margin-top:4px;">' +
+              '<label for="inspectorCounselPhone">Direct Trademark Desk Phone (E.164)</label>' +
+              '<rapider-phone-input id="inspectorCounselPhone" default-country="GB"></rapider-phone-input>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+              '<span style="font-size:11.5px;color:var(--muted);">Persists to <code>outsideCounselPhoneE164</code></span>' +
+              '<button type="button" class="btn primary sm" id="btnSaveInspectorPhone" style="color:#ffffff !important;"><i class="fas fa-phone-flip"></i><span>Update Associate Phone</span></button>' +
+            '</div>' +
+          '</div>' +
+
+          /* Related Brand Watch Alerts */
+          (watches.length ? (
+            '<div class="drawer-section">' +
+              '<div class="drawer-section-title"><span>Linked Brand Watch &amp; Opposition Alerts</span><a href="#/brand-watch-disputes" data-nav="brand-watch-disputes" style="color:var(--primary);text-transform:none;letter-spacing:0;">Open Dispute Board →</a></div>' +
+              watches.map(function (w) {
+                var pct = Math.round((w.similarityScore || 0) * 100);
+                return '<div class="checklist-item" style="justify-content:space-between;align-items:center;">' +
+                  '<div>' +
+                    '<div style="font-weight:700;color:var(--ink);">' + esc(w.watchRef) + ' · ' + esc(w.adverseMarkOrAsset) + '</div>' +
+                    '<div style="font-size:11.5px;color:var(--muted);">' + esc(w.jurisdictionOrPlatform) + ' · Deadline: ' + esc(w.oppositionDeadline || '—') + '</div>' +
+                  '</div>' +
+                  '<span class="tag ' + (pct >= 85 ? 'danger' : 'neutral') + ' tabular">' + pct + '% Match</span>' +
+                '</div>';
+              }).join('') +
+            '</div>'
+          ) : '');
+
+        /* Mount progressive-enhanced <rapider-phone-input> */
+        var phoneEl = document.getElementById('inspectorCounselPhone');
+        upgradePhoneInput(phoneEl, asset.outsideCounselPhoneE164 || counsel.phoneE164 || '+442079460821');
+
+        /* Wire inline Add Specimen form */
+        var btnToggleSpec = document.getElementById('btnToggleAddSpecimen');
+        var specForm = document.getElementById('addSpecimenInlineForm');
+        btnToggleSpec.addEventListener('click', function () {
+          specForm.style.display = specForm.style.display === 'none' ? 'flex' : 'none';
+        });
+
+        document.getElementById('btnConfirmAddSpecimen').addEventListener('click', function () {
+          var title = (document.getElementById('newSpecTitle').value || '').trim();
+          var clsNum = Number(document.getElementById('newSpecClass').value) || 9;
+          var capDate = document.getElementById('newSpecDate').value || '2026-12-12';
+          if (!title) {
+            toast('Please enter a commercial specimen description.', 'warning');
+            return;
+          }
+          asset.specimens = asset.specimens || [];
+          asset.specimens.unshift({
+            id: 'sp-' + Date.now(),
+            title: title,
+            classNum: clsNum,
+            captureDate: capDate,
+            driveRef: 'drive://brand-specimens/' + asset.assetNumber + '/specimen-cl' + clsNum + '-' + capDate + '.png',
+            verifiedBy: 'Rafael Morales, Esq.',
+            status: 'VERIFIED_LOGGED'
+          });
+          toast('Commercial specimen attached to ' + asset.assetNumber + ' (Class ' + clsNum + ').', 'success');
+          openSpecimenInspector(asset.id);
+          renderAll();
+        });
+
+        /* Wire Save Foreign Associate Phone */
+        var btnSavePhone = document.getElementById('btnSaveInspectorPhone');
+        btnSavePhone.addEventListener('click', async function () {
+          var newPhone = phoneEl.value;
+          if (!newPhone || newPhone.length < 7) {
+            toast('Please enter a valid international E.164 phone number.', 'warning');
+            return;
+          }
+          btnSavePhone.disabled = true;
+          try {
+            if (state.usingLiveApi && window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('LglIpAsset', asset.id, {
+                outsideCounselPhoneE164: newPhone,
+                version: (asset.version || 1) + 1
+              });
+              invalidateSwrCache();
+            }
+            asset.outsideCounselPhoneE164 = newPhone;
+            toast('Updated foreign associate phone for ' + asset.assetNumber + ' to ' + newPhone + '.', 'success');
+            renderAll();
+          } catch (err) {
+            toast('Could not update phone: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+          } finally {
+            btnSavePhone.disabled = false;
+          }
+        });
+
+        openDrawerById('specimenInspectorDrawer');
+      }
+
+      /* ==============================================================
+         15. SLIDE-OVER 2: REGISTER / EDIT BRAND ASSET COMPOSER
+         ============================================================== */
+      function renderComposerNicePicker() {
+        var preset = [1, 7, 9, 11, 12, 13, 35, 37, 40, 42];
+        state.composerNiceClasses.forEach(function (c) {
+          if (preset.indexOf(c) === -1) preset.push(c);
+        });
+        preset.sort(function (a, b) { return a - b; });
+        document.getElementById('formNiceClassPicker').innerHTML = preset.map(function (c) {
+          var sel = state.composerNiceClasses.indexOf(c) !== -1;
+          return '<button type="button" class="nice-toggle-chip ' + (sel ? 'selected' : '') + '" data-toggle-nice="' + c + '">Cl. ' + c + '</button>';
+        }).join('');
+      }
+
+      function populateComposerSelects() {
+        var assigneeSel = document.getElementById('formAssignee');
+        assigneeSel.innerHTML = state.legalEntities.map(function (e) {
+          return '<option value="' + esc(e.id) + '">' + esc(e.name) + ' (' + esc(e.code || e.countryCode || '') + ')</option>';
+        }).join('');
+
+        var counselSel = document.getElementById('formCounsel');
+        counselSel.innerHTML = state.suppliers.map(function (s) {
+          return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>';
+        }).join('');
+      }
+
+      function openComposerDrawer(assetId) {
+        populateComposerSelects();
+        var asset = assetId ? state.assets.find(function (a) { return a.id === assetId; }) : null;
+        document.getElementById('composerEyebrow').textContent = asset ? 'EDIT BRAND ASSET · ' + asset.assetNumber : 'BRAND PORTFOLIO DOCKET';
+        document.getElementById('composerTitle').textContent = asset ? 'Edit ' + asset.assetNumber : 'Register Mark, Design or Domain';
+
+        document.getElementById('formAssetId').value = asset ? asset.id : '';
+        document.getElementById('formAssetNumber').value = asset ? asset.assetNumber : 'TM-US-00' + (state.assets.length + 25);
+        document.getElementById('formSubtype').value = asset ? asset.assetSubtype : 'WORD_MARK';
+        document.getElementById('formMarkText').value = asset ? (asset.markText || '') : '';
+        document.getElementById('formTitle').value = asset ? (asset.title || '') : '';
+        document.getElementById('formJurisdiction').value = asset ? (asset.jurisdictionCode || 'US') : 'US';
+        document.getElementById('formStatus').value = asset ? (asset.status || 'GRANTED_REGISTERED') : 'GRANTED_REGISTERED';
+        document.getElementById('formAppNumber').value = asset ? (asset.applicationNumber || '') : '';
+        document.getElementById('formRegNumber').value = asset ? (asset.grantOrRegNumber || '') : '';
+        document.getElementById('formGrantDate').value = asset ? (asset.grantDate || '') : '2026-12-12';
+        document.getElementById('formExpirationDate').value = asset ? (asset.calculatedExpirationDate || '') : '2036-12-12';
+        if (asset && asset.assigneeLegalEntityId) document.getElementById('formAssignee').value = asset.assigneeLegalEntityId;
+        if (asset && asset.outsideCounselSupplierId) document.getElementById('formCounsel').value = asset.outsideCounselSupplierId;
+        document.getElementById('formReelFrame').value = asset ? (asset.reelFrameRef || '') : '';
+        document.getElementById('formSpecimenStatus').value = asset ? (asset.specimenStatus || 'SPECIMEN_VERIFIED_SEC8_DUE_2027') : 'SPECIMEN_VERIFIED_SEC8_DUE_2027';
+
+        var phoneEl = document.getElementById('composerCounselPhone');
+        upgradePhoneInput(phoneEl, asset ? (asset.outsideCounselPhoneE164 || '+442079460821') : '+442079460821');
+
+        state.composerNiceClasses = asset && Array.isArray(asset.niceClasses) && asset.niceClasses.length ? asset.niceClasses.slice() : [9, 42];
+        renderComposerNicePicker();
+        openDrawerById('brandComposerDrawer');
+      }
+
+      /* ==============================================================
+         16. SLIDE-OVER 3: GROUNDED IP PORTFOLIO COPILOT (IPPM-019)
+         ============================================================== */
+      function generateGroundedCopilotReply(promptText) {
+        var lower = promptText.toLowerCase();
+        var sec8Asset = state.assets.find(hasUpcomingSec8) || state.assets[0];
+        var counsel = sec8Asset ? getSupplier(sec8Asset.outsideCounselSupplierId) : { name: 'Bramble & Sterling Brand Protection LLP', phoneE164: '+442079460821' };
+        var openWatches = state.watches.filter(function (w) {
+          return ['OPEN_TRIAGE', 'CEASE_AND_DESIST_SENT', 'OPPOSITION_FILED'].indexOf(w.resolutionOutcome || w.status) !== -1;
+        });
+
+        if (lower.indexOf('watch') !== -1 || lower.indexOf('conflict') !== -1) {
+          return '<strong>Active Brand Watch Conflicts (' + openWatches.length + ' Open):</strong><br/>' +
+            openWatches.map(function (w) {
+              return '• <span class="citation-pill">' + esc(w.watchRef) + '</span> <strong>' + esc(w.adverseMarkOrAsset) + '</strong> (' + Math.round((w.similarityScore || 0) * 100) + '% AI similarity vs. <span class="citation-pill">' + esc(w.protectedAssetNumber || 'TM-US-0019') + '</span>) — ' + esc(w.jurisdictionOrPlatform) + ', deadline <strong>' + esc(w.oppositionDeadline) + '</strong>.';
+            }).join('<br/>');
+        }
+        if (lower.indexOf('madrid') !== -1 || lower.indexOf('chain') !== -1) {
+          var verified = state.assets.filter(function (a) { return a.chainOfTitleVerified; }).length;
+          return '<strong>Chain-of-Title &amp; Madrid Coverage Audit:</strong><br/>' +
+            '• Chain-of-title recordation is <strong>' + verified + ' / ' + state.assets.length + ' (100%) verified</strong> across PTO reel/frame deeds and CSC MultiLock.<br/>' +
+            '• <span class="citation-pill">TM-US-0019</span> covers Nice Classes <strong>9 &amp; 42</strong> (US Base); <span class="citation-pill">TM-EU-0024</span> covers <strong>9, 11 &amp; 42</strong> across 27 EUIPO member states.<br/>' +
+            '• <em>Whitespace Advisory:</em> Consider extending Class 11 coverage in the US and filing a Class 42 Madrid designation in JP prior to Q2 APAC expansion.';
+        }
+        return '<strong>Class 9 Trademarks &amp; 2027 USPTO §8/§15 Specimen Audit:</strong><br/>' +
+          '• <span class="citation-pill">TM-US-0019</span> (<strong>VOLTAICCORE</strong>, US Reg. 6,712,445) covers <strong>Nice Classes 9 &amp; 42</strong> with upcoming Combined §8/§15 filing <span class="citation-pill">ACT-2026-0918</span> due <strong>2027-04-26</strong> (6-month surcharge grace ends 2027-10-26; renewal <span class="citation-pill">ANN-2026-0707</span> budgeted at <strong>$1,175.00 USD</strong>).<br/>' +
+          '• <strong>Outside Brand Counsel:</strong> ' + esc(counsel.name) + ' · Direct Desk: <strong>' + esc((sec8Asset && sec8Asset.outsideCounselPhoneE164) || counsel.phoneE164) + '</strong>.<br/>' +
+          '• <span class="citation-pill">TM-EU-0024</span> (<strong>GRIDPULSE</strong>, EUTM 018492105) also covers Class 9, 11 &amp; 42 with EUIPO genuine-use evidence verified through 2031.';
+      }
+
+      function appendCopilotExchange(promptText) {
+        var thread = document.getElementById('copilotThread');
+        var uBubble = document.createElement('div');
+        uBubble.className = 'chat-bubble user';
+        uBubble.textContent = promptText;
+        thread.appendChild(uBubble);
+
+        var aiBubble = document.createElement('div');
+        aiBubble.className = 'chat-bubble ai';
+        aiBubble.innerHTML = generateGroundedCopilotReply(promptText);
+        thread.appendChild(aiBubble);
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            appSlug: 'intellectual-property-and-patent-management',
+            route: 'trademarks-domains',
+            prompt: promptText
+          });
+        }
+        var body = document.getElementById('copilotMessages');
+        body.scrollTop = body.scrollHeight;
+      }
+
+      /* ==============================================================
+         17. CUSTOM DELETE MODAL & EVENT BINDINGS
+         ============================================================== */
+      function openDeleteConfirm(assetId) {
+        var asset = state.assets.find(function (a) { return a.id === assetId; });
+        if (!asset) return;
+        state.pendingDeleteId = asset.id;
+        document.getElementById('confirmModalTitle').textContent = 'Delete ' + asset.assetNumber + '?';
+        document.getElementById('confirmModalMsg').textContent = 'Are you sure you want to remove "' + asset.title + '" (' + (asset.grantOrRegNumber || asset.assetNumber) + ') from the active brand portfolio? This action cannot be undone.';
+        document.getElementById('confirmModalBackdrop').classList.add('open');
+      }
+
+      function closeDeleteConfirm() {
+        state.pendingDeleteId = null;
+        document.getElementById('confirmModalBackdrop').classList.remove('open');
+      }
+
+      function wireEvents() {
+        /* Mobile sidebar drawer */
+        var sidebar = document.getElementById('suiteSidebar');
+        var shade = document.getElementById('mobileShade');
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          sidebar.classList.toggle('open');
+          shade.classList.toggle('open');
+        });
+        shade.addEventListener('click', function () {
+          sidebar.classList.remove('open');
+          shade.classList.remove('open');
+        });
+
+        /* Sidebar host-safe navigation */
+        document.querySelectorAll('.sidebar .nav-link').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            var route = link.getAttribute('data-route');
+            if (route && window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              e.preventDefault();
+              window.rapiderApi.navigate(route);
+            }
+          });
+        });
+
+        /* IPPM-026 Progressive Disclosure Mode Switcher */
+        function setWorkspaceMode(mode) {
+          state.workspaceMode = mode;
+          try { localStorage.setItem(MODE_STORAGE_KEY, mode); } catch (e) { /* ignore */ }
+          renderAll();
+        }
+        document.getElementById('btnModeStartup').addEventListener('click', function () { setWorkspaceMode('startup'); });
+        document.getElementById('btnModeEnterprise').addEventListener('click', function () { setWorkspaceMode('enterprise'); });
+        document.getElementById('btnUnlockEnterprise').addEventListener('click', function () { setWorkspaceMode('enterprise'); });
+
+        /* Top Action Buttons */
+        document.getElementById('btnRegisterBrandAsset').addEventListener('click', function () { openComposerDrawer(null); });
+        document.getElementById('btnAskCopilot').addEventListener('click', function () {
+          var thread = document.getElementById('copilotThread');
+          if (!thread.children.length) {
+            appendCopilotExchange('Which registered trademarks cover Nice Class 9 and have upcoming USPTO §8/§15 Declaration of Use specimen deadlines in 2027? Include outside counsel contact details.');
+          }
+          openDrawerById('copilotDrawer');
+        });
+
+        /* View Switcher */
+        document.querySelectorAll('.view-tab-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.viewMode = btn.getAttribute('data-view');
+            renderAll();
+          });
+        });
+
+        /* Search & Dropdown Filters */
+        document.getElementById('brandSearchInput').addEventListener('input', function (e) {
+          state.filters.search = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+        document.getElementById('filterJurisdiction').addEventListener('change', function (e) {
+          state.filters.jurisdiction = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+        document.getElementById('filterSpecimenState').addEventListener('change', function (e) {
+          state.filters.specimenState = e.target.value;
+          persistFilters();
+          renderAll();
+        });
+
+        /* Subtype Pills */
+        document.getElementById('subtypePills').addEventListener('click', function (e) {
+          var btn = e.target.closest('.subtype-pill');
+          if (!btn) return;
+          state.filters.subtype = btn.getAttribute('data-subtype');
+          persistFilters();
+          syncFilterControls();
+          renderAll();
+        });
+
+        /* Nice Class Strip */
+        document.getElementById('niceClassPills').addEventListener('click', function (e) {
+          var pill = e.target.closest('.nice-pill');
+          if (!pill) return;
+          state.filters.niceClass = pill.getAttribute('data-nice-class');
+          persistFilters();
+          renderAll();
+        });
+
+        /* Active Filter Chips Removal & Clear All */
+        document.getElementById('activeFilterChips').addEventListener('click', function (e) {
+          var rm = e.target.closest('[data-remove-filter]');
+          if (!rm) return;
+          var key = rm.getAttribute('data-remove-filter');
+          state.filters[key] = key === 'search' ? '' : 'ALL';
+          persistFilters();
+          syncFilterControls();
+          renderAll();
+        });
+        document.getElementById('btnClearAllFilters').addEventListener('click', window.clearAllFilters);
+
+        /* Delegated clicks across Gallery / Matrix / Specimens */
+        document.querySelector('main').addEventListener('click', function (e) {
+          var quickNice = e.target.closest('[data-quick-nice]');
+          if (quickNice) {
+            state.filters.niceClass = quickNice.getAttribute('data-quick-nice');
+            persistFilters();
+            renderAll();
+            return;
+          }
+          var inspectBtn = e.target.closest('[data-inspect-asset]');
+          if (inspectBtn) {
+            openSpecimenInspector(inspectBtn.getAttribute('data-inspect-asset'));
+            return;
+          }
+          var editBtn = e.target.closest('[data-edit-asset]');
+          if (editBtn) {
+            openComposerDrawer(editBtn.getAttribute('data-edit-asset'));
+            return;
+          }
+          var delBtn = e.target.closest('[data-delete-asset]');
+          if (delBtn) {
+            openDeleteConfirm(delBtn.getAttribute('data-delete-asset'));
+            return;
+          }
+          var assetNav = e.target.closest('[data-asset-nav]');
+          if (assetNav) {
+            e.preventDefault();
+            persistFilters();
+            navigateRoute('ip-asset-detail', assetNav.getAttribute('data-asset-nav'));
+            return;
+          }
+          var routeNav = e.target.closest('[data-nav]');
+          if (routeNav) {
+            e.preventDefault();
+            navigateRoute(routeNav.getAttribute('data-nav'));
+          }
+        });
+
+        /* Drawer Close Controls */
+        document.getElementById('drawerBackdrop').addEventListener('click', closeAllDrawers);
+        document.querySelectorAll('[data-close-drawer]').forEach(function (btn) {
+          btn.addEventListener('click', closeAllDrawers);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeAllDrawers();
+            closeDeleteConfirm();
+          }
+        });
+
+        /* Inspector -> Full Asset 360 CTA */
+        document.getElementById('btnOpenFullAsset360').addEventListener('click', function () {
+          if (state.selectedInspectorAssetId) {
+            persistFilters();
+            navigateRoute('ip-asset-detail', state.selectedInspectorAssetId);
+          }
+        });
+
+        /* Composer Nice Class Picker */
+        document.getElementById('formNiceClassPicker').addEventListener('click', function (e) {
+          var chip = e.target.closest('[data-toggle-nice]');
+          if (!chip) return;
+          var cls = Number(chip.getAttribute('data-toggle-nice'));
+          var idx = state.composerNiceClasses.indexOf(cls);
+          if (idx === -1) state.composerNiceClasses.push(cls);
+          else state.composerNiceClasses.splice(idx, 1);
+          renderComposerNicePicker();
+        });
+
+        document.getElementById('btnAddCustomNiceClass').addEventListener('click', function () {
+          var input = document.getElementById('formCustomNiceClass');
+          var val = Number(input.value);
+          if (!val || val < 1 || val > 45) {
+            toast('Enter a valid Nice International Class between 1 and 45.', 'warning');
+            return;
+          }
+          if (state.composerNiceClasses.indexOf(val) === -1) {
+            state.composerNiceClasses.push(val);
+            renderComposerNicePicker();
+          }
+          input.value = '';
+        });
+
+        /* Composer Submit (Optimistic Create / Update with finally guard) */
+        document.getElementById('brandAssetForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var saveBtn = document.getElementById('btnSaveBrandAsset');
+          var editId = document.getElementById('formAssetId').value.trim();
+          var assetNumber = document.getElementById('formAssetNumber').value.trim();
+          var markText = document.getElementById('formMarkText').value.trim();
+          var title = document.getElementById('formTitle').value.trim();
+
+          if (!assetNumber || !markText || !title) {
+            toast('Asset Docket Number, Mark Text, and Full Title are required.', 'warning');
+            return;
+          }
+
+          var phoneEl = document.getElementById('composerCounselPhone');
+          var payload = {
+            assetNumber: assetNumber,
+            assetSubtype: document.getElementById('formSubtype').value,
+            markText: markText,
+            title: title,
+            jurisdictionCode: document.getElementById('formJurisdiction').value,
+            status: document.getElementById('formStatus').value,
+            applicationNumber: document.getElementById('formAppNumber').value.trim() || null,
+            grantOrRegNumber: document.getElementById('formRegNumber').value.trim() || null,
+            grantDate: document.getElementById('formGrantDate').value || null,
+            calculatedExpirationDate: document.getElementById('formExpirationDate').value || null,
+            assigneeLegalEntityId: document.getElementById('formAssignee').value,
+            outsideCounselSupplierId: document.getElementById('formCounsel').value,
+            outsideCounselPhoneE164: phoneEl.value || '+442079460821',
+            reelFrameRef: document.getElementById('formReelFrame').value.trim() || 'PENDING-RECORDATION',
+            chainOfTitleVerified: Boolean(document.getElementById('formReelFrame').value.trim()),
+            specimenStatus: document.getElementById('formSpecimenStatus').value,
+            niceClasses: state.composerNiceClasses.slice().sort(function (a, b) { return a - b; }),
+            familyId: (state.families[0] && state.families[0].id) || 'fam-tm-001'
+          };
+
+          saveBtn.disabled = true;
+          try {
+            if (editId) {
+              var existing = state.assets.find(function (a) { return a.id === editId; });
+              if (state.usingLiveApi && window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('LglIpAsset', editId, Object.assign({}, payload, { version: ((existing && existing.version) || 1) + 1 }));
+                invalidateSwrCache();
+              }
+              if (existing) Object.assign(existing, payload, { version: (existing.version || 1) + 1 });
+              toast('Updated ' + payload.assetNumber + ' successfully.', 'success');
+            } else {
+              var createdId = 'brand-' + Date.now();
+              if (state.usingLiveApi && window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                var res = await window.rapiderApi.create('LglIpAsset', payload);
+                if (res && res.id) createdId = res.id;
+                invalidateSwrCache();
+              }
+              state.assets.unshift(normalizeAssetEnrichment(Object.assign({
+                id: createdId,
+                version: 1,
+                isDeleted: false,
+                specimens: [],
+                madridDesignations: [payload.jurisdictionCode]
+              }, payload)));
+              toast('Registered ' + payload.assetNumber + ' (' + payload.markText + ') in brand portfolio.', 'success');
+            }
+            closeAllDrawers();
+            renderAll();
+          } catch (err) {
+            toast('Save failed: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+          } finally {
+            saveBtn.disabled = false;
+          }
+        });
+
+        /* Custom Delete Modal Confirm */
+        document.getElementById('rapiderConfirmCancelBtn').addEventListener('click', closeDeleteConfirm);
+        document.getElementById('confirmModalBackdrop').addEventListener('click', function (e) {
+          if (e.target.id === 'confirmModalBackdrop') closeDeleteConfirm();
+        });
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          var okBtn = document.getElementById('rapiderConfirmOkBtn');
+          var targetId = state.pendingDeleteId;
+          if (!targetId) return;
+          var target = state.assets.find(function (a) { return a.id === targetId; });
+          okBtn.disabled = true;
+          try {
+            if (state.usingLiveApi && window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+              await window.rapiderApi.deleteById('LglIpAsset', targetId);
+              invalidateSwrCache();
+            }
+            state.assets = state.assets.filter(function (a) { return a.id !== targetId; });
+            toast('Removed ' + (target ? target.assetNumber : 'asset') + ' from brand portfolio.', 'success');
+            closeDeleteConfirm();
+            renderAll();
+          } catch (err) {
+            toast('Delete failed: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+          } finally {
+            okBtn.disabled = false;
+          }
+        });
+
+        /* Copilot Form & Quick Prompts */
+        document.getElementById('copilotForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var input = document.getElementById('copilotInput');
+          var txt = (input.value || '').trim();
+          if (!txt) return;
+          appendCopilotExchange(txt);
+          input.value = '';
+        });
+        document.querySelectorAll('[data-copilot-prompt]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            appendCopilotExchange(btn.getAttribute('data-copilot-prompt'));
+          });
+        });
+      }
+
+      /* ==============================================================
+         18. INITIALIZE
+         ============================================================== */
+      loadPersistedState();
+      syncFilterControls();
+      wireEvents();
+      loadPortfolioData();
+    })();
+  </script>
+</body>
+</html>
