@@ -1,0 +1,4730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annuities &amp; Pruning Workspace — Rapider Intellectual Property &amp; Patent Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5541cc;
+      --primary-soft: #f1eefe;
+      --primary-border: #d9d2fa;
+      --hero-bg: #252840;
+      --hero-surface: #2f3352;
+      --hero-border: rgba(255, 255, 255, 0.12);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --ink: #172137;
+      --ink-secondary: #3c475f;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d5dce8;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --info: #2563eb;
+      --info-soft: #eff6ff;
+      --info-border: #bfdbfe;
+      --vault: #6d28d9;
+      --vault-soft: #f5f3ff;
+      --vault-border: #ddd6fe;
+      --radius-card: 14px;
+      --radius-sm: 8px;
+      --radius-tag: 5px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* 2-Column Editorial Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 14px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-section {
+      margin-bottom: 14px;
+    }
+
+    .nav-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 6px 10px 5px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: background 0.14s ease, color 0.14s ease;
+      margin-bottom: 2px;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.82;
+    }
+
+    .nav-link.active svg {
+      opacity: 1;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .nav-badge.warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .entity-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 9px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+    }
+
+    .entity-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .entity-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .entity-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .entity-role {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .mobile-shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 25;
+    }
+
+    .mobile-shade.open {
+      display: block;
+    }
+
+    /* Main Canvas */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 24px 28px 48px;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .page-head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.18;
+    }
+
+    .page-subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 740px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    /* Progressive Disclosure Mode Switcher (IPPM-026) */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-btn.active {
+      background: var(--hero-bg);
+      color: #ffffff;
+    }
+
+    .fastpath-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .fastpath-banner.visible {
+      display: flex;
+    }
+
+    .fastpath-banner strong {
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f9fafc;
+      border-color: #c2ccdc;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover:not(:disabled) {
+      background: #b91c1c;
+      border-color: #b91c1c;
+    }
+
+    .btn.success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff !important;
+    }
+
+    .btn.success:hover:not(:disabled) {
+      background: #047857;
+      border-color: #047857;
+    }
+
+    .btn.warning-outline {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .btn.warning-outline:hover:not(:disabled) {
+      background: #fef3c7;
+    }
+
+    .btn.danger-outline {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn.danger-outline:hover:not(:disabled) {
+      background: #fee2e2;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+
+    .btn.ghost:hover:not(:disabled) {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .btn.sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      gap: 5px;
+    }
+
+    .btn.xs {
+      padding: 4px 8px;
+      font-size: 11.5px;
+      gap: 5px;
+      border-radius: 6px;
+    }
+
+    .btn.icon-del {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .btn.icon-del:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    /* Semantic Tags (5px radius, calm hairline styling) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .tag-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tag-success { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+    .tag-warning { background: var(--warning-soft); color: var(--warning); border-color: var(--warning-border); }
+    .tag-danger  { background: var(--danger-soft);  color: var(--danger);  border-color: var(--danger-border); }
+    .tag-info    { background: var(--info-soft);    color: var(--info);    border-color: var(--info-border); }
+    .tag-vault   { background: var(--vault-soft);   color: var(--vault);   border-color: var(--vault-border); }
+    .tag-neutral { background: var(--canvas);       color: var(--ink-secondary); border-color: var(--border); }
+
+    /* 4-Card FinOps Telemetry Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    .kpi-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .kpi-icon.primary { background: var(--primary-soft); color: var(--primary); }
+    .kpi-icon.success { background: var(--success-soft); color: var(--success); }
+    .kpi-icon.warning { background: var(--warning-soft); color: var(--warning); }
+    .kpi-icon.danger  { background: var(--danger-soft);  color: var(--danger); }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .kpi-value.accent {
+      color: var(--primary);
+    }
+
+    .kpi-value.danger-text {
+      color: var(--danger);
+    }
+
+    .kpi-value.success-text {
+      color: var(--success);
+    }
+
+    .kpi-currencies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .currency-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .budget-meter {
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .budget-meter-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--primary) 0%, #8b7bf0 100%);
+      transition: width 0.25s ease;
+    }
+
+    /* FinOps Analytics Studio (7/5 Split) */
+    .finops-studio {
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .finops-studio.hidden {
+      display: none;
+    }
+
+    /* Left: Dark Executive 5-Year Forecast Hero */
+    .forecast-hero {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 20px 22px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border: 1px solid #1e2136;
+      min-width: 0;
+    }
+
+    .forecast-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .forecast-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b4a7ff;
+      margin-bottom: 3px;
+    }
+
+    .forecast-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .forecast-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dark-seg {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .dark-seg-btn {
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 5px;
+      transition: all 0.14s ease;
+    }
+
+    .dark-seg-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .forecast-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .legend-line {
+      width: 14px;
+      height: 0;
+      border-top: 2px dashed #fbbf24;
+      flex-shrink: 0;
+    }
+
+    .chart-stage {
+      position: relative;
+      background: var(--hero-surface);
+      border: 1px solid var(--hero-border);
+      border-radius: 11px;
+      padding: 12px 14px 8px;
+      overflow: hidden;
+    }
+
+    .forecast-svg {
+      width: 100%;
+      height: 215px;
+      display: block;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+      background: #15182b;
+      color: #ffffff;
+      border: 1px solid rgba(180, 167, 255, 0.38);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      min-width: 190px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.12s ease;
+      z-index: 15;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+    }
+
+    .forecast-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.75);
+      padding-top: 2px;
+    }
+
+    .workflow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
+      flex-shrink: 0;
+    }
+
+    .btn-hero-subtle {
+      background: rgba(104, 84, 223, 0.25);
+      border: 1px solid rgba(180, 167, 255, 0.45);
+      color: #ffffff !important;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s ease;
+    }
+
+    .btn-hero-subtle:hover {
+      background: var(--primary);
+    }
+
+    /* Right: Interactive AI Pruning ROI What-If Simulator (IPPM-021) */
+    .simulator-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .sim-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sim-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .sim-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .guardrail-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--vault-soft);
+      border: 1px solid var(--vault-border);
+      color: var(--vault);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .slider-panel {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slider-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .slider-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .cutoff-readout {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .roi-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #dc2626 0%, #f59e0b 38%, #059669 100%);
+      outline: none;
+    }
+
+    .roi-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--primary);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(23, 33, 55, 0.25);
+    }
+
+    .preset-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+      transition: all 0.12s ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .preset-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .sim-results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .sim-stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sim-stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .sim-stat-val {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--success);
+      letter-spacing: -0.02em;
+    }
+
+    .sim-stat-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .sim-flagged-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 118px;
+      overflow-y: auto;
+    }
+
+    .sim-flagged-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .sim-flagged-row:hover {
+      background: #fee2e2;
+    }
+
+    .sim-flagged-row.confirmed {
+      background: var(--canvas);
+      border-color: var(--border);
+    }
+
+    .sim-factors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding-top: 2px;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .factor-pill {
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    /* Governance Action & AP Batch Command Strip */
+    .governance-strip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 13px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .gov-alert-side {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .gov-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      color: var(--warning);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .gov-text {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .gov-text strong {
+      color: var(--ink);
+    }
+
+    .gov-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .bill-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--success-border);
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .bill-chip-btn:hover {
+      background: #d1fae5;
+    }
+
+    /* Main Decision Panel */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .panel-toolbar {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Search Box — Flex layout preventing icon overlap */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0 11px;
+      height: 36px;
+      min-width: 240px;
+      flex: 1;
+      max-width: 340px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--primary);
+      background: var(--card);
+    }
+
+    .search-box i {
+      color: var(--muted);
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13px;
+      width: 100%;
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    .filter-select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .filter-select:focus {
+      border-color: var(--primary);
+    }
+
+    /* View Switcher */
+    .view-switch {
+      display: inline-flex;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .view-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.08);
+    }
+
+    /* Active Filter Tags Bar */
+    .active-filter-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 18px;
+      background: #fafbfe;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .active-filter-bar.visible {
+      display: flex;
+    }
+
+    .filter-bar-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 0 2px;
+      line-height: 1;
+      font-size: 12px;
+    }
+
+    .btn-clear-filters {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+      margin-left: auto;
+    }
+
+    .btn-clear-filters:hover {
+      color: var(--ink);
+    }
+
+    /* Primary Table #1 — Dual-Control Annuity Decision Grid */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.decision-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1080px;
+    }
+
+    table.decision-table thead th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: #fafbfe;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.decision-table tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    table.decision-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    table.decision-table tbody tr:hover {
+      background: #fafbfe;
+    }
+
+    table.decision-table tbody tr.row-whatif-prune {
+      background: #fff8f8;
+      box-shadow: inset 3px 0 0 var(--danger);
+    }
+
+    table.decision-table tbody tr.row-whatif-prune:hover {
+      background: #fef2f2;
+    }
+
+    table.decision-table tbody tr.row-abandoned {
+      opacity: 0.82;
+      background: #f9fafb;
+    }
+
+    .primary-id-link {
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .primary-id-link:hover {
+      text-decoration: underline;
+    }
+
+    .cell-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cell-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .asset-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .jurisdiction-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      letter-spacing: 0.04em;
+    }
+
+    .fee-total {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .fee-breakdown {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ROI Score Micro-Visualizer */
+    .roi-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 116px;
+    }
+
+    .roi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .roi-score-num {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .roi-score-num.high { color: var(--success); }
+    .roi-score-num.mid  { color: var(--warning); }
+    .roi-score-num.low  { color: var(--danger); }
+
+    .roi-bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .roi-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    .roi-bar-fill.high { background: var(--success); }
+    .roi-bar-fill.mid  { background: #f59e0b; }
+    .roi-bar-fill.low  { background: var(--danger); }
+
+    /* Dual-Control Approval Stepper */
+    .dual-stepper {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 168px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .step-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      flex-shrink: 0;
+    }
+
+    .step-dot.signed {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .step-dot.pending {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
+    .step-dot.optional {
+      background: var(--canvas);
+      color: var(--muted);
+      border: 1px solid var(--border-strong);
+    }
+
+    .actions-cell {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+
+    /* Alternate View 2: Dual-Control Triage Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+      padding: 18px;
+    }
+
+    .triage-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .triage-card.whatif-prune {
+      border-color: var(--danger-border);
+      background: #fffafa;
+    }
+
+    .triage-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .triage-card-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12px;
+    }
+
+    .triage-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Alternate View 3: Grace Window Timeline */
+    .timeline-view {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .timeline-axis {
+      display: grid;
+      grid-template-columns: 230px 1fr 110px;
+      gap: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline-months {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      text-align: center;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 230px 1fr 110px;
+      gap: 14px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline-row:last-child {
+      border-bottom: 0;
+    }
+
+    .timeline-track {
+      position: relative;
+      height: 28px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+    }
+
+    .timeline-bar {
+      position: absolute;
+      top: 4px;
+      height: 18px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      padding: 0 7px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .timeline-bar.pay { background: var(--primary); }
+    .timeline-bar.paid { background: var(--success); }
+    .timeline-bar.review { background: var(--danger); }
+    .timeline-bar.abandoned { background: #64748b; }
+
+    /* Empty State */
+    .empty-state {
+      padding: 44px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .empty-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .empty-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 440px;
+    }
+
+    /* Modals & Slide-Over Drawers */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-card.wide {
+      max-width: 720px;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      margin: 2px 0 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-foot {
+      padding: 13px 20px;
+      border-top: 1px solid var(--border);
+      background: #fafbfe;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .guardrail-error-box {
+      display: none;
+      padding: 11px 13px;
+      border-radius: 9px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: #991b1b;
+      font-size: 12.5px;
+      line-height: 1.45;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .guardrail-error-box.visible {
+      display: flex;
+    }
+
+    .guardrail-ok-box {
+      display: none;
+      padding: 10px 13px;
+      border-radius: 9px;
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      color: #065f46;
+      font-size: 12.5px;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .guardrail-ok-box.visible {
+      display: flex;
+    }
+
+    .dual-summary-card {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .dual-summary-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .dual-summary-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .checkbox-confirm {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .checkbox-confirm input {
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* AP Batch Preview Paper Sheet */
+    .bill-paper {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bill-line-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .bill-line-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* Slide-Over Copilot Drawer */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      z-index: 65;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border);
+      box-shadow: -18px 0 44px rgba(15, 23, 42, 0.18);
+    }
+
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .drawer-foot {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: #fafbfe;
+    }
+
+    .copilot-shield {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--vault-soft);
+      border: 1px solid var(--vault-border);
+      color: var(--vault);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .prompt-chip {
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .prompt-chip:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chat-bubble {
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .chat-bubble.user {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--ink);
+      align-self: flex-end;
+      max-width: 90%;
+    }
+
+    .chat-bubble.ai {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .citation-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-size: 11px;
+      font-weight: 700;
+      margin: 0 2px;
+    }
+
+    .copilot-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .copilot-form input {
+      flex: 1;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .copilot-form input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Toast Notifications */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 15px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      max-width: 420px;
+    }
+
+    .toast.success { border-left: 4px solid var(--success); }
+    .toast.warning { border-left: 4px solid #f59e0b; }
+    .toast.danger  { border-left: 4px solid var(--danger); }
+    .toast.info    { border-left: 4px solid #60a5fa; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1200px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .finops-studio {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 240px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .page {
+        padding: 18px 16px 36px;
+      }
+      .dual-summary-card,
+      .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-strip,
+      .sim-results-grid,
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .timeline-axis,
+      .timeline-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <!-- Canonical 3x3 Balanced Legal IP Sidebar -->
+    <aside class="sidebar" id="suiteSidebar" aria-label="IP Portfolio navigation">
+      <div class="brand-header">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <span class="brand-title">Rapider IP &amp; Patents</span>
+          <span class="brand-sub">LGL · VoltaicGrid Corp.</span>
+        </div>
+      </div>
+
+      <nav class="nav-section" aria-label="Overview">
+        <div class="nav-section-label">Overview</div>
+        <a class="nav-link" href="#/ip-dashboard" data-route="ip-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Docket Command</span>
+        </a>
+        <a class="nav-link" href="#/invention-disclosures" data-route="invention-disclosures">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+          <span>Invention Disclosures</span>
+          <span class="nav-badge" title="Urgent novelty-bar IDFs">2</span>
+        </a>
+        <a class="nav-link" href="#/patent-families" data-route="patent-families">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4m0 0-5.5 4.5M12 12l5.5 4.5"/></svg>
+          <span>Patents &amp; Trade Secrets</span>
+        </a>
+      </nav>
+
+      <nav class="nav-section" aria-label="Prosecution and Brand">
+        <div class="nav-section-label">Prosecution &amp; Brand</div>
+        <a class="nav-link" href="#/prosecution-docket" data-route="prosecution-docket">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg>
+          <span>Prosecution &amp; IDS</span>
+          <span class="nav-badge" title="Uncited cross-family IDS items">4</span>
+        </a>
+        <a class="nav-link" href="#/trademarks-domains" data-route="trademarks-domains">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9h6M12 9v6"/><path d="M15.5 15V9"/></svg>
+          <span>Trademarks &amp; Domains</span>
+        </a>
+        <a class="nav-link" href="#/brand-watch-disputes" data-route="brand-watch-disputes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          <span>Brand Watch &amp; Disputes</span>
+        </a>
+      </nav>
+
+      <nav class="nav-section" aria-label="Renewals and Value">
+        <div class="nav-section-label">Renewals &amp; Value</div>
+        <a class="nav-link active" href="#/annuities-pruning" data-route="annuities-pruning" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Annuities &amp; Pruning</span>
+          <span class="nav-badge warning" id="navBadgeAnnuities" title="Pending dual-control pruning review">1</span>
+        </a>
+        <a class="nav-link" href="#/product-marking-licensing" data-route="product-marking-licensing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span>Virtual Marking &amp; FTO</span>
+        </a>
+        <a class="nav-link" href="#/inventor-awards" data-route="inventor-awards">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <span>Inventor Awards</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="entity-chip">
+          <div class="entity-avatar">CB</div>
+          <div class="entity-info">
+            <span class="entity-name">Claire Beaumont, Esq.</span>
+            <span class="entity-role">Chief IP Counsel · lgl.ip.counsel</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="mobile-shade" id="mobileShade"></div>
+
+    <!-- Main Annuities & Pruning FinOps Workspace -->
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+
+        <!-- 1. Editorial Page Header -->
+        <header class="page-head">
+          <div class="page-head-left">
+            <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div>
+              <span class="eyebrow">
+                <i class="fas fa-scale-balanced"></i>
+                LGL · FINOPS ANNUITIES &amp; DUAL-CONTROL PRUNING
+              </span>
+              <h1 class="page-title">Annuities &amp; Pruning Workspace</h1>
+              <p class="page-subtitle">VoltaicGrid Energy Corp. · Global USPTO/EPO/JPO/DPMA maintenance schedules, 5-year FinBudget forecasting, AI Pruning ROI modeling, and mandatory dual-control abandonment governance.</p>
+            </div>
+          </div>
+
+          <div class="head-actions">
+            <!-- IPPM-026 Progressive Disclosure Toggle -->
+            <div class="mode-switch" role="group" aria-label="Workspace disclosure mode">
+              <button type="button" class="mode-btn" id="btnModeStartup" data-mode="startup">Startup Fast-Path</button>
+              <button type="button" class="mode-btn active" id="btnModeEnterprise" data-mode="enterprise">Global R&amp;D Enterprise</button>
+            </div>
+
+            <button type="button" class="btn" id="btnAskCopilot">
+              <i class="fas fa-wand-magic-sparkles" style="color:var(--primary)"></i>
+              <span>Ask IP Copilot</span>
+            </button>
+
+            <button type="button" class="btn primary" id="btnScheduleAnnuity" style="color:#ffffff !important;">
+              <i class="fas fa-plus"></i>
+              <span>Schedule Annuity</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Startup Fast-Path Banner (IPPM-026) -->
+        <div class="fastpath-banner" id="fastPathBanner">
+          <div>
+            <strong>Startup Fast-Path Active (IPPM-026):</strong> Focused on active US patent maintenance windows and §8/§15 trademark renewals. The 5-year multi-currency PCT forecast studio and quarterly enterprise pruning simulator are collapsed.
+          </div>
+          <button type="button" class="btn sm" id="btnUnlockEnterprise">Unlock 5-Year FinOps &amp; Pruning Studio &rarr;</button>
+        </div>
+
+        <!-- 2. Multi-Currency FinOps Telemetry Strip (4 Cards) -->
+        <section class="kpi-strip" id="kpiStrip" aria-label="Annuity cycle telemetry">
+          <!-- Dynamically hydrated -->
+        </section>
+
+        <!-- 3. Top FinOps Analytics Studio (7/5 Split: 5-Year Forecast Hero + AI ROI What-If Simulator) -->
+        <section class="finops-studio" id="finopsStudio" aria-label="5-Year Maintenance Forecast and AI Pruning Simulator">
+          <!-- Left: Dark Executive 5-Year Multi-Currency Forecast Chart (IPPM-014) -->
+          <div class="forecast-hero">
+            <div class="forecast-head">
+              <div>
+                <span class="forecast-eyebrow">
+                  <i class="fas fa-chart-column"></i>
+                  FINBUDGET 5-YEAR FORECAST · IPPM-014
+                </span>
+                <h2 class="forecast-title">FY2026–FY2030 Maintenance &amp; PCT National-Phase Projection</h2>
+              </div>
+              <div class="forecast-controls">
+                <div class="dark-seg" role="group" aria-label="Forecast currency mode">
+                  <button type="button" class="dark-seg-btn active" data-forecast-currency="USD_NORM">USD Normalized</button>
+                  <button type="button" class="dark-seg-btn" data-forecast-currency="NATIVE">Native Mix</button>
+                </div>
+                <div class="dark-seg" role="group" aria-label="Pruning forecast scenario">
+                  <button type="button" class="dark-seg-btn active" data-forecast-scenario="SIMULATED">With What-If Pruning</button>
+                  <button type="button" class="dark-seg-btn" data-forecast-scenario="BASELINE">Renew All</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="forecast-legend" aria-label="Forecast chart legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:#7c6bf0"></span>US / USPTO (USD)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#38bdf8"></span>EPO / Unitary &amp; DE (EUR)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#34d399"></span>JPO / APAC (JPY)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:rgba(248,113,113,0.45);border:1px dashed #f87171"></span>Pruned Savings</span>
+              <span class="legend-item"><span class="legend-line"></span>FinBudget Ceiling</span>
+            </div>
+
+            <div class="chart-stage" id="forecastChartStage">
+              <svg class="forecast-svg" id="forecastSvg" viewBox="0 0 640 215" role="img" aria-label="Stacked 5-year maintenance cost forecast across USD, EUR, and JPY compared against FinBudget ceilings"></svg>
+              <div class="chart-tooltip" id="forecastTooltip" role="tooltip"></div>
+            </div>
+
+            <div class="forecast-foot">
+              <span class="workflow-pill">
+                <span class="pulse-dot"></span>
+                <span>Workflow: <strong>lgl-ip-quarterly-annuity-pruning-campaign</strong> · Q4 Active</span>
+              </span>
+              <button type="button" class="btn-hero-subtle" id="btnRunPruningCampaign" style="color:#ffffff !important;">
+                <i class="fas fa-rotate"></i>
+                <span>Sync FinBudget &amp; Campaign</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Interactive AI Pruning ROI What-If Simulator (IPPM-021) -->
+          <div class="simulator-card" aria-label="AI Pruning ROI What-If Simulator">
+            <div class="sim-head">
+              <div>
+                <h2 class="sim-title">AI Pruning ROI What-If Simulator</h2>
+                <p class="sim-sub">Model pruning cutoffs against product-mapped ROI scores (IPPM-021)</p>
+              </div>
+              <span class="tag tag-primary tabular" id="simFlaggedBadge">2 Flagged</span>
+            </div>
+
+            <div class="guardrail-badge">
+              <i class="fas fa-shield-halved"></i>
+              <span>AI Never Auto-Abandons — Mandatory Dual-Control (IP Counsel &ne; BU Owner) Enforced</span>
+            </div>
+
+            <div class="slider-panel">
+              <div class="slider-row-top">
+                <label class="slider-label" for="roiCutoffSlider">Pruning ROI Cutoff Threshold</label>
+                <span class="cutoff-readout tabular" id="roiCutoffReadout">ROI &lt; 35</span>
+              </div>
+              <input type="range" id="roiCutoffSlider" class="roi-range" min="0" max="100" step="1" value="35" aria-label="AI Pruning ROI cutoff threshold" />
+              <div class="preset-row" role="group" aria-label="ROI cutoff presets">
+                <button type="button" class="preset-chip" data-roi-preset="20">Strict &lt; 20</button>
+                <button type="button" class="preset-chip active" data-roi-preset="35">Balanced &lt; 35</button>
+                <button type="button" class="preset-chip" data-roi-preset="60">Review &lt; 60</button>
+                <button type="button" class="preset-chip" data-roi-preset="90">Stress Test &lt; 90</button>
+              </div>
+            </div>
+
+            <div class="sim-results-grid" id="simResultsGrid">
+              <!-- Dynamically hydrated -->
+            </div>
+
+            <div class="sim-flagged-list" id="simFlaggedList" aria-label="Assets flagged below ROI cutoff">
+              <!-- Dynamically hydrated -->
+            </div>
+
+            <div class="sim-factors" aria-label="AI ROI scoring weights">
+              <span class="factor-pill">ComProduct Active 35%</span>
+              <span class="factor-pill">Royalty Revenue 25%</span>
+              <span class="factor-pill">Remaining Term 15%</span>
+              <span class="factor-pill">Forward Citations 15%</span>
+              <span class="factor-pill">Redundancy 10%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Dual-Control Alert & AP Supplier Bill Command Strip (Journey 3) -->
+        <section class="governance-strip" id="governanceStrip" aria-label="Dual-control approvals and AP billing handoff">
+          <!-- Dynamically hydrated -->
+        </section>
+
+        <!-- 5. Decision Workspace Panel (Search, Filters, Active Tags, Grid / Cards / Timeline) -->
+        <section class="panel" aria-label="Annuity and Pruning Decision Workspace">
+          <div class="panel-toolbar">
+            <div class="toolbar-left">
+              <div class="search-box">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="search" id="searchInput" placeholder="Search ANN ref, PAT-US-401, SKU, cycle, approver..." aria-label="Search annuities" />
+              </div>
+
+              <select id="filterDecision" class="filter-select" aria-label="Filter by decision">
+                <option value="ALL">Decision: All</option>
+                <option value="PENDING_DECISION">Pending Decision</option>
+                <option value="PAY_RENEW">Pay &amp; Renew</option>
+                <option value="ABANDON_PRUNE">Abandon / Prune</option>
+              </select>
+
+              <select id="filterStatus" class="filter-select" aria-label="Filter by status">
+                <option value="ALL">Status: All</option>
+                <option value="UPCOMING">Upcoming</option>
+                <option value="UNDER_PRUNING_REVIEW">Under Pruning Review</option>
+                <option value="INSTRUCTED_TO_PAY">Instructed to Pay</option>
+                <option value="PAID_VERIFIED">Paid &amp; Verified</option>
+                <option value="ABANDONED_CONFIRMED">Abandoned Confirmed</option>
+              </select>
+
+              <select id="filterCurrency" class="filter-select" aria-label="Filter by currency">
+                <option value="ALL">Currency: All</option>
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (&euro;)</option>
+                <option value="JPY">JPY (&yen;)</option>
+              </select>
+
+              <select id="filterRoiBand" class="filter-select" aria-label="Filter by AI ROI band">
+                <option value="ALL">AI ROI: All</option>
+                <option value="BELOW_CUTOFF">Below What-If Cutoff</option>
+                <option value="PRUNE_30">ROI &lt; 30 (Prune Candidate)</option>
+                <option value="CORE_80">ROI &ge; 80 (Core Retain)</option>
+              </select>
+            </div>
+
+            <div class="toolbar-right">
+              <div class="view-switch" role="tablist" aria-label="Workspace view mode">
+                <button type="button" class="view-btn active" data-view="grid" role="tab" aria-selected="true">
+                  <i class="fas fa-table-list"></i><span>Decision Grid</span>
+                </button>
+                <button type="button" class="view-btn" data-view="cards" role="tab" aria-selected="false">
+                  <i class="fas fa-grip"></i><span>Triage Cards</span>
+                </button>
+                <button type="button" class="view-btn" data-view="timeline" role="tab" aria-selected="false">
+                  <i class="fas fa-calendar-week"></i><span>Grace Timeline</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Filter Tags Bar -->
+          <div class="active-filter-bar" id="activeFilterTagsBar" aria-live="polite"></div>
+
+          <!-- Dynamic Workspace Body -->
+          <div id="workspaceContainer"></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal 1: Dual-Control Abandonment Safeguard Modal (IPPM-013 / AC-5) -->
+  <div class="modal-backdrop" id="dualControlModal" role="dialog" aria-modal="true" aria-labelledby="dualModalTitle">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" style="color:var(--danger);margin-bottom:2px;">
+            <i class="fas fa-lock"></i> DUAL-CONTROL ABANDONMENT GUARDRAIL · AC-5
+          </span>
+          <h2 class="modal-title" id="dualModalTitle">Dual-Control Abandonment Sign-Off</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="dualControlModal" aria-label="Close modal">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+      <form id="dualControlForm">
+        <div class="modal-body">
+          <div class="dual-summary-card" id="dualSummaryCard"></div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="dualIpCounselSelect">Step 1: IP Counsel Approver (ipCounselApproverId)</label>
+              <select id="dualIpCounselSelect" required></select>
+            </div>
+            <div class="field">
+              <label for="dualBuOwnerSelect">Step 2: Business Unit Owner Co-Approver (businessOwnerApproverId)</label>
+              <select id="dualBuOwnerSelect"></select>
+            </div>
+          </div>
+
+          <!-- Deterministic 403 DUAL_APPROVAL_REQUIRED Guardrail Banner -->
+          <div class="guardrail-error-box" id="dualGuardrailError" role="alert">
+            <i class="fas fa-triangle-exclamation" style="margin-top:2px;flex-shrink:0;"></i>
+            <div id="dualGuardrailErrorMsg"></div>
+          </div>
+
+          <div class="guardrail-ok-box" id="dualGuardrailOk">
+            <i class="fas fa-circle-check"></i>
+            <span id="dualGuardrailOkMsg">Distinct dual-control sign-off verified (ipCounselApproverId &ne; businessOwnerApproverId).</span>
+          </div>
+
+          <div class="field">
+            <label for="dualRationaleInput">Pruning Justification &amp; Product Coverage Verification</label>
+            <textarea id="dualRationaleInput" rows="2" placeholder="Document why this patent is non-practiced, superseded, or covers a retired ComProduct SKU..."></textarea>
+          </div>
+
+          <label class="checkbox-confirm">
+            <input type="checkbox" id="dualConfirmCheckbox" />
+            <span>I confirm that both Legal Counsel and the Business Unit Owner have verified no active <strong>ComProduct</strong> or licensing commitment relies on this asset, and authorize irreversible <strong>ABANDON_PRUNE</strong> instruction transmission.</span>
+          </label>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="dualControlModal">Cancel</button>
+          <button type="button" class="btn success" id="btnSwitchToPayRenew" style="color:#ffffff !important;">
+            <i class="fas fa-check"></i><span>Keep &amp; Approve PAY_RENEW</span>
+          </button>
+          <button type="submit" class="btn danger" id="btnConfirmAbandonPrune" style="color:#ffffff !important;">
+            <i class="fas fa-gavel"></i><span>Confirm Dual-Control Abandonment</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Consolidated AP FinSupplierBill Batch Modal (IPPM-013) -->
+  <div class="modal-backdrop" id="supplierBillModal" role="dialog" aria-modal="true" aria-labelledby="billModalTitle">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:2px;">
+            <i class="fas fa-file-invoice-dollar"></i> ACCPAYABLE HANDOFF · FINSUPPLIERBILL
+          </span>
+          <h2 class="modal-title" id="billModalTitle">Consolidated Annuity AP Supplier Bill Batch</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="supplierBillModal" aria-label="Close modal">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="supplierBillModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="supplierBillModal">Close</button>
+        <button type="button" class="btn primary" id="btnConfirmEmitBill" style="color:#ffffff !important;">
+          <i class="fas fa-paper-plane"></i><span>Emit Consolidated FinSupplierBill</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Schedule / Edit Annuity Modal -->
+  <div class="modal-backdrop" id="annuityFormModal" role="dialog" aria-modal="true" aria-labelledby="annuityFormTitle">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:2px;">
+            <i class="fas fa-calendar-check"></i> LGLIPRENEWALANNUITY · DECIMAL128 PRECISION
+          </span>
+          <h2 class="modal-title" id="annuityFormTitle">Schedule Annuity Renewal</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="annuityFormModal" aria-label="Close modal">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+      <form id="annuityCrudForm">
+        <div class="modal-body">
+          <input type="hidden" id="formAnnuityId" />
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="formAnnuityRef">Annuity Reference Code</label>
+              <input type="text" id="formAnnuityRef" required placeholder="e.g., ANN-2027-0708" />
+            </div>
+            <div class="field">
+              <label for="formIpAssetId">IP Asset (LglIpAsset)</label>
+              <select id="formIpAssetId" required></select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="formCycleLabel">Renewal Cycle Label</label>
+              <input type="text" id="formCycleLabel" required placeholder="e.g., US 7.5-Year Maintenance Fee" />
+            </div>
+            <div class="field">
+              <label for="formSupplierId">Annuity Agent (OpsSupplierProfile)</label>
+              <select id="formSupplierId" required></select>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="formDueDate">Statutory Due Date</label>
+              <input type="date" id="formDueDate" required />
+            </div>
+            <div class="field">
+              <label for="formGraceDate">6m Surcharge Grace End</label>
+              <input type="date" id="formGraceDate" required />
+            </div>
+            <div class="field">
+              <label for="formCurrency">ISO Currency</label>
+              <select id="formCurrency" required>
+                <option value="USD">USD — US Dollar</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="JPY">JPY — Japanese Yen</option>
+                <option value="GBP">GBP — British Pound</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="formPtoFee">Official PTO Fee</label>
+              <input type="number" id="formPtoFee" step="0.01" min="0" required value="2000" />
+            </div>
+            <div class="field">
+              <label for="formAgentFee">Agent Service Fee</label>
+              <input type="number" id="formAgentFee" step="0.01" min="0" required value="185" />
+            </div>
+            <div class="field">
+              <label for="formSurcharge">Grace Surcharge</label>
+              <input type="number" id="formSurcharge" step="0.01" min="0" required value="0" />
+            </div>
+          </div>
+
+          <div class="dual-summary-card" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+            <div>
+              <div class="dual-summary-label">Computed Total (Decimal128)</div>
+              <div class="dual-summary-val tabular" id="formComputedTotal">$2,185.00 USD</div>
+            </div>
+            <div>
+              <div class="dual-summary-label">AI Pruning ROI Score (0–100)</div>
+              <input type="number" id="formRoiScore" min="0" max="100" step="0.1" value="85.0" style="margin-top:3px;padding:4px 8px;border:1px solid var(--border-strong);border-radius:6px;width:110px;font-weight:700;" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="formDecision">Decision</label>
+              <select id="formDecision">
+                <option value="PENDING_DECISION">PENDING_DECISION</option>
+                <option value="PAY_RENEW">PAY_RENEW</option>
+                <option value="ABANDON_PRUNE">ABANDON_PRUNE (Dual-Control)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="formStatus">Workflow Status</label>
+              <select id="formStatus">
+                <option value="UPCOMING">UPCOMING</option>
+                <option value="UNDER_PRUNING_REVIEW">UNDER_PRUNING_REVIEW</option>
+                <option value="INSTRUCTED_TO_PAY">INSTRUCTED_TO_PAY</option>
+                <option value="PAID_VERIFIED">PAID_VERIFIED</option>
+                <option value="ABANDONED_CONFIRMED">ABANDONED_CONFIRMED</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="formCounselApprover">IP Counsel Approver</label>
+              <select id="formCounselApprover"></select>
+            </div>
+            <div class="field">
+              <label for="formBuApprover">Business Owner Approver</label>
+              <select id="formBuApprover"></select>
+            </div>
+          </div>
+
+          <div class="guardrail-error-box" id="formDualGuardrailError" role="alert">
+            <i class="fas fa-triangle-exclamation" style="margin-top:2px;flex-shrink:0;"></i>
+            <div id="formDualGuardrailMsg"></div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="annuityFormModal">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSaveAnnuity" style="color:#ffffff !important;">
+            <i class="fas fa-check"></i><span>Save Annuity Schedule</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Custom Delete Confirmation Modal (Zero Native confirm()) -->
+  <div class="modal-backdrop" id="rapiderConfirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" style="color:var(--danger);margin-bottom:2px;">CONFIRM REMOVAL</span>
+          <h2 class="modal-title" id="confirmModalTitle">Delete Annuity Schedule</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="rapiderConfirmModal" aria-label="Close modal">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" style="margin:0;color:var(--ink-secondary);font-size:13.5px;"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="rapiderConfirmModal">Cancel</button>
+        <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color:#ffffff !important;">
+          <i class="fas fa-trash-alt"></i><span>Delete Schedule</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer: Grounded IP Portfolio Copilot (IPPM-019) -->
+  <div class="drawer-backdrop" id="copilotDrawer" role="dialog" aria-modal="true" aria-labelledby="copilotDrawerTitle">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:2px;">
+            <i class="fas fa-wand-magic-sparkles"></i> PROJECTCHANNELMESSAGE · IPPM-019
+          </span>
+          <h2 class="modal-title" id="copilotDrawerTitle">IP Annuities &amp; Pruning Copilot</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-drawer="copilotDrawer" aria-label="Close copilot">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <div class="copilot-shield">
+          <i class="fas fa-shield-halved"></i>
+          <span>Grounded Portfolio Citations Active · Trade Secret &amp; FTO Privilege ACLs Enforced</span>
+        </div>
+
+        <div class="quick-prompts" id="copilotQuickPrompts">
+          <button type="button" class="prompt-chip" data-prompt="Which upcoming LglIpRenewalAnnuity items have aiPruningRoiScore < 30 or map to retired ComProduct SKUs?">Low-ROI &amp; Retired SKUs</button>
+          <button type="button" class="prompt-chip" data-prompt="Verify whether ANN-2026-0705 has both IP Counsel and Business Unit Owner dual-control sign-offs.">Verify ANN-2026-0705 Dual-Control</button>
+          <button type="button" class="prompt-chip" data-prompt="Summarize FY2026-FY2030 FinBudget variance and potential 5-year savings under our current ROI cutoff.">5-Year FinBudget Variance</button>
+          <button type="button" class="prompt-chip" data-prompt="Inspect consolidated AP supplier bill BILL-IP-2026-0412 and unbilled PAY_RENEW items.">AP Bill Batch Status</button>
+        </div>
+
+        <div class="chat-list" id="copilotChatList"></div>
+      </div>
+      <div class="drawer-foot">
+        <form class="copilot-form" id="copilotForm">
+          <input type="text" id="copilotInput" placeholder="Ask about annuity ROI, dual-control, or FinBudget..." aria-label="Ask IP Copilot" />
+          <button type="submit" class="btn primary sm" style="color:#ffffff !important;">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Safe Escaping & Global Helpers ----------
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toast(message, type) {
+        const tone = type || 'info';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({ type: tone === 'danger' ? 'error' : tone, message: message });
+          } catch (_) {}
+        }
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast ' + tone;
+        const iconMap = {
+          success: 'fa-circle-check',
+          warning: 'fa-triangle-exclamation',
+          danger: 'fa-shield-exclamation',
+          info: 'fa-circle-info'
+        };
+        el.innerHTML = '<i class="fas ' + (iconMap[tone] || 'fa-circle-info') + '"></i><span>' + esc(message) + '</span>';
+        stack.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.2s ease';
+          setTimeout(function () { el.remove(); }, 220);
+        }, 4200);
+      }
+      window.toast = toast;
+
+      // ---------- FX Rates & Currency Formatting (Decimal128 Display) ----------
+      const FX_TO_USD = { USD: 1, EUR: 1.09, JPY: 0.0067, GBP: 1.27 };
+      const CURRENCY_SYM = { USD: '$', EUR: '€', JPY: '¥', GBP: '£' };
+
+      function formatMoney(amount, currency) {
+        const cur = (currency || 'USD').toUpperCase();
+        const sym = CURRENCY_SYM[cur] || (cur + ' ');
+        const num = Number(amount || 0);
+        const decimals = cur === 'JPY' ? 0 : 2;
+        return sym + num.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + ' ' + cur;
+      }
+
+      function formatCompactUsd(amount) {
+        const n = Number(amount || 0);
+        if (n >= 1000000) return '$' + (n / 1000000).toFixed(2) + 'M';
+        if (n >= 1000) return '$' + Math.round(n / 1000) + 'K';
+        return '$' + n.toFixed(0);
+      }
+
+      function toUsd(amount, currency) {
+        return Number(amount || 0) * (FX_TO_USD[(currency || 'USD').toUpperCase()] || 1);
+      }
+
+      function daysUntil(dateStr) {
+        if (!dateStr) return null;
+        const refNow = new Date('2026-12-12T00:00:00Z');
+        const target = new Date(dateStr + 'T00:00:00Z');
+        return Math.round((target - refNow) / 86400000);
+      }
+
+      function addMonthsIso(dateStr, months) {
+        if (!dateStr) return '';
+        const d = new Date(dateStr + 'T00:00:00Z');
+        if (isNaN(d.getTime())) return '';
+        d.setUTCMonth(d.getUTCMonth() + months);
+        return d.toISOString().slice(0, 10);
+      }
+
+      // ---------- Host-Safe Path Navigation ----------
+      function navigateToRoute(route, entityId) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          if (entityId) {
+            window.rapiderApi.navigate([route, entityId]);
+          } else {
+            window.rapiderApi.navigate([route]);
+          }
+          return;
+        }
+        window.location.hash = entityId ? ('#/' + route + '/' + encodeURIComponent(entityId)) : ('#/' + route);
+      }
+
+      // ---------- Authentic Domain Preview Fallback Data (Aligned with sample-data.json, Zero 00000000- UUIDs) ----------
+      const PREVIEW_EMPLOYEES = [
+        { id: 'emp-claire-beaumont', firstName: 'Claire', lastName: 'Beaumont', preferredName: 'Claire Beaumont, Esq.', jobTitle: 'Chief IP Counsel', roleTag: 'lgl.ip.counsel' },
+        { id: 'emp-hannah-lindqvist', firstName: 'Hannah', lastName: 'Lindqvist', preferredName: 'Hannah Lindqvist', jobTitle: 'VP of Battery Systems Engineering', roleTag: 'lgl.ip.committee_reviewer' },
+        { id: 'emp-rafael-morales', firstName: 'Rafael', lastName: 'Morales', preferredName: 'Rafael Morales, Esq.', jobTitle: 'Senior Trademark & Brand Counsel', roleTag: 'lgl.ip.counsel' },
+        { id: 'emp-maya-lin', firstName: 'Maya', lastName: 'Lin', preferredName: 'Dr. Maya Lin', jobTitle: 'Principal Solid-State Electrochemist', roleTag: 'lgl.ip.inventor' },
+        { id: 'emp-david-okafor', firstName: 'David', lastName: 'Okafor', preferredName: 'David Okafor', jobTitle: 'Senior IP Docketing Paralegal', roleTag: 'lgl.ip.paralegal' }
+      ];
+
+      const PREVIEW_SUPPLIERS = [
+        { id: 'sup-meridian-ann', supplierCode: 'SUP-IP-ANN-04', name: 'Meridian Global Annuities & Renewals AG', currency: 'USD', paymentTerms: 'Net 30', city: 'Zurich' },
+        { id: 'sup-bramble-tm', supplierCode: 'SUP-IP-TM-05', name: 'Bramble & Sterling Brand Protection LLP', currency: 'GBP', paymentTerms: 'Net 30', city: 'London' },
+        { id: 'sup-sterling-us', supplierCode: 'SUP-IP-US-01', name: 'Sterling, Voss & Nakamura LLP', currency: 'USD', paymentTerms: 'Net 45', city: 'Palo Alto' },
+        { id: 'sup-krauss-ep', supplierCode: 'SUP-IP-EP-02', name: 'Krauss & Lindner Patentanwälte PartG mbB', currency: 'EUR', paymentTerms: 'Net 30', city: 'Munich' }
+      ];
+
+      const PREVIEW_PRODUCTS = [
+        { id: 'prod-anode-pro', sku: 'SKU-ANODE-PRO', name: 'VoltaicCore Solid-State Anode Pack v4', isActive: true, status: 'ACTIVE' },
+        { id: 'prod-bms-ai', sku: 'SKU-BMS-AI', name: 'GridPulse AI Battery Management Controller', isActive: true, status: 'ACTIVE' },
+        { id: 'prod-therm-shield', sku: 'SKU-THERM-SHIELD', name: 'CryoMatrix Thermal Runaway Barrier Module', isActive: true, status: 'ACTIVE' },
+        { id: 'prod-charger-hv', sku: 'SKU-CHARGER-HV', name: 'HyperCharge 800V SiC Bi-Directional Inverter', isActive: true, status: 'ACTIVE' },
+        { id: 'prod-cell-legacy', sku: 'SKU-CELL-V1-LEGACY', name: 'Gen-1 Liquid Electrolyte Pouch Cell (Discontinued)', isActive: false, status: 'RETIRED' }
+      ];
+
+      const PREVIEW_FAMILIES = [
+        { id: 'fam-bat-019', familyCode: 'FAM-BAT-019', familyTitle: 'Solid-State Sulfide Electrolyte & Anode Interface Architecture', strategicTier: 'CORE_CROWN_JEWEL', coveredProductIds: ['prod-anode-pro'], licenseContractIds: ['CLM-LIC-2025-014'] },
+        { id: 'fam-bms-024', familyCode: 'FAM-BMS-024', familyTitle: 'AI-Driven State-of-Health & Impedance Diagnostics Engine', strategicTier: 'ACTIVE_COMMERCIAL', coveredProductIds: ['prod-bms-ai'], licenseContractIds: ['CLM-LIC-2025-029'] },
+        { id: 'fam-leg-008', familyCode: 'FAM-LEG-008', familyTitle: 'Gen-1 Liquid Pouch Cell Tab Welding Fixture', strategicTier: 'PRUNE_CANDIDATE', coveredProductIds: ['prod-cell-legacy'], licenseContractIds: [] },
+        { id: 'fam-tm-001', familyCode: 'FAM-TM-001', familyTitle: 'VOLTAICCORE & GRIDPULSE Global Brand Portfolio', strategicTier: 'CORE_CROWN_JEWEL', coveredProductIds: ['prod-anode-pro', 'prod-bms-ai'], licenseContractIds: ['CLM-LIC-2026-007'] }
+      ];
+
+      const PREVIEW_ASSETS = [
+        { id: 'ast-pat-us-102', familyId: 'fam-bat-019', assetNumber: 'PAT-US-102', title: 'Solid-State Sulfide Electrolyte Interlayer & Anode Stack', assetSubtype: 'UTILITY_NP', jurisdictionCode: 'US', grantOrRegNumber: 'US 12,104,882 B2', calculatedExpirationDate: '2042-11-02', status: 'GRANTED_REGISTERED' },
+        { id: 'ast-pat-ep-104', familyId: 'fam-bat-019', assetNumber: 'PAT-EP-104', title: 'EP Regional: Solid-State Sulfide Electrolyte & Anode Interface', assetSubtype: 'EP_REGIONAL', jurisdictionCode: 'EP', grantOrRegNumber: 'EP 4102998 A1', calculatedExpirationDate: '2042-06-13', status: 'OFFICE_ACTION_OPEN' },
+        { id: 'ast-pat-jp-105', familyId: 'fam-bat-019', assetNumber: 'PAT-JP-105', title: 'JP National Phase: Sulfide Electrolyte Interlayer Stack', assetSubtype: 'NATIONAL_PHASE', jurisdictionCode: 'JP', grantOrRegNumber: 'JP 7582910 B2', calculatedExpirationDate: '2042-06-13', status: 'GRANTED_REGISTERED' },
+        { id: 'ast-pat-us-201', familyId: 'fam-bms-024', assetNumber: 'PAT-US-201', title: 'Real-Time ML Impedance Spectroscopy Battery Diagnostics', assetSubtype: 'UTILITY_NP', jurisdictionCode: 'US', grantOrRegNumber: 'US 12,248,915 B2', calculatedExpirationDate: '2043-04-30', status: 'GRANTED_REGISTERED' },
+        { id: 'ast-pat-us-401', familyId: 'fam-leg-008', assetNumber: 'PAT-US-401', title: 'Ultrasonic Tab Welding Fixture for Liquid Pouch Cells', assetSubtype: 'UTILITY_NP', jurisdictionCode: 'US', grantOrRegNumber: 'US 10,482,611 B2', calculatedExpirationDate: '2037-01-20', status: 'GRANTED_REGISTERED' },
+        { id: 'ast-pat-de-402', familyId: 'fam-leg-008', assetNumber: 'PAT-DE-402', title: 'DE National: Gen-1 Pouch Cell Ultrasonic Welding Fixture', assetSubtype: 'NATIONAL_PHASE', jurisdictionCode: 'DE', grantOrRegNumber: 'DE 102017201188 B4', calculatedExpirationDate: '2037-01-20', status: 'ABANDONED' },
+        { id: 'ast-tm-us-0019', familyId: 'fam-tm-001', assetNumber: 'TM-US-0019', title: 'VOLTAICCORE (Standard Character Word Mark)', assetSubtype: 'WORD_MARK', jurisdictionCode: 'US', grantOrRegNumber: 'US Reg. 6,712,445', calculatedExpirationDate: '2032-04-26', status: 'GRANTED_REGISTERED' }
+      ];
+
+      const PREVIEW_BUDGETS = [
+        { id: 'bgt-fy26-us', scenarioId: 'IP-PROSECUTION-ANNUITIES-US', fiscalYear: 'FY2026', totalAmount: 685000, status: 'ACTIVE' },
+        { id: 'bgt-fy27-pct', scenarioId: 'IP-5YR-FORECAST-PCT-NATIONAL', fiscalYear: 'FY2027', totalAmount: 742000, status: 'APPROVED' },
+        { id: 'bgt-fy26-ep', scenarioId: 'IP-EP-UNITARY-VALIDATION', fiscalYear: 'FY2026', totalAmount: 310000, status: 'ACTIVE' },
+        { id: 'bgt-fy26-brand', scenarioId: 'IP-BRAND-WATCH-ENFORCEMENT', fiscalYear: 'FY2026', totalAmount: 145000, status: 'ACTIVE' }
+      ];
+
+      const PREVIEW_BILLS = [
+        {
+          id: 'bill-ip-2026-0412',
+          billNumber: 'BILL-IP-2026-0412',
+          supplierId: 'sup-meridian-ann',
+          poNumber: 'PO-IP-2026-Q4-ANN',
+          billDate: '2026-12-01',
+          dueDate: '2026-12-31',
+          currency: 'USD',
+          totalAmount: 18450,
+          status: 'APPROVED',
+          paymentStatus: 'SCHEDULED',
+          category: 'IP Patent Annuities & Renewals',
+          notes: 'Consolidated Q4 2026 PAY_RENEW batch for active VoltaicCore & GridPulse patent annuities.'
+        }
+      ];
+
+      const PREVIEW_ANNUITIES = [
+        {
+          id: 'ann-2026-0701',
+          annuityRef: 'ANN-2026-0701',
+          ipAssetId: 'ast-pat-us-102',
+          annuitySupplierId: 'sup-meridian-ann',
+          supplierBillId: 'bill-ip-2026-0412',
+          renewalCycleLabel: 'US 3.5-Year Maintenance Fee',
+          dueDate: '2027-03-24',
+          surchargeGraceEndDate: '2027-09-24',
+          officialPtoFee: 2000,
+          agentServiceFee: 185,
+          surchargeAmount: 0,
+          totalAmount: 2185,
+          currency: 'USD',
+          aiPruningRoiScore: 96.4,
+          decision: 'PAY_RENEW',
+          ipCounselApproverId: 'emp-claire-beaumont',
+          businessOwnerApproverId: 'emp-hannah-lindqvist',
+          paidDate: null,
+          status: 'INSTRUCTED_TO_PAY',
+          version: 2,
+          isDeleted: false
+        },
+        {
+          id: 'ann-2026-0702',
+          annuityRef: 'ANN-2026-0702',
+          ipAssetId: 'ast-pat-ep-104',
+          annuitySupplierId: 'sup-meridian-ann',
+          supplierBillId: 'bill-ip-2026-0412',
+          renewalCycleLabel: 'EPO Year 5 Renewal Annuity',
+          dueDate: '2027-06-30',
+          surchargeGraceEndDate: '2027-12-31',
+          officialPtoFee: 1085,
+          agentServiceFee: 140,
+          surchargeAmount: 0,
+          totalAmount: 1225,
+          currency: 'EUR',
+          aiPruningRoiScore: 93.8,
+          decision: 'PAY_RENEW',
+          ipCounselApproverId: 'emp-claire-beaumont',
+          businessOwnerApproverId: 'emp-hannah-lindqvist',
+          paidDate: null,
+          status: 'INSTRUCTED_TO_PAY',
+          version: 2,
+          isDeleted: false
+        },
+        {
+          id: 'ann-2026-0703',
+          annuityRef: 'ANN-2026-0703',
+          ipAssetId: 'ast-pat-jp-105',
+          annuitySupplierId: 'sup-meridian-ann',
+          supplierBillId: null,
+          renewalCycleLabel: 'JPO Year 4–6 Maintenance Annuity',
+          dueDate: '2027-11-18',
+          surchargeGraceEndDate: '2028-05-18',
+          officialPtoFee: 92400,
+          agentServiceFee: 18600,
+          surchargeAmount: 0,
+          totalAmount: 111000,
+          currency: 'JPY',
+          aiPruningRoiScore: 88.2,
+          decision: 'PAY_RENEW',
+          ipCounselApproverId: 'emp-claire-beaumont',
+          businessOwnerApproverId: null,
+          paidDate: null,
+          status: 'UPCOMING',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'ann-2026-0704',
+          annuityRef: 'ANN-2026-0704',
+          ipAssetId: 'ast-pat-us-201',
+          annuitySupplierId: 'sup-meridian-ann',
+          supplierBillId: 'bill-ip-2026-0412',
+          renewalCycleLabel: 'US 3.5-Year Maintenance Fee',
+          dueDate: '2026-12-15',
+          surchargeGraceEndDate: '2027-06-15',
+          officialPtoFee: 2000,
+          agentServiceFee: 185,
+          surchargeAmount: 0,
+          totalAmount: 2185,
+          currency: 'USD',
+          aiPruningRoiScore: 91.0,
+          decision: 'PAY_RENEW',
+          ipCounselApproverId: 'emp-claire-beaumont',
+          businessOwnerApproverId: 'emp-hannah-lindqvist',
+          paidDate: '2026-11-28',
+          status: 'PAID_VERIFIED',
+          version: 3,
+          isDeleted: false
+        },
+        {
+          id: 'ann-2026-0705',
+          annuityRef: 'ANN-2026-0705',
+          ipAssetId: 'ast-pat-us-401',
+          annuitySupplierId: 'sup-meridian-ann',
+          supplierBillId: null,
+          renewalCycleLabel: 'US 7.5-Year Maintenance Fee',
+          dueDate: '2027-05-19',
+          surchargeGraceEndDate: '2027-11-19',
+          officialPtoFee: 3760,
+          agentServiceFee: 210,
+          surchargeAmount: 0,
+          totalAmount: 3970,
+          currency: 'USD',
+          aiPruningRoiScore: 14.5,
+          decision: 'PENDING_DECISION',
+          ipCounselApproverId: 'emp-claire-beaumont',
+          businessOwnerApproverId: null,
+          paidDate: null,
+          status: 'UNDER_PRUNING_REVIEW',
+          version: 2,
+          isDeleted: false
+        },
+        {
+          id: 'ann-2026-0706',
+          annuityRef: 'ANN-2026-0706',
+          ipAssetId: 'ast-pat-de-402',
+          annuitySupplierId: 'sup-meridian-ann',
+          supplierBillId: null,
+          renewalCycleLabel: 'DPMA Year 10 National Annuity',
+          dueDate: '2027-01-31',
+          surchargeGraceEndDate: '2027-07-31',
+          officialPtoFee: 470,
+          agentServiceFee: 115,
+          surchargeAmount: 0,
+          totalAmount: 585,
+          currency: 'EUR',
+          aiPruningRoiScore: 11.2,
+          decision: 'ABANDON_PRUNE',
+          ipCounselApproverId: 'emp-claire-beaumont',
+          businessOwnerApproverId: 'emp-hannah-lindqvist',
+          paidDate: null,
+          status: 'ABANDONED_CONFIRMED',
+          version: 4,
+          isDeleted: false
+        },
+        {
+          id: 'ann-2026-0707',
+          annuityRef: 'ANN-2026-0707',
+          ipAssetId: 'ast-tm-us-0019',
+          annuitySupplierId: 'sup-bramble-tm',
+          supplierBillId: null,
+          renewalCycleLabel: 'USPTO §8/§15 Maintenance & Renewal',
+          dueDate: '2027-04-26',
+          surchargeGraceEndDate: '2027-10-26',
+          officialPtoFee: 850,
+          agentServiceFee: 325,
+          surchargeAmount: 0,
+          totalAmount: 1175,
+          currency: 'USD',
+          aiPruningRoiScore: 98.5,
+          decision: 'PAY_RENEW',
+          ipCounselApproverId: 'emp-rafael-morales',
+          businessOwnerApproverId: 'emp-hannah-lindqvist',
+          paidDate: null,
+          status: 'UPCOMING',
+          version: 1,
+          isDeleted: false
+        }
+      ];
+
+      // ---------- Application State ----------
+      const STORAGE_FILTER_KEY = 'lgl_ip_annuities_filters_v1';
+      const state = {
+        mode: 'enterprise', // 'startup' | 'enterprise' (IPPM-026)
+        view: 'grid', // 'grid' | 'cards' | 'timeline'
+        roiCutoff: 35,
+        forecastCurrency: 'USD_NORM', // 'USD_NORM' | 'NATIVE'
+        forecastScenario: 'SIMULATED', // 'SIMULATED' | 'BASELINE'
+        filters: {
+          search: '',
+          decision: 'ALL',
+          status: 'ALL',
+          currency: 'ALL',
+          roiBand: 'ALL'
+        },
+        annuities: [],
+        assets: [],
+        families: [],
+        products: [],
+        employees: [],
+        suppliers: [],
+        budgets: [],
+        bills: [],
+        activeDualRecordId: null,
+        pendingDeleteId: null,
+        copilotMessages: []
+      };
+
+      // Lookup Maps
+      const maps = {
+        assetById: new Map(),
+        familyById: new Map(),
+        productById: new Map(),
+        employeeById: new Map(),
+        supplierById: new Map(),
+        billById: new Map()
+      };
+
+      function rebuildMaps() {
+        maps.assetById = new Map(state.assets.map(function (r) { return [r.id, r]; }));
+        maps.familyById = new Map(state.families.map(function (r) { return [r.id, r]; }));
+        maps.productById = new Map(state.products.map(function (r) { return [r.id, r]; }));
+        maps.employeeById = new Map(state.employees.map(function (r) { return [r.id, r]; }));
+        maps.supplierById = new Map(state.suppliers.map(function (r) { return [r.id, r]; }));
+        maps.billById = new Map(state.bills.map(function (r) { return [r.id, r]; }));
+      }
+
+      function getEmployeeName(empId) {
+        if (!empId) return null;
+        const emp = maps.employeeById.get(empId);
+        if (!emp) return 'Authorized Reviewer';
+        return emp.preferredName || ((emp.firstName || '') + ' ' + (emp.lastName || '')).trim();
+      }
+
+      function getAssetContext(annuity) {
+        const asset = maps.assetById.get(annuity.ipAssetId) || null;
+        const family = asset ? (maps.familyById.get(asset.familyId) || null) : null;
+        const products = (family && Array.isArray(family.coveredProductIds))
+          ? family.coveredProductIds.map(function (pid) { return maps.productById.get(pid); }).filter(Boolean)
+          : [];
+        const supplier = maps.supplierById.get(annuity.annuitySupplierId) || null;
+        const bill = annuity.supplierBillId ? (maps.billById.get(annuity.supplierBillId) || null) : null;
+        return { asset: asset, family: family, products: products, supplier: supplier, bill: bill };
+      }
+
+      // ---------- Filter State Persistence ----------
+      function saveFilters() {
+        try {
+          sessionStorage.setItem(STORAGE_FILTER_KEY, JSON.stringify({
+            filters: state.filters,
+            roiCutoff: state.roiCutoff,
+            view: state.view,
+            mode: state.mode
+          }));
+        } catch (_) {}
+      }
+
+      function restoreFilters() {
+        try {
+          const raw = sessionStorage.getItem(STORAGE_FILTER_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.filters) {
+            state.filters = Object.assign(state.filters, parsed.filters);
+          }
+          if (typeof parsed.roiCutoff === 'number') state.roiCutoff = parsed.roiCutoff;
+          if (parsed.view) state.view = parsed.view;
+          if (parsed.mode) state.mode = parsed.mode;
+        } catch (_) {}
+      }
+
+      function invalidateSwrCache() {
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.startsWith('swr_find_') || k.startsWith('swr_count_')) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (_) {}
+      }
+
+      // ---------- Live SWR + Preview Data Hydration (SHARED-04) ----------
+      async function safeFindSWR(entityName, fallback) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const res = await window.rapiderApi.findSWR(entityName, {});
+            const arr = Array.isArray(res) ? res : (res && Array.isArray(res.data) ? res.data : []);
+            const clean = arr.filter(function (item) { return item && item.isDeleted !== true; });
+            if (clean.length > 0) return clean;
+          } catch (err) {
+            console.warn('[Annuities] SWR fallback for ' + entityName, err);
+          }
+        }
+        return JSON.parse(JSON.stringify(fallback));
+      }
+
+      async function hydrateAll() {
+        const results = await Promise.all([
+          safeFindSWR('LglIpRenewalAnnuity', PREVIEW_ANNUITIES),
+          safeFindSWR('LglIpAsset', PREVIEW_ASSETS),
+          safeFindSWR('LglIpFamily', PREVIEW_FAMILIES),
+          safeFindSWR('ComProduct', PREVIEW_PRODUCTS),
+          safeFindSWR('HrEmployee', PREVIEW_EMPLOYEES),
+          safeFindSWR('OpsSupplierProfile', PREVIEW_SUPPLIERS),
+          safeFindSWR('FinBudget', PREVIEW_BUDGETS),
+          safeFindSWR('FinSupplierBill', PREVIEW_BILLS)
+        ]);
+        state.annuities = results[0];
+        state.assets = results[1];
+        state.families = results[2];
+        state.products = results[3];
+        state.employees = results[4];
+        state.suppliers = results[5];
+        state.budgets = results[6];
+        state.bills = results[7];
+        rebuildMaps();
+        syncControlsFromState();
+        renderAll();
+      }
+
+      // ---------- Filtering Logic ----------
+      function getFilteredAnnuities() {
+        const q = (state.filters.search || '').trim().toLowerCase();
+        return state.annuities.filter(function (row) {
+          if (state.mode === 'startup') {
+            // Startup fast-path focuses on US maintenance & TM renewals unless explicitly filtered
+            const ctxFast = getAssetContext(row);
+            if (state.filters.currency === 'ALL' && ctxFast.asset && ctxFast.asset.jurisdictionCode !== 'US' && row.status !== 'UNDER_PRUNING_REVIEW') {
+              return false;
+            }
+          }
+          if (state.filters.decision !== 'ALL' && row.decision !== state.filters.decision) return false;
+          if (state.filters.status !== 'ALL' && row.status !== state.filters.status) return false;
+          if (state.filters.currency !== 'ALL' && row.currency !== state.filters.currency) return false;
+          const roi = Number(row.aiPruningRoiScore || 0);
+          if (state.filters.roiBand === 'BELOW_CUTOFF' && roi >= state.roiCutoff) return false;
+          if (state.filters.roiBand === 'PRUNE_30' && roi >= 30) return false;
+          if (state.filters.roiBand === 'CORE_80' && roi < 80) return false;
+
+          if (q) {
+            const ctx = getAssetContext(row);
+            const haystack = [
+              row.annuityRef,
+              row.renewalCycleLabel,
+              row.currency,
+              row.decision,
+              row.status,
+              ctx.asset ? ctx.asset.assetNumber : '',
+              ctx.asset ? ctx.asset.grantOrRegNumber : '',
+              ctx.asset ? ctx.asset.title : '',
+              ctx.asset ? ctx.asset.jurisdictionCode : '',
+              ctx.family ? ctx.family.familyCode : '',
+              ctx.products.map(function (p) { return p.sku + ' ' + p.name; }).join(' '),
+              getEmployeeName(row.ipCounselApproverId) || '',
+              getEmployeeName(row.businessOwnerApproverId) || '',
+              ctx.bill ? ctx.bill.billNumber : ''
+            ].join(' ').toLowerCase();
+            if (haystack.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      // ---------- 5-Year Multi-Currency Forecast Model (IPPM-014) ----------
+      function computeFiveYearForecast() {
+        // Compute current cycle sums + realistic multi-year patent annuity & PCT national-phase step-ups
+        let activeUsd = 0, activeEur = 0, activeJpy = 0;
+        let prunedUsd = 0, prunedEur = 0, prunedJpy = 0;
+
+        state.annuities.forEach(function (a) {
+          const roi = Number(a.aiPruningRoiScore || 0);
+          const isPruned = a.decision === 'ABANDON_PRUNE' || (state.forecastScenario === 'SIMULATED' && roi < state.roiCutoff);
+          const amt = Number(a.totalAmount || 0);
+          if (a.currency === 'USD') {
+            if (isPruned) prunedUsd += amt; else activeUsd += amt;
+          } else if (a.currency === 'EUR') {
+            if (isPruned) prunedEur += amt; else activeEur += amt;
+          } else if (a.currency === 'JPY') {
+            if (isPruned) prunedJpy += amt; else activeJpy += amt;
+          }
+        });
+
+        const fy26Budget = state.budgets.find(function (b) { return b.fiscalYear === 'FY2026' && b.scenarioId === 'IP-PROSECUTION-ANNUITIES-US'; });
+        const fy27Budget = state.budgets.find(function (b) { return b.fiscalYear === 'FY2027'; });
+        const baseBudget26 = fy26Budget ? Number(fy26Budget.totalAmount) : 685000;
+        const baseBudget27 = fy27Budget ? Number(fy27Budget.totalAmount) : 742000;
+
+        // Portfolio-wide maintenance + PCT national-phase scale ($K scale anchored to FinBudget)
+        const prunedFactorUsd = toUsd(prunedUsd, 'USD') + toUsd(prunedEur, 'EUR') + toUsd(prunedJpy, 'JPY');
+        const scaleMult = 9.5; // Scales sample subset to enterprise 46-patent VoltaicGrid fleet
+
+        const years = [
+          { fy: 'FY2026', note: 'Active Q4 US 3.5yr & EPO Yr 5 renewals', usdK: 268, eurK: 148, jpyK: 64, budgetK: Math.round(baseBudget26 / 1000), pctStepUp: 0 },
+          { fy: 'FY2027', note: 'PAT-WO-302 PCT 30m US/EP-UP/JP/CN entry', usdK: 312, eurK: 196, jpyK: 88, budgetK: Math.round(baseBudget27 / 1000), pctStepUp: 112 },
+          { fy: 'FY2028', note: 'US 7.5yr step-up ($3,760) + EPO Yr 6–7', usdK: 344, eurK: 218, jpyK: 96, budgetK: 790, pctStepUp: 65 },
+          { fy: 'FY2029', note: 'Unitary Patent annuals + TM §9 cycle', usdK: 376, eurK: 242, jpyK: 108, budgetK: 840, pctStepUp: 48 },
+          { fy: 'FY2030', note: 'US 11.5yr tier ($7,700) + APAC grants', usdK: 424, eurK: 268, jpyK: 122, budgetK: 895, pctStepUp: 55 }
+        ];
+
+        return years.map(function (y, idx) {
+          const escalation = 1 + idx * 0.24;
+          const savedK = state.forecastScenario === 'SIMULATED'
+            ? Math.min(Math.round((prunedFactorUsd * scaleMult * escalation) / 1000), Math.round((y.usdK + y.eurK + y.jpyK) * 0.34))
+            : 0;
+          const totalBaselineK = y.usdK + y.eurK + y.jpyK;
+          const ratio = totalBaselineK > 0 ? Math.max(0.62, (totalBaselineK - savedK) / totalBaselineK) : 1;
+          const effUsdK = Math.round(y.usdK * ratio);
+          const effEurK = Math.round(y.eurK * ratio);
+          const effJpyK = Math.round(y.jpyK * ratio);
+          return {
+            fy: y.fy,
+            note: y.note,
+            usdK: effUsdK,
+            eurK: effEurK,
+            jpyK: effJpyK,
+            savedK: Math.max(0, totalBaselineK - (effUsdK + effEurK + effJpyK)),
+            totalK: effUsdK + effEurK + effJpyK,
+            baselineK: totalBaselineK,
+            budgetK: y.budgetK,
+            nativeEurK: Math.round(effEurK / FX_TO_USD.EUR),
+            nativeJpyM: ((effJpyK * 1000) / FX_TO_USD.JPY / 1000000).toFixed(1),
+            liveCycleUsd: activeUsd,
+            liveCycleEur: activeEur,
+            liveCycleJpy: activeJpy
+          };
+        });
+      }
+
+      // ---------- Render 1: KPI Telemetry Strip ----------
+      function renderKpis() {
+        const el = document.getElementById('kpiStrip');
+        if (!el) return;
+
+        const totalsByCur = { USD: 0, EUR: 0, JPY: 0 };
+        let payCount = 0, pendingCount = 0, abandonedCount = 0;
+        let flaggedBelowCutoff = [];
+        let immediateSavingsUsdNorm = 0;
+
+        state.annuities.forEach(function (a) {
+          const amt = Number(a.totalAmount || 0);
+          totalsByCur[a.currency] = (totalsByCur[a.currency] || 0) + amt;
+          if (a.decision === 'PAY_RENEW') payCount++;
+          else if (a.decision === 'PENDING_DECISION') pendingCount++;
+          else if (a.decision === 'ABANDON_PRUNE') abandonedCount++;
+
+          if (Number(a.aiPruningRoiScore || 0) < state.roiCutoff) {
+            flaggedBelowCutoff.push(a);
+            immediateSavingsUsdNorm += toUsd(amt, a.currency);
+          }
+        });
+
+        const fy26Budget = state.budgets.find(function (b) { return b.fiscalYear === 'FY2026' && b.scenarioId === 'IP-PROSECUTION-ANNUITIES-US'; });
+        const budgetAmt = fy26Budget ? Number(fy26Budget.totalAmount) : 685000;
+        const ytdSpendEst = 480000; // Enterprise FY2026 run-rate
+        const budgetPct = Math.min(100, Math.round((ytdSpendEst / budgetAmt) * 100));
+
+        const pendingCoApproval = state.annuities.filter(function (a) {
+          return a.status === 'UNDER_PRUNING_REVIEW' || (a.decision === 'PENDING_DECISION' && a.ipCounselApproverId && !a.businessOwnerApproverId);
+        }).length;
+
+        const navBadge = document.getElementById('navBadgeAnnuities');
+        if (navBadge) {
+          navBadge.textContent = String(pendingCoApproval);
+          navBadge.style.display = pendingCoApproval > 0 ? 'inline-flex' : 'none';
+        }
+
+        const primaryBill = state.bills[0];
+
+        el.innerHTML = ''
+          + '<div class="kpi-card">'
+          + '  <div class="kpi-top">'
+          + '    <span class="kpi-label">Scheduled Multi-Currency Cycle</span>'
+          + '    <span class="kpi-icon primary"><i class="fas fa-coins"></i></span>'
+          + '  </div>'
+          + '  <div class="kpi-currencies tabular">'
+          + '    <span class="currency-pill">' + esc(formatMoney(totalsByCur.USD, 'USD').replace(' USD', '')) + ' <small style="color:var(--muted)">USD</small></span>'
+          + '    <span class="currency-pill">' + esc(formatMoney(totalsByCur.EUR, 'EUR').replace(' EUR', '')) + ' <small style="color:var(--muted)">EUR</small></span>'
+          + '    <span class="currency-pill">' + esc(formatMoney(totalsByCur.JPY, 'JPY').replace(' JPY', '')) + ' <small style="color:var(--muted)">JPY</small></span>'
+          + '  </div>'
+          + '  <div class="kpi-sub tabular">'
+          + '    <span>' + state.annuities.length + ' schedules (' + payCount + ' Pay · ' + pendingCount + ' Review · ' + abandonedCount + ' Pruned)</span>'
+          + '  </div>'
+          + '</div>'
+
+          + '<div class="kpi-card">'
+          + '  <div class="kpi-top">'
+          + '    <span class="kpi-label">FY2026 IP FinBudget Utilization</span>'
+          + '    <span class="kpi-icon success"><i class="fas fa-vault"></i></span>'
+          + '  </div>'
+          + '  <div class="kpi-value tabular">' + esc(formatCompactUsd(ytdSpendEst)) + ' <span style="font-size:13px;font-weight:500;color:var(--muted)">/ ' + esc(formatCompactUsd(budgetAmt)) + '</span></div>'
+          + '  <div class="budget-meter"><div class="budget-meter-fill" style="width:' + budgetPct + '%"></div></div>'
+          + '  <div class="kpi-sub tabular">'
+          + '    <span>' + budgetPct + '% allocated</span>'
+          + '    <span>FY2027 Cap: $742K</span>'
+          + '  </div>'
+          + '</div>'
+
+          + '<div class="kpi-card">'
+          + '  <div class="kpi-top">'
+          + '    <span class="kpi-label">Prune Candidates (ROI &lt; ' + state.roiCutoff + ')</span>'
+          + '    <span class="kpi-icon danger"><i class="fas fa-scissors"></i></span>'
+          + '  </div>'
+          + '  <div class="kpi-value danger-text tabular">' + flaggedBelowCutoff.length + ' <span style="font-size:13px;font-weight:600;color:var(--success)">Saves ~' + esc(formatMoney(immediateSavingsUsdNorm, 'USD').replace(' USD', '')) + '</span></div>'
+          + '  <div class="kpi-sub tabular">'
+          + '    <span>Immediate cycle avoidance</span>'
+          + '    <span>5yr est: ~' + esc(formatCompactUsd(immediateSavingsUsdNorm * 4.8)) + '</span>'
+          + '  </div>'
+          + '</div>'
+
+          + '<div class="kpi-card">'
+          + '  <div class="kpi-top">'
+          + '    <span class="kpi-label">Dual-Control &amp; AP Handoff</span>'
+          + '    <span class="kpi-icon warning"><i class="fas fa-user-shield"></i></span>'
+          + '  </div>'
+          + '  <div class="kpi-value accent tabular">100% <span style="font-size:12.5px;font-weight:600;color:var(--warning)">' + (pendingCoApproval > 0 ? (pendingCoApproval + ' Awaiting BU Co-Sign') : 'All Signed') + '</span></div>'
+          + '  <div class="kpi-sub tabular">'
+          + '    <span>' + esc(primaryBill ? primaryBill.billNumber : 'No AP Bill') + '</span>'
+          + '    <span>' + esc(primaryBill ? formatMoney(primaryBill.totalAmount, primaryBill.currency) : '') + '</span>'
+          + '  </div>'
+          + '</div>';
+      }
+
+      // ---------- Render 2: 5-Year Multi-Currency SVG Forecast Chart (IPPM-014) ----------
+      function renderForecastChart() {
+        const svg = document.getElementById('forecastSvg');
+        const tooltip = document.getElementById('forecastTooltip');
+        if (!svg) return;
+
+        const data = computeFiveYearForecast();
+        const W = 640, H = 215;
+        const padL = 46, padR = 20, padT = 18, padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const maxVal = 960; // $960K ceiling
+
+        function yPos(valK) {
+          return padT + plotH - (valK / maxVal) * plotH;
+        }
+
+        let html = '';
+        // Subtle horizontal gridlines
+        [0, 250, 500, 750, 950].forEach(function (tick) {
+          const y = yPos(tick);
+          html += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,255,255,0.09)" stroke-width="1" />';
+          html += '<text x="' + (padL - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="rgba(255,255,255,0.52)" font-size="10" font-family="Inter,sans-serif">$' + tick + 'K</text>';
+        });
+
+        const groupW = plotW / data.length;
+        const barW = Math.min(54, groupW * 0.48);
+        const budgetPts = [];
+
+        data.forEach(function (d, idx) {
+          const cx = padL + idx * groupW + groupW / 2;
+          const x = cx - barW / 2;
+
+          const hUsd = (d.usdK / maxVal) * plotH;
+          const hEur = (d.eurK / maxVal) * plotH;
+          const hJpy = (d.jpyK / maxVal) * plotH;
+          const hSav = (d.savedK / maxVal) * plotH;
+
+          const yUsd = padT + plotH - hUsd;
+          const yEur = yUsd - hEur;
+          const yJpy = yEur - hJpy;
+          const ySav = yJpy - hSav;
+
+          budgetPts.push(cx.toFixed(1) + ',' + yPos(d.budgetK).toFixed(1));
+
+          html += '<g class="fy-bar-group" data-fy-idx="' + idx + '" style="cursor:pointer">';
+          // Hover column highlight
+          html += '<rect x="' + (x - 10).toFixed(1) + '" y="' + padT + '" width="' + (barW + 20).toFixed(1) + '" height="' + plotH + '" rx="6" fill="transparent" class="fy-hover-bg" />';
+          // USD bottom stack
+          html += '<rect x="' + x.toFixed(1) + '" y="' + yUsd.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(1, hUsd).toFixed(1) + '" rx="2" fill="#7c6bf0" />';
+          // EUR middle stack
+          html += '<rect x="' + x.toFixed(1) + '" y="' + yEur.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(1, hEur).toFixed(1) + '" fill="#38bdf8" />';
+          // JPY top stack
+          html += '<rect x="' + x.toFixed(1) + '" y="' + yJpy.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(1, hJpy).toFixed(1) + '" rx="2" fill="#34d399" />';
+
+          // Simulated Pruning Savings ghost cap
+          if (d.savedK > 0) {
+            html += '<rect x="' + x.toFixed(1) + '" y="' + ySav.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(3, hSav).toFixed(1) + '" rx="2" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-dasharray="3 2" stroke-width="1" />';
+          }
+
+          // Value label above bar
+          const labelY = Math.max(12, (d.savedK > 0 ? ySav : yJpy) - 6);
+          const topLabel = state.forecastCurrency === 'NATIVE'
+            ? ('$' + d.usdK + 'K + €' + d.nativeEurK + 'K')
+            : ('$' + d.totalK + 'K');
+          html += '<text x="' + cx.toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" font-family="Inter,sans-serif">' + topLabel + '</text>';
+
+          // X-axis label
+          html += '<text x="' + cx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" fill="rgba(255,255,255,0.82)" font-size="11" font-weight="600" font-family="Inter,sans-serif">' + d.fy + '</text>';
+          html += '</g>';
+        });
+
+        // FinBudget Ceiling dashed polyline
+        html += '<polyline fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 4" points="' + budgetPts.join(' ') + '" />';
+        data.forEach(function (d, idx) {
+          const cx = padL + idx * groupW + groupW / 2;
+          const by = yPos(d.budgetK);
+          html += '<circle cx="' + cx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="3.5" fill="#252840" stroke="#fbbf24" stroke-width="2" />';
+        });
+
+        svg.innerHTML = html;
+
+        // Wire interactive hover tooltips
+        const stage = document.getElementById('forecastChartStage');
+        svg.querySelectorAll('.fy-bar-group').forEach(function (g) {
+          g.addEventListener('mouseenter', function () {
+            const idx = Number(g.getAttribute('data-fy-idx'));
+            const d = data[idx];
+            if (!d || !tooltip || !stage) return;
+            const bg = g.querySelector('.fy-hover-bg');
+            if (bg) bg.setAttribute('fill', 'rgba(255,255,255,0.06)');
+            const variance = d.budgetK - d.totalK;
+            tooltip.innerHTML = ''
+              + '<div style="font-weight:700;color:#b4a7ff;margin-bottom:4px;">' + esc(d.fy) + ' · ' + esc(d.note) + '</div>'
+              + '<div class="tabular">US / USPTO: <strong>$' + d.usdK + 'K USD</strong></div>'
+              + '<div class="tabular">EPO / DE: <strong>$' + d.eurK + 'K</strong> (€' + d.nativeEurK + 'K EUR)</div>'
+              + '<div class="tabular">JPO / APAC: <strong>$' + d.jpyK + 'K</strong> (¥' + d.nativeJpyM + 'M JPY)</div>'
+              + (d.savedK > 0 ? '<div class="tabular" style="color:#34d399;margin-top:3px;">What-If Pruned Savings: <strong>-$' + d.savedK + 'K</strong></div>' : '')
+              + '<div class="tabular" style="border-top:1px solid rgba(255,255,255,0.14);margin-top:5px;padding-top:4px;">FinBudget Cap: <strong>$' + d.budgetK + 'K</strong> (' + (variance >= 0 ? ('+$' + variance + 'K headroom') : ('-$' + Math.abs(variance) + 'K over')) + ')</div>';
+            const leftPct = ((idx + 0.5) / data.length) * 100;
+            tooltip.style.left = Math.min(62, Math.max(4, leftPct - 16)) + '%';
+            tooltip.style.top = '10px';
+            tooltip.classList.add('visible');
+          });
+          g.addEventListener('mouseleave', function () {
+            const bg = g.querySelector('.fy-hover-bg');
+            if (bg) bg.setAttribute('fill', 'transparent');
+            if (tooltip) tooltip.classList.remove('visible');
+          });
+        });
+      }
+
+      // ---------- Render 3: AI Pruning ROI What-If Simulator (IPPM-021) ----------
+      function renderSimulator() {
+        const readout = document.getElementById('roiCutoffReadout');
+        const badge = document.getElementById('simFlaggedBadge');
+        const resultsEl = document.getElementById('simResultsGrid');
+        const listEl = document.getElementById('simFlaggedList');
+        if (!readout || !resultsEl || !listEl) return;
+
+        readout.textContent = 'ROI < ' + state.roiCutoff;
+
+        const flagged = state.annuities.filter(function (a) {
+          return Number(a.aiPruningRoiScore || 0) < state.roiCutoff;
+        }).sort(function (a, b) {
+          return Number(a.aiPruningRoiScore || 0) - Number(b.aiPruningRoiScore || 0);
+        });
+
+        badge.textContent = flagged.length + ' Flagged';
+
+        const byCur = { USD: 0, EUR: 0, JPY: 0 };
+        let usdNormTotal = 0;
+        flagged.forEach(function (a) {
+          byCur[a.currency] = (byCur[a.currency] || 0) + Number(a.totalAmount || 0);
+          usdNormTotal += toUsd(a.totalAmount, a.currency);
+        });
+
+        const nativeParts = [];
+        if (byCur.USD > 0) nativeParts.push('$' + byCur.USD.toLocaleString('en-US') + ' USD');
+        if (byCur.EUR > 0) nativeParts.push('€' + byCur.EUR.toLocaleString('en-US') + ' EUR');
+        if (byCur.JPY > 0) nativeParts.push('¥' + byCur.JPY.toLocaleString('en-US') + ' JPY');
+        const immediateText = nativeParts.length ? nativeParts.join(' + ') : '$0.00 USD';
+        const fiveYearProj = Math.round(usdNormTotal * 4.85);
+
+        resultsEl.innerHTML = ''
+          + '<div class="sim-stat">'
+          + '  <span class="sim-stat-label">Immediate Cycle Savings</span>'
+          + '  <span class="sim-stat-val tabular">' + esc(immediateText) + '</span>'
+          + '  <span class="sim-stat-note tabular">~' + esc(formatMoney(usdNormTotal, 'USD')) + ' normalized</span>'
+          + '</div>'
+          + '<div class="sim-stat">'
+          + '  <span class="sim-stat-label">Projected 5-Year Savings</span>'
+          + '  <span class="sim-stat-val tabular">~' + esc(formatMoney(fiveYearProj, 'USD')) + '</span>'
+          + '  <span class="sim-stat-note">Includes escalating 7.5yr / 11.5yr tiers</span>'
+          + '</div>';
+
+        if (flagged.length === 0) {
+          listEl.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:10px;border:1px dashed var(--border-strong);border-radius:8px;text-align:center;">No annuities fall below ROI &lt; ' + state.roiCutoff + '. Drag slider higher to stress-test portfolio pruning.</div>';
+        } else {
+          listEl.innerHTML = flagged.map(function (a) {
+            const ctx = getAssetContext(a);
+            const assetCode = ctx.asset ? ctx.asset.assetNumber : a.annuityRef;
+            const retiredSku = ctx.products.find(function (p) { return p.status === 'RETIRED' || p.isActive === false; });
+            const isDone = a.status === 'ABANDONED_CONFIRMED';
+            return '<div class="sim-flagged-row' + (isDone ? ' confirmed' : '') + '" data-open-dual="' + esc(a.id) + '" title="Click to open Dual-Control Pruning Sign-Off">'
+              + '<div style="display:flex;align-items:center;gap:7px;min-width:0;">'
+              + '  <span class="tag ' + (isDone ? 'tag-neutral' : 'tag-danger') + ' tabular">ROI ' + Number(a.aiPruningRoiScore).toFixed(1) + '</span>'
+              + '  <strong style="white-space:nowrap;">' + esc(a.annuityRef) + '</strong>'
+              + '  <span style="color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(assetCode) + (retiredSku ? (' · ' + esc(retiredSku.sku)) : '') + '</span>'
+              + '</div>'
+              + '<span class="tabular" style="font-weight:700;color:' + (isDone ? 'var(--muted)' : 'var(--danger)') + ';white-space:nowrap;">' + esc(formatMoney(a.totalAmount, a.currency)) + '</span>'
+              + '</div>';
+          }).join('');
+        }
+
+        document.querySelectorAll('.preset-chip').forEach(function (btn) {
+          btn.classList.toggle('active', Number(btn.getAttribute('data-roi-preset')) === state.roiCutoff);
+        });
+      }
+
+      // ---------- Render 4: Dual-Control Alert & AP Batch Command Strip ----------
+      function renderGovernanceStrip() {
+        const el = document.getElementById('governanceStrip');
+        if (!el) return;
+
+        const pendingReview = state.annuities.find(function (a) {
+          return a.status === 'UNDER_PRUNING_REVIEW' || (a.decision === 'PENDING_DECISION' && !a.businessOwnerApproverId);
+        });
+        const unbilledPay = state.annuities.filter(function (a) {
+          return a.decision === 'PAY_RENEW' && !a.supplierBillId && a.status !== 'PAID_VERIFIED';
+        });
+        const primaryBill = state.bills[0];
+
+        let leftHtml = '';
+        if (pendingReview) {
+          const ctx = getAssetContext(pendingReview);
+          const sku = ctx.products[0];
+          leftHtml = ''
+            + '<div class="gov-icon"><i class="fas fa-user-lock"></i></div>'
+            + '<div class="gov-text">'
+            + '  <strong>Dual-Control Action Required:</strong> <span class="primary-id-link" data-open-dual="' + esc(pendingReview.id) + '">' + esc(pendingReview.annuityRef) + '</span>'
+            + '  (' + esc(ctx.asset ? ctx.asset.assetNumber : '') + (sku ? (' · ' + esc(sku.sku) + ' ' + esc(sku.status)) : '') + ', AI ROI <strong>' + Number(pendingReview.aiPruningRoiScore).toFixed(1) + '</strong>) '
+            + '  signed by ' + esc(getEmployeeName(pendingReview.ipCounselApproverId) || 'IP Counsel') + ' — <strong>awaiting distinct Business Unit Owner co-approval</strong>.'
+            + '</div>';
+        } else {
+          leftHtml = ''
+            + '<div class="gov-icon" style="background:var(--success-soft);border-color:var(--success-border);color:var(--success);"><i class="fas fa-shield-check"></i></div>'
+            + '<div class="gov-text"><strong>100% Dual-Control Sign-Off Verified:</strong> Zero pending abandonment approvals awaiting secondary Business Unit Owner review.</div>';
+        }
+
+        el.innerHTML = ''
+          + '<div class="gov-alert-side">' + leftHtml + '</div>'
+          + '<div class="gov-actions">'
+          + (pendingReview ? '<button type="button" class="btn warning-outline sm" data-open-dual="' + esc(pendingReview.id) + '"><i class="fas fa-signature"></i><span>Co-Approve Prune</span></button>' : '')
+          + (primaryBill ? '<button type="button" class="bill-chip-btn" id="btnViewExistingBill"><i class="fas fa-receipt"></i><span>' + esc(primaryBill.billNumber) + ' · ' + esc(formatMoney(primaryBill.totalAmount, primaryBill.currency)) + '</span></button>' : '')
+          + '<button type="button" class="btn primary sm" id="btnEmitSupplierBill" style="color:#ffffff !important;">'
+          + '  <i class="fas fa-file-invoice-dollar"></i><span>Emit Consolidated FinSupplierBill (' + unbilledPay.length + ')</span>'
+          + '</button>'
+          + '</div>';
+      }
+
+      // ---------- Render 5: Active Filter Tags Bar ----------
+      function renderActiveFilterTags() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        if (!bar) return;
+
+        const chips = [];
+        if (state.filters.search.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + state.filters.search.trim() + '"' });
+        }
+        if (state.filters.decision !== 'ALL') {
+          chips.push({ key: 'decision', label: 'Decision: ' + state.filters.decision });
+        }
+        if (state.filters.status !== 'ALL') {
+          chips.push({ key: 'status', label: 'Status: ' + state.filters.status });
+        }
+        if (state.filters.currency !== 'ALL') {
+          chips.push({ key: 'currency', label: 'Currency: ' + state.filters.currency });
+        }
+        if (state.filters.roiBand !== 'ALL') {
+          const bandNames = { BELOW_CUTOFF: 'ROI < ' + state.roiCutoff, PRUNE_30: 'ROI < 30', CORE_80: 'ROI >= 80' };
+          chips.push({ key: 'roiBand', label: 'AI ROI: ' + (bandNames[state.filters.roiBand] || state.filters.roiBand) });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML = '<span class="filter-bar-label">Active Filters</span>'
+          + chips.map(function (c) {
+            return '<span class="filter-chip">' + esc(c.label) + ' <button type="button" data-remove-filter="' + esc(c.key) + '" aria-label="Remove filter">&times;</button></span>';
+          }).join('')
+          + '<button type="button" class="btn-clear-filters" id="btnClearAllFilters">Clear all</button>';
+      }
+
+      // ---------- Status & Decision Badge Helpers ----------
+      function decisionTagHtml(decision) {
+        if (decision === 'PAY_RENEW') return '<span class="tag tag-success"><i class="fas fa-check"></i>PAY_RENEW</span>';
+        if (decision === 'ABANDON_PRUNE') return '<span class="tag tag-neutral"><i class="fas fa-ban"></i>ABANDON_PRUNE</span>';
+        return '<span class="tag tag-warning"><i class="fas fa-clock"></i>PENDING_DECISION</span>';
+      }
+
+      function statusTagHtml(status) {
+        const map = {
+          UPCOMING: ['tag-info', 'UPCOMING'],
+          UNDER_PRUNING_REVIEW: ['tag-danger', 'UNDER_PRUNING_REVIEW'],
+          INSTRUCTED_TO_PAY: ['tag-primary', 'INSTRUCTED_TO_PAY'],
+          PAID_VERIFIED: ['tag-success', 'PAID_VERIFIED'],
+          ABANDONED_CONFIRMED: ['tag-neutral', 'ABANDONED_CONFIRMED']
+        };
+        const cfg = map[status] || ['tag-neutral', status || 'UNKNOWN'];
+        return '<span class="tag ' + cfg[0] + '">' + esc(cfg[1]) + '</span>';
+      }
+
+      function roiVisualHtml(score, isBelowCutoff) {
+        const n = Number(score || 0);
+        const cls = n >= 75 ? 'high' : (n >= 35 ? 'mid' : 'low');
+        return '<div class="roi-cell">'
+          + '  <div class="roi-top">'
+          + '    <span class="roi-score-num ' + cls + ' tabular">' + n.toFixed(1) + '<small style="font-weight:500;color:var(--muted)">/100</small></span>'
+          + (isBelowCutoff ? '<span class="tag tag-danger" style="font-size:9.5px;padding:1px 5px;">PRUNE?</span>' : '')
+          + '  </div>'
+          + '  <div class="roi-bar"><div class="roi-bar-fill ' + cls + '" style="width:' + Math.max(4, Math.min(100, n)) + '%"></div></div>'
+          + '</div>';
+      }
+
+      function dualStepperHtml(row) {
+        const counselName = getEmployeeName(row.ipCounselApproverId);
+        const buName = getEmployeeName(row.businessOwnerApproverId);
+        const needsBu = row.status === 'UNDER_PRUNING_REVIEW' || row.decision === 'ABANDON_PRUNE' || Number(row.aiPruningRoiScore || 0) < state.roiCutoff;
+
+        const step1 = counselName
+          ? '<div class="step-item"><span class="step-dot signed"><i class="fas fa-check"></i></span><span><strong>IP:</strong> ' + esc(counselName) + '</span></div>'
+          : '<div class="step-item"><span class="step-dot pending"><i class="fas fa-clock"></i></span><span><strong>IP:</strong> Pending Counsel</span></div>';
+
+        let step2 = '';
+        if (buName) {
+          step2 = '<div class="step-item"><span class="step-dot signed"><i class="fas fa-check"></i></span><span><strong>BU:</strong> ' + esc(buName) + '</span></div>';
+        } else if (needsBu) {
+          step2 = '<div class="step-item"><span class="step-dot pending"><i class="fas fa-exclamation"></i></span><span style="color:var(--warning);font-weight:600;">BU Owner Co-Sign Req.</span></div>';
+        } else {
+          step2 = '<div class="step-item"><span class="step-dot optional"><i class="fas fa-minus"></i></span><span style="color:var(--muted);">BU Co-Sign Optional</span></div>';
+        }
+        return '<div class="dual-stepper">' + step1 + step2 + '</div>';
+      }
+
+      function rowActionsHtml(row) {
+        const isBelow = Number(row.aiPruningRoiScore || 0) < state.roiCutoff;
+        let primaryAction = '';
+        if (row.status === 'UNDER_PRUNING_REVIEW' || (row.decision === 'PENDING_DECISION' && isBelow)) {
+          primaryAction = '<button type="button" class="btn warning-outline xs" data-open-dual="' + esc(row.id) + '"><i class="fas fa-user-lock"></i><span>Co-Approve Prune</span></button>';
+        } else if (row.decision !== 'PAY_RENEW' && row.status !== 'ABANDONED_CONFIRMED') {
+          primaryAction = '<button type="button" class="btn xs" data-quick-pay="' + esc(row.id) + '"><i class="fas fa-check" style="color:var(--success)"></i><span>Approve Pay</span></button>';
+        } else if (row.decision === 'PAY_RENEW' && row.status === 'UPCOMING') {
+          primaryAction = '<button type="button" class="btn xs" data-quick-pay="' + esc(row.id) + '"><i class="fas fa-paper-plane" style="color:var(--primary)"></i><span>Instruct Pay</span></button>';
+        } else if (row.status === 'ABANDONED_CONFIRMED') {
+          primaryAction = '<button type="button" class="btn xs" data-open-dual="' + esc(row.id) + '"><i class="fas fa-shield-check" style="color:var(--muted)"></i><span>Audit Sign-Off</span></button>';
+        }
+
+        // Strict Rule: Zero standalone "View" button; Edit uses icon+text; Delete uses icon-only!
+        return '<div class="actions-cell">'
+          + primaryAction
+          + '<button type="button" class="btn xs" data-edit-annuity="' + esc(row.id) + '"><i class="fas fa-edit"></i><span>Edit</span></button>'
+          + '<button type="button" class="btn icon-del" data-delete-annuity="' + esc(row.id) + '" title="Delete" aria-label="Delete"><i class="fas fa-trash-alt"></i></button>'
+          + '</div>';
+      }
+
+      // ---------- Render 6: Main Workspace (Decision Grid / Triage Cards / Grace Timeline) ----------
+      function renderWorkspace() {
+        const container = document.getElementById('workspaceContainer');
+        if (!container) return;
+
+        const rows = getFilteredAnnuities();
+        if (rows.length === 0) {
+          container.innerHTML = ''
+            + '<div class="empty-state">'
+            + '  <div class="empty-icon"><i class="fas fa-calendar-check"></i></div>'
+            + '  <h3 class="empty-title">No annuity schedules match the active filters</h3>'
+            + '  <p class="empty-desc">All renewals in this filter window have been decided or cleared. Reset filters or schedule a new patent annuity / trademark renewal cycle.</p>'
+            + '  <div style="display:flex;gap:8px;margin-top:4px;">'
+            + '    <button type="button" class="btn sm" id="btnEmptyResetFilters">Clear all filters</button>'
+            + '    <button type="button" class="btn primary sm" id="btnEmptySchedule" style="color:#ffffff !important;"><i class="fas fa-plus"></i><span>Schedule Annuity</span></button>'
+            + '  </div>'
+            + '</div>';
+          return;
+        }
+
+        if (state.view === 'cards') {
+          renderCardsView(container, rows);
+          return;
+        }
+        if (state.view === 'timeline') {
+          renderTimelineView(container, rows);
+          return;
+        }
+
+        // Primary Table #1 — Structured Dual-Control Annuity Decision Grid
+        const tbodyHtml = rows.map(function (row) {
+          const ctx = getAssetContext(row);
+          const isBelow = Number(row.aiPruningRoiScore || 0) < state.roiCutoff && row.status !== 'ABANDONED_CONFIRMED';
+          const rowClass = row.status === 'ABANDONED_CONFIRMED' ? 'row-abandoned' : (isBelow ? 'row-whatif-prune' : '');
+          const dueDays = daysUntil(row.dueDate);
+          const duePill = row.paidDate
+            ? '<span class="tag tag-success">Paid ' + esc(row.paidDate) + '</span>'
+            : (dueDays != null && dueDays <= 60
+              ? '<span class="tag tag-warning tabular">' + dueDays + 'd left</span>'
+              : '<span class="cell-sub tabular">' + (dueDays != null ? (dueDays + 'd until due') : '') + '</span>');
+
+          const productBadges = ctx.products.slice(0, 2).map(function (p) {
+            const retired = p.status === 'RETIRED' || p.isActive === false;
+            return '<span class="tag ' + (retired ? 'tag-danger' : 'tag-success') + '">' + esc(p.sku) + (retired ? ' · RETIRED' : '') + '</span>';
+          }).join(' ');
+
+          const assetLinkHref = ctx.asset ? ('#/ip-asset-detail/' + encodeURIComponent(ctx.asset.id)) : '#/patent-families';
+
+          return '<tr class="' + rowClass + '" data-record-code="' + esc(row.annuityRef) + '">'
+            + '<td>'
+            + '  <div class="cell-stack">'
+            + '    <button type="button" class="primary-id-link" style="border:0;background:transparent;padding:0;text-align:left;" data-open-dual="' + esc(row.id) + '">' + esc(row.annuityRef) + '</button>'
+            + '    <span class="cell-sub">' + esc(ctx.supplier ? ctx.supplier.name.split(' ').slice(0, 3).join(' ') : 'Annuity Agent') + '</span>'
+            + (ctx.bill ? '<span class="tag tag-info" style="width:fit-content;">' + esc(ctx.bill.billNumber) + '</span>' : '')
+            + '  </div>'
+            + '</td>'
+            + '<td>'
+            + '  <div class="cell-stack">'
+            + '    <div class="asset-line">'
+            + '      <span class="jurisdiction-badge">' + esc(ctx.asset ? ctx.asset.jurisdictionCode : 'IP') + '</span>'
+            + '      <a class="primary-id-link" href="' + assetLinkHref + '" data-nav-asset="' + esc(ctx.asset ? ctx.asset.id : '') + '">' + esc(ctx.asset ? ctx.asset.assetNumber : 'Asset') + '</a>'
+            + '      <span class="cell-sub">' + esc(ctx.asset && ctx.asset.grantOrRegNumber ? ctx.asset.grantOrRegNumber : '') + '</span>'
+            + '    </div>'
+            + '    <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:2px;">' + (productBadges || '<span class="tag tag-neutral">Unmapped</span>') + '</div>'
+            + '  </div>'
+            + '</td>'
+            + '<td>'
+            + '  <div class="cell-stack">'
+            + '    <span style="font-weight:600;color:var(--ink);">' + esc(row.renewalCycleLabel) + '</span>'
+            + '    <span class="cell-sub tabular">Due: <strong>' + esc(row.dueDate) + '</strong> · Grace: ' + esc(row.surchargeGraceEndDate) + '</span>'
+            + '    <div>' + duePill + '</div>'
+            + '  </div>'
+            + '</td>'
+            + '<td>'
+            + '  <div class="cell-stack tabular">'
+            + '    <span class="fee-total">' + esc(formatMoney(row.totalAmount, row.currency)) + '</span>'
+            + '    <span class="fee-breakdown">PTO ' + esc(formatMoney(row.officialPtoFee, row.currency).replace(' ' + row.currency, '')) + ' + Agent ' + esc(formatMoney(row.agentServiceFee, row.currency).replace(' ' + row.currency, '')) + (Number(row.surchargeAmount) > 0 ? (' + Surch. ' + Number(row.surchargeAmount)) : '') + '</span>'
+            + '  </div>'
+            + '</td>'
+            + '<td>' + roiVisualHtml(row.aiPruningRoiScore, isBelow) + '</td>'
+            + '<td>' + dualStepperHtml(row) + '</td>'
+            + '<td>'
+            + '  <div class="cell-stack" style="align-items:flex-start;">'
+            +      decisionTagHtml(row.decision)
+            +      statusTagHtml(row.status)
+            + '  </div>'
+            + '</td>'
+            + '<td>' + rowActionsHtml(row) + '</td>'
+            + '</tr>';
+        }).join('');
+
+        container.innerHTML = ''
+          + '<div class="table-wrap">'
+          + '  <table class="decision-table" aria-label="Annuities and Pruning Decision Grid">'
+          + '    <thead>'
+          + '      <tr>'
+          + '        <th>Annuity Ref</th>'
+          + '        <th>IP Asset &amp; Product Coverage</th>'
+          + '        <th>Renewal Cycle &amp; Grace Window</th>'
+          + '        <th>Fee Stack (Decimal128)</th>'
+          + '        <th>AI Pruning ROI</th>'
+          + '        <th>Dual-Control Sign-Off</th>'
+          + '        <th>Decision &amp; Status</th>'
+          + '        <th>Actions</th>'
+          + '      </tr>'
+          + '    </thead>'
+          + '    <tbody>' + tbodyHtml + '</tbody>'
+          + '  </table>'
+          + '</div>';
+      }
+
+      function renderCardsView(container, rows) {
+        container.innerHTML = '<div class="cards-grid">' + rows.map(function (row) {
+          const ctx = getAssetContext(row);
+          const isBelow = Number(row.aiPruningRoiScore || 0) < state.roiCutoff && row.status !== 'ABANDONED_CONFIRMED';
+          const assetLinkHref = ctx.asset ? ('#/ip-asset-detail/' + encodeURIComponent(ctx.asset.id)) : '#/patent-families';
+          const sku = ctx.products[0];
+          const skuRetired = sku && (sku.status === 'RETIRED' || sku.isActive === false);
+          return '<article class="triage-card' + (isBelow ? ' whatif-prune' : '') + '">'
+            + '<div class="triage-card-head">'
+            + '  <div>'
+            + '    <div class="asset-line">'
+            + '      <span class="jurisdiction-badge">' + esc(ctx.asset ? ctx.asset.jurisdictionCode : 'IP') + '</span>'
+            + '      <button type="button" class="primary-id-link" style="border:0;background:transparent;padding:0;" data-open-dual="' + esc(row.id) + '">' + esc(row.annuityRef) + '</button>'
+            + '      <span class="cell-sub">&middot;</span>'
+            + '      <a class="primary-id-link" href="' + assetLinkHref + '" data-nav-asset="' + esc(ctx.asset ? ctx.asset.id : '') + '">' + esc(ctx.asset ? ctx.asset.assetNumber : '') + '</a>'
+            + '    </div>'
+            + '    <div style="font-weight:700;margin-top:4px;font-size:13.5px;">' + esc(row.renewalCycleLabel) + '</div>'
+            + '  </div>'
+            +    decisionTagHtml(row.decision)
+            + '</div>'
+            + '<div class="triage-card-meta tabular">'
+            + '  <div><span class="cell-sub">Total Fee</span><div style="font-weight:700;">' + esc(formatMoney(row.totalAmount, row.currency)) + '</div></div>'
+            + '  <div><span class="cell-sub">Due / Grace End</span><div style="font-weight:600;">' + esc(row.dueDate) + '</div></div>'
+            + '  <div><span class="cell-sub">Product Mapping</span><div>' + (sku ? ('<span class="tag ' + (skuRetired ? 'tag-danger' : 'tag-success') + '">' + esc(sku.sku) + '</span>') : 'Unmapped') + '</div></div>'
+            + '  <div><span class="cell-sub">AI Pruning ROI</span>' + roiVisualHtml(row.aiPruningRoiScore, isBelow) + '</div>'
+            + '</div>'
+            + dualStepperHtml(row)
+            + '<div class="triage-card-foot">'
+            +    statusTagHtml(row.status)
+            +    rowActionsHtml(row)
+            + '</div>'
+            + '</article>';
+        }).join('') + '</div>';
+      }
+
+      function renderTimelineView(container, rows) {
+        // Plot from 2026-12-01 to 2028-06-01 (18 months)
+        const startMs = new Date('2026-12-01T00:00:00Z').getTime();
+        const endMs = new Date('2028-06-01T00:00:00Z').getTime();
+        const spanMs = endMs - startMs;
+
+        const rowsHtml = rows.slice().sort(function (a, b) {
+          return String(a.dueDate).localeCompare(String(b.dueDate));
+        }).map(function (row) {
+          const ctx = getAssetContext(row);
+          const dueMs = new Date(row.dueDate + 'T00:00:00Z').getTime();
+          const graceMs = new Date(row.surchargeGraceEndDate + 'T00:00:00Z').getTime();
+          const leftPct = Math.max(0, Math.min(88, ((dueMs - startMs) / spanMs) * 100));
+          const widthPct = Math.max(10, Math.min(100 - leftPct, ((graceMs - dueMs) / spanMs) * 100));
+          const tone = row.status === 'PAID_VERIFIED' ? 'paid'
+            : (row.status === 'UNDER_PRUNING_REVIEW' ? 'review'
+            : (row.status === 'ABANDONED_CONFIRMED' ? 'abandoned' : 'pay'));
+
+          return '<div class="timeline-row">'
+            + '<div class="cell-stack">'
+            + '  <div class="asset-line">'
+            + '    <button type="button" class="primary-id-link" style="border:0;background:transparent;padding:0;" data-open-dual="' + esc(row.id) + '">' + esc(row.annuityRef) + '</button>'
+            + '    <span class="cell-sub">' + esc(ctx.asset ? ctx.asset.assetNumber : '') + '</span>'
+            + '  </div>'
+            + '  <span class="cell-sub">' + esc(row.renewalCycleLabel) + '</span>'
+            + '</div>'
+            + '<div class="timeline-track" title="Due ' + esc(row.dueDate) + ' to Grace End ' + esc(row.surchargeGraceEndDate) + '">'
+            + '  <div class="timeline-bar ' + tone + '" style="left:' + leftPct.toFixed(1) + '%;width:' + widthPct.toFixed(1) + '%;">'
+            +      esc(row.dueDate) + ' &rarr; ' + esc(row.surchargeGraceEndDate)
+            + '  </div>'
+            + '</div>'
+            + '<div class="tabular" style="text-align:right;font-weight:700;font-size:12.5px;">' + esc(formatMoney(row.totalAmount, row.currency)) + '</div>'
+            + '</div>';
+        }).join('');
+
+        container.innerHTML = ''
+          + '<div class="timeline-view">'
+          + '  <div class="timeline-axis">'
+          + '    <div>Annuity / Asset</div>'
+          + '    <div class="timeline-months"><span>Q4 2026</span><span>Q1 2027</span><span>Q2 2027</span><span>Q3 2027</span><span>Q4 2027</span><span>H1 2028</span></div>'
+          + '    <div style="text-align:right;">Fee Total</div>'
+          + '  </div>'
+          +    rowsHtml
+          + '</div>';
+      }
+
+      function renderAll() {
+        const isStartup = state.mode === 'startup';
+        document.getElementById('fastPathBanner').classList.toggle('visible', isStartup);
+        document.getElementById('finopsStudio').classList.toggle('hidden', isStartup);
+        document.getElementById('btnModeStartup').classList.toggle('active', isStartup);
+        document.getElementById('btnModeEnterprise').classList.toggle('active', !isStartup);
+
+        document.querySelectorAll('.view-btn').forEach(function (b) {
+          const active = b.getAttribute('data-view') === state.view;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        renderKpis();
+        renderForecastChart();
+        renderSimulator();
+        renderGovernanceStrip();
+        renderActiveFilterTags();
+        renderWorkspace();
+      }
+
+      function syncControlsFromState() {
+        document.getElementById('searchInput').value = state.filters.search;
+        document.getElementById('filterDecision').value = state.filters.decision;
+        document.getElementById('filterStatus').value = state.filters.status;
+        document.getElementById('filterCurrency').value = state.filters.currency;
+        document.getElementById('filterRoiBand').value = state.filters.roiBand;
+        document.getElementById('roiCutoffSlider').value = String(state.roiCutoff);
+      }
+
+      // ---------- Modal & Drawer Controls ----------
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function populateEmployeeSelect(selectEl, includeBlank, selectedId) {
+        if (!selectEl) return;
+        let opts = includeBlank ? '<option value="">— Select Distinct Approver —</option>' : '';
+        state.employees.forEach(function (e) {
+          const label = (e.preferredName || (e.firstName + ' ' + e.lastName)) + (e.jobTitle ? (' · ' + e.jobTitle) : '');
+          opts += '<option value="' + esc(e.id) + '"' + (e.id === selectedId ? ' selected' : '') + '>' + esc(label) + '</option>';
+        });
+        selectEl.innerHTML = opts;
+      }
+
+      // ---------- Dual-Control Abandonment Modal (AC-5 / IPPM-013) ----------
+      function validateDualControlModal() {
+        const counselId = document.getElementById('dualIpCounselSelect').value;
+        const buId = document.getElementById('dualBuOwnerSelect').value;
+        const errBox = document.getElementById('dualGuardrailError');
+        const errMsg = document.getElementById('dualGuardrailErrorMsg');
+        const okBox = document.getElementById('dualGuardrailOk');
+
+        if (!counselId || !buId) {
+          errBox.classList.add('visible');
+          okBox.classList.remove('visible');
+          errMsg.innerHTML = '<strong>403 DUAL_APPROVAL_REQUIRED:</strong> Both IP Counsel and a second Business Unit Owner approver must be assigned before finalizing <code>ABANDON_PRUNE</code>.';
+          return false;
+        }
+        if (counselId === buId) {
+          errBox.classList.add('visible');
+          okBox.classList.remove('visible');
+          errMsg.innerHTML = '<strong>403 DUAL_APPROVAL_REQUIRED:</strong> Single-person self-approval blocked (<code>ipCounselApproverId == businessOwnerApproverId</code>). Select a distinct Business Unit Owner such as <strong>Hannah Lindqvist</strong>.';
+          return false;
+        }
+        errBox.classList.remove('visible');
+        okBox.classList.add('visible');
+        document.getElementById('dualGuardrailOkMsg').textContent = 'Dual-control verified: ' + getEmployeeName(counselId) + ' (Legal) + ' + getEmployeeName(buId) + ' (Business Unit Owner).';
+        return true;
+      }
+
+      function openDualControlModal(annuityId) {
+        const row = state.annuities.find(function (a) { return a.id === annuityId; });
+        if (!row) return;
+        state.activeDualRecordId = row.id;
+        const ctx = getAssetContext(row);
+        const sku = ctx.products[0];
+
+        document.getElementById('dualModalTitle').textContent = 'Dual-Control Governance · ' + row.annuityRef;
+        document.getElementById('dualSummaryCard').innerHTML = ''
+          + '<div><div class="dual-summary-label">IP Asset &amp; Grant</div><div class="dual-summary-val">' + esc(ctx.asset ? ctx.asset.assetNumber : 'Asset') + ' · ' + esc(ctx.asset && ctx.asset.grantOrRegNumber ? ctx.asset.grantOrRegNumber : '') + '</div></div>'
+          + '<div><div class="dual-summary-label">Product Mapping &amp; AI ROI</div><div class="dual-summary-val">' + esc(sku ? (sku.sku + ' (' + sku.status + ')') : 'Unmapped') + ' · ROI ' + Number(row.aiPruningRoiScore).toFixed(1) + '</div></div>'
+          + '<div><div class="dual-summary-label">Avoidable Fee (Cycle)</div><div class="dual-summary-val tabular" style="color:var(--success);">' + esc(formatMoney(row.totalAmount, row.currency)) + '</div></div>';
+
+        const defaultCounsel = row.ipCounselApproverId || (state.employees[0] && state.employees[0].id) || '';
+        populateEmployeeSelect(document.getElementById('dualIpCounselSelect'), false, defaultCounsel);
+        populateEmployeeSelect(document.getElementById('dualBuOwnerSelect'), true, row.businessOwnerApproverId || '');
+
+        document.getElementById('dualRationaleInput').value = sku && sku.status === 'RETIRED'
+          ? ('Covers discontinued ' + sku.sku + ' (' + sku.name + '); AI Pruning ROI score ' + Number(row.aiPruningRoiScore).toFixed(1) + '/100 with zero active licensing revenue.')
+          : '';
+        document.getElementById('dualConfirmCheckbox').checked = row.status === 'ABANDONED_CONFIRMED';
+
+        validateDualControlModal();
+        openModal('dualControlModal');
+      }
+
+      // ---------- Consolidated AP FinSupplierBill Batch Modal ----------
+      function openSupplierBillModal() {
+        const body = document.getElementById('supplierBillModalBody');
+        if (!body) return;
+
+        const eligible = state.annuities.filter(function (a) {
+          return a.decision === 'PAY_RENEW' && !a.supplierBillId && a.status !== 'PAID_VERIFIED';
+        });
+        const existingBill = state.bills[0];
+
+        let html = '';
+        if (existingBill) {
+          const sup = maps.supplierById.get(existingBill.supplierId);
+          html += '<div class="bill-paper">'
+            + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">'
+            + '  <div><strong style="color:var(--ink);">Active Consolidated AP Bill: ' + esc(existingBill.billNumber) + '</strong>'
+            + '  <div class="cell-sub">' + esc(sup ? sup.name : 'Meridian Global Annuities AG') + ' · PO ' + esc(existingBill.poNumber || 'PO-IP-2026-Q4-ANN') + ' · Due ' + esc(existingBill.dueDate) + '</div></div>'
+            + '  <span class="tag tag-success tabular">' + esc(formatMoney(existingBill.totalAmount, existingBill.currency)) + ' · ' + esc(existingBill.paymentStatus || existingBill.status) + '</span>'
+            + '</div>'
+            + '<div class="cell-sub">' + esc(existingBill.notes || '') + '</div>'
+            + '</div>';
+        }
+
+        html += '<div style="font-size:12.5px;font-weight:700;color:var(--ink);margin-top:4px;">Unbilled PAY_RENEW Annuities Ready for AP Handoff (' + eligible.length + ')</div>';
+
+        if (eligible.length === 0) {
+          html += '<div style="padding:14px;border:1px dashed var(--border-strong);border-radius:9px;text-align:center;font-size:12.5px;color:var(--muted);">All approved PAY_RENEW schedules are already linked to an Accounts Payable FinSupplierBill.</div>';
+          document.getElementById('btnConfirmEmitBill').disabled = true;
+        } else {
+          document.getElementById('btnConfirmEmitBill').disabled = false;
+          let sumUsd = 0;
+          html += '<div class="bill-paper">' + eligible.map(function (a) {
+            const ctx = getAssetContext(a);
+            sumUsd += toUsd(a.totalAmount, a.currency);
+            return '<label class="bill-line-item" style="cursor:pointer;">'
+              + '<div class="bill-line-left">'
+              + '  <input type="checkbox" class="bill-annuity-check" value="' + esc(a.id) + '" checked />'
+              + '  <div><strong>' + esc(a.annuityRef) + '</strong> · ' + esc(ctx.asset ? ctx.asset.assetNumber : '') + '<div class="cell-sub">' + esc(a.renewalCycleLabel) + ' (Due ' + esc(a.dueDate) + ')</div></div>'
+              + '</div>'
+              + '<strong class="tabular">' + esc(formatMoney(a.totalAmount, a.currency)) + '</strong>'
+              + '</label>';
+          }).join('')
+          + '<div style="display:flex;justify-content:space-between;padding-top:6px;border-top:1px solid var(--border);font-size:13px;">'
+          + '  <span style="color:var(--muted);font-weight:600;">Estimated USD-Normalized AP Batch Total</span>'
+          + '  <strong class="tabular" style="color:var(--primary);">' + esc(formatMoney(sumUsd, 'USD')) + '</strong>'
+          + '</div></div>';
+        }
+
+        body.innerHTML = html;
+        openModal('supplierBillModal');
+      }
+
+      // ---------- Schedule / Edit Annuity CRUD Modal ----------
+      function updateFormComputedTotal() {
+        const pto = Number(document.getElementById('formPtoFee').value || 0);
+        const agent = Number(document.getElementById('formAgentFee').value || 0);
+        const sur = Number(document.getElementById('formSurcharge').value || 0);
+        const cur = document.getElementById('formCurrency').value || 'USD';
+        document.getElementById('formComputedTotal').textContent = formatMoney(pto + agent + sur, cur);
+      }
+
+      function validateFormDualGuardrail() {
+        const decision = document.getElementById('formDecision').value;
+        const counsel = document.getElementById('formCounselApprover').value;
+        const bu = document.getElementById('formBuApprover').value;
+        const errBox = document.getElementById('formDualGuardrailError');
+        const errMsg = document.getElementById('formDualGuardrailMsg');
+        if (decision === 'ABANDON_PRUNE' && (!counsel || !bu || counsel === bu)) {
+          errBox.classList.add('visible');
+          errMsg.innerHTML = '<strong>403 DUAL_APPROVAL_REQUIRED:</strong> Saving <code>ABANDON_PRUNE</code> requires two distinct approvers (<code>ipCounselApproverId &ne; businessOwnerApproverId</code>).';
+          return false;
+        }
+        errBox.classList.remove('visible');
+        return true;
+      }
+
+      function openAnnuityFormModal(editId) {
+        const record = editId ? state.annuities.find(function (a) { return a.id === editId; }) : null;
+        document.getElementById('annuityFormTitle').textContent = record ? ('Edit ' + record.annuityRef) : 'Schedule Annuity Renewal';
+        document.getElementById('formAnnuityId').value = record ? record.id : '';
+
+        // Populate Assets
+        document.getElementById('formIpAssetId').innerHTML = state.assets.map(function (ast) {
+          return '<option value="' + esc(ast.id) + '"' + (record && record.ipAssetId === ast.id ? ' selected' : '') + '>'
+            + esc(ast.assetNumber + ' · ' + ast.jurisdictionCode + ' · ' + (ast.grantOrRegNumber || ast.title)) + '</option>';
+        }).join('');
+
+        // Populate Suppliers
+        document.getElementById('formSupplierId').innerHTML = state.suppliers.map(function (sup) {
+          return '<option value="' + esc(sup.id) + '"' + (record && record.annuitySupplierId === sup.id ? ' selected' : '') + '>'
+            + esc(sup.name + ' (' + sup.supplierCode + ')') + '</option>';
+        }).join('');
+
+        populateEmployeeSelect(document.getElementById('formCounselApprover'), true, record ? record.ipCounselApproverId : (state.employees[0] && state.employees[0].id));
+        populateEmployeeSelect(document.getElementById('formBuApprover'), true, record ? record.businessOwnerApproverId : '');
+
+        const nextSeq = String(701 + state.annuities.length).padStart(4, '0');
+        document.getElementById('formAnnuityRef').value = record ? record.annuityRef : ('ANN-2027-' + nextSeq);
+        document.getElementById('formCycleLabel').value = record ? record.renewalCycleLabel : 'US 7.5-Year Maintenance Fee';
+        document.getElementById('formDueDate').value = record ? record.dueDate : '2027-08-15';
+        document.getElementById('formGraceDate').value = record ? record.surchargeGraceEndDate : '2028-02-15';
+        document.getElementById('formCurrency').value = record ? record.currency : 'USD';
+        document.getElementById('formPtoFee').value = record ? record.officialPtoFee : 3760;
+        document.getElementById('formAgentFee').value = record ? record.agentServiceFee : 210;
+        document.getElementById('formSurcharge').value = record ? record.surchargeAmount : 0;
+        document.getElementById('formRoiScore').value = record ? record.aiPruningRoiScore : 82.0;
+        document.getElementById('formDecision').value = record ? record.decision : 'PENDING_DECISION';
+        document.getElementById('formStatus').value = record ? record.status : 'UPCOMING';
+
+        updateFormComputedTotal();
+        validateFormDualGuardrail();
+        openModal('annuityFormModal');
+      }
+
+      // ---------- Grounded IP Portfolio Copilot (IPPM-019) ----------
+      function buildCopilotReply(promptText) {
+        const lower = (promptText || '').toLowerCase();
+        const lowRoi = state.annuities.filter(function (a) { return Number(a.aiPruningRoiScore || 0) < 30; });
+        const ann705 = state.annuities.find(function (a) { return a.annuityRef === 'ANN-2026-0705'; });
+        const bill = state.bills[0];
+
+        if (lower.indexOf('0705') !== -1 || lower.indexOf('dual') !== -1) {
+          if (!ann705) return 'No record found for ANN-2026-0705 in the active workspace.';
+          const cName = getEmployeeName(ann705.ipCounselApproverId) || 'Unassigned';
+          const bName = getEmployeeName(ann705.businessOwnerApproverId);
+          return 'Dual-control audit for <span class="citation-pill">ANN-2026-0705</span> (<span class="citation-pill">PAT-US-401</span> · US 10,482,611 B2):<br/>'
+            + '• <strong>IP Counsel Sign-Off:</strong> ' + esc(cName) + ' (Verified)<br/>'
+            + '• <strong>Business Unit Owner Co-Sign:</strong> ' + (bName ? (esc(bName) + ' (Verified — Distinct Approver)') : '<strong style="color:var(--danger);">PENDING</strong> — requires distinct BU owner such as Hannah Lindqvist before <code>ABANDON_PRUNE</code> can finalize.') + '<br/>'
+            + '• <strong>Avoidable Fee:</strong> ' + esc(formatMoney(ann705.totalAmount, ann705.currency)) + ' (US 7.5-Year Maintenance due ' + esc(ann705.dueDate) + ').';
+        }
+
+        if (lower.indexOf('bill') !== -1 || lower.indexOf('ap') !== -1 || lower.indexOf('0412') !== -1) {
+          const unbilled = state.annuities.filter(function (a) { return a.decision === 'PAY_RENEW' && !a.supplierBillId && a.status !== 'PAID_VERIFIED'; });
+          return 'Accounts Payable handoff summary:<br/>'
+            + '• Active consolidated bill <span class="citation-pill">' + esc(bill ? bill.billNumber : 'BILL-IP-2026-0412') + '</span> totals <strong>' + esc(bill ? formatMoney(bill.totalAmount, bill.currency) : '$18,450.00 USD') + '</strong> (Status: SCHEDULED · Meridian Global Annuities AG).<br/>'
+            + '• <strong>' + unbilled.length + ' unbilled PAY_RENEW items</strong> remain ready to emit: ' + (unbilled.map(function (u) { return '<span class="citation-pill">' + esc(u.annuityRef) + '</span>'; }).join(' ') || 'None') + '.';
+        }
+
+        if (lower.indexOf('budget') !== -1 || lower.indexOf('5-year') !== -1 || lower.indexOf('forecast') !== -1) {
+          const fc = computeFiveYearForecast();
+          const totalSaved = fc.reduce(function (acc, y) { return acc + y.savedK; }, 0);
+          return '5-Year <span class="citation-pill">FinBudget</span> projection (FY2026–FY2030):<br/>'
+            + '• FY2026 US ceiling: <strong>$685K</strong> · FY2027 PCT National-Phase ceiling: <strong>$742K</strong>.<br/>'
+            + '• Under active What-If cutoff <strong>ROI &lt; ' + state.roiCutoff + '</strong>, projected cumulative 5-year maintenance savings reach <strong>~$' + totalSaved + 'K USD</strong> while keeping all 4 active <code>ComProduct</code> crown-jewel families fully funded.';
+        }
+
+        const refs = lowRoi.map(function (a) {
+          const ctx = getAssetContext(a);
+          return '<span class="citation-pill">' + esc(a.annuityRef) + '</span> (<span class="citation-pill">' + esc(ctx.asset ? ctx.asset.assetNumber : '') + '</span>, ROI ' + Number(a.aiPruningRoiScore).toFixed(1) + ', ' + esc(formatMoney(a.totalAmount, a.currency)) + ')';
+        }).join('; ');
+
+        return 'Grounded Pruning &amp; Product-Coverage Audit:<br/>'
+          + '• <strong>' + lowRoi.length + ' schedules</strong> fall below ROI 30 and map to retired <span class="citation-pill">SKU-CELL-V1-LEGACY</span>: ' + (refs || 'None') + '.<br/>'
+          + '• All active crown-jewel patents (<span class="citation-pill">PAT-US-102</span>, <span class="citation-pill">PAT-EP-104</span>, <span class="citation-pill">PAT-JP-105</span>, <span class="citation-pill">PAT-US-201</span>, <span class="citation-pill">TM-US-0019</span>) score <strong>88.2–98.5</strong> and remain protected under <code>PAY_RENEW</code>.';
+      }
+
+      function renderCopilotMessages() {
+        const list = document.getElementById('copilotChatList');
+        if (!list) return;
+        list.innerHTML = state.copilotMessages.map(function (m) {
+          return '<div class="chat-bubble ' + (m.role === 'user' ? 'user' : 'ai') + '">' + m.html + '</div>';
+        }).join('');
+        list.scrollTop = list.scrollHeight;
+      }
+
+      function sendCopilotQuery(text) {
+        const clean = (text || '').trim();
+        if (!clean) return;
+        state.copilotMessages.push({ role: 'user', html: esc(clean) });
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          try {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'intellectual-property-and-patent-management',
+              route: 'annuities-pruning',
+              prompt: clean
+            });
+          } catch (_) {}
+        }
+        state.copilotMessages.push({ role: 'ai', html: buildCopilotReply(clean) });
+        renderCopilotMessages();
+      }
+
+      // ---------- Event Listeners & CRUD Mutations ----------
+      function bindEvents() {
+        // Mobile sidebar drawer
+        const sidebar = document.getElementById('suiteSidebar');
+        const shade = document.getElementById('mobileShade');
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          sidebar.classList.add('open');
+          shade.classList.add('open');
+        });
+        shade.addEventListener('click', function () {
+          sidebar.classList.remove('open');
+          shade.classList.remove('open');
+        });
+
+        // Sidebar route links (host-safe navigate)
+        document.querySelectorAll('.nav-link[data-route]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            const route = link.getAttribute('data-route');
+            if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              e.preventDefault();
+              saveFilters();
+              navigateToRoute(route);
+            }
+          });
+        });
+
+        // Progressive disclosure mode switcher (IPPM-026)
+        document.querySelectorAll('.mode-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.mode = btn.getAttribute('data-mode');
+            saveFilters();
+            renderAll();
+            toast('Switched workspace to ' + (state.mode === 'startup' ? 'Startup Fast-Path' : 'Global R&D Enterprise') + ' mode.', 'info');
+          });
+        });
+        document.getElementById('btnUnlockEnterprise').addEventListener('click', function () {
+          state.mode = 'enterprise';
+          saveFilters();
+          renderAll();
+        });
+
+        // Forecast chart toggles
+        document.querySelectorAll('[data-forecast-currency]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.forecastCurrency = btn.getAttribute('data-forecast-currency');
+            document.querySelectorAll('[data-forecast-currency]').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            renderForecastChart();
+          });
+        });
+        document.querySelectorAll('[data-forecast-scenario]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.forecastScenario = btn.getAttribute('data-forecast-scenario');
+            document.querySelectorAll('[data-forecast-scenario]').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            renderForecastChart();
+          });
+        });
+
+        // Workflow campaign sync trigger
+        document.getElementById('btnRunPruningCampaign').addEventListener('click', async function () {
+          const btn = this;
+          btn.disabled = true;
+          try {
+            if (window.rapiderApi && typeof window.rapiderApi.startWorkflow === 'function') {
+              await window.rapiderApi.startWorkflow('lgl-ip-quarterly-annuity-pruning-campaign', {
+                roiCutoff: state.roiCutoff,
+                totalSchedules: state.annuities.length
+              });
+            }
+            toast('Synced lgl-ip-quarterly-annuity-pruning-campaign with FinBudget (FY2026–FY2030) and updated ROI signals.', 'success');
+          } catch (_) {
+            toast('Synced Q4 pruning campaign thresholds locally against FinBudget ceilings.', 'info');
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        // What-If ROI Cutoff Slider & Presets
+        const slider = document.getElementById('roiCutoffSlider');
+        slider.addEventListener('input', function () {
+          state.roiCutoff = Number(slider.value);
+          saveFilters();
+          renderAll();
+        });
+        document.querySelectorAll('.preset-chip').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.roiCutoff = Number(btn.getAttribute('data-roi-preset'));
+            slider.value = String(state.roiCutoff);
+            saveFilters();
+            renderAll();
+          });
+        });
+
+        // Search & Filters
+        document.getElementById('searchInput').addEventListener('input', function (e) {
+          state.filters.search = e.target.value;
+          saveFilters();
+          renderActiveFilterTags();
+          renderWorkspace();
+        });
+        document.getElementById('filterDecision').addEventListener('change', function (e) {
+          state.filters.decision = e.target.value;
+          saveFilters();
+          renderActiveFilterTags();
+          renderWorkspace();
+        });
+        document.getElementById('filterStatus').addEventListener('change', function (e) {
+          state.filters.status = e.target.value;
+          saveFilters();
+          renderActiveFilterTags();
+          renderWorkspace();
+        });
+        document.getElementById('filterCurrency').addEventListener('change', function (e) {
+          state.filters.currency = e.target.value;
+          saveFilters();
+          renderActiveFilterTags();
+          renderWorkspace();
+        });
+        document.getElementById('filterRoiBand').addEventListener('change', function (e) {
+          state.filters.roiBand = e.target.value;
+          saveFilters();
+          renderActiveFilterTags();
+          renderWorkspace();
+        });
+
+        // View Switcher
+        document.querySelectorAll('.view-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.view = btn.getAttribute('data-view');
+            saveFilters();
+            renderAll();
+          });
+        });
+
+        // Clear all filters helper
+        function clearAllFilters() {
+          state.filters = { search: '', decision: 'ALL', status: 'ALL', currency: 'ALL', roiBand: 'ALL' };
+          syncControlsFromState();
+          saveFilters();
+          renderActiveFilterTags();
+          renderWorkspace();
+        }
+        window.clearAllFilters = clearAllFilters;
+
+        // Delegated clicks across main canvas
+        document.addEventListener('click', async function (e) {
+          const removeChip = e.target.closest('[data-remove-filter]');
+          if (removeChip) {
+            const key = removeChip.getAttribute('data-remove-filter');
+            state.filters[key] = key === 'search' ? '' : 'ALL';
+            syncControlsFromState();
+            saveFilters();
+            renderActiveFilterTags();
+            renderWorkspace();
+            return;
+          }
+
+          if (e.target.closest('#btnClearAllFilters') || e.target.closest('#btnEmptyResetFilters')) {
+            clearAllFilters();
+            return;
+          }
+
+          if (e.target.closest('#btnScheduleAnnuity') || e.target.closest('#btnEmptySchedule')) {
+            openAnnuityFormModal(null);
+            return;
+          }
+
+          if (e.target.closest('#btnEmitSupplierBill') || e.target.closest('#btnViewExistingBill')) {
+            openSupplierBillModal();
+            return;
+          }
+
+          const navAsset = e.target.closest('[data-nav-asset]');
+          if (navAsset && window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+            e.preventDefault();
+            const aid = navAsset.getAttribute('data-nav-asset');
+            saveFilters();
+            if (aid) navigateToRoute('ip-asset-detail', aid);
+            else navigateToRoute('patent-families');
+            return;
+          }
+
+          const dualBtn = e.target.closest('[data-open-dual]');
+          if (dualBtn) {
+            openDualControlModal(dualBtn.getAttribute('data-open-dual'));
+            return;
+          }
+
+          const editBtn = e.target.closest('[data-edit-annuity]');
+          if (editBtn) {
+            openAnnuityFormModal(editBtn.getAttribute('data-edit-annuity'));
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-delete-annuity]');
+          if (delBtn) {
+            const delId = delBtn.getAttribute('data-delete-annuity');
+            const rec = state.annuities.find(function (a) { return a.id === delId; });
+            if (!rec) return;
+            state.pendingDeleteId = rec.id;
+            document.getElementById('confirmModalMessage').innerHTML = 'Are you sure you want to delete annuity schedule <strong>' + esc(rec.annuityRef) + '</strong> (' + esc(rec.renewalCycleLabel) + ')? This action removes the schedule from the active pruning cycle.';
+            openModal('rapiderConfirmModal');
+            return;
+          }
+
+          const quickPayBtn = e.target.closest('[data-quick-pay]');
+          if (quickPayBtn) {
+            const pid = quickPayBtn.getAttribute('data-quick-pay');
+            const rec = state.annuities.find(function (a) { return a.id === pid; });
+            if (!rec) return;
+            quickPayBtn.disabled = true;
+            try {
+              const patch = {
+                decision: 'PAY_RENEW',
+                status: 'INSTRUCTED_TO_PAY',
+                version: (Number(rec.version) || 1) + 1
+              };
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('LglIpRenewalAnnuity', rec.id, patch);
+                invalidateSwrCache();
+              }
+              Object.assign(rec, patch);
+              renderAll();
+              toast(rec.annuityRef + ' approved as PAY_RENEW and queued for annuity agent execution.', 'success');
+            } catch (err) {
+              toast('Failed to update annuity: ' + (err && err.message ? err.message : 'Unknown error'), 'danger');
+            } finally {
+              quickPayBtn.disabled = false;
+            }
+            return;
+          }
+
+          const closeMod = e.target.closest('[data-close-modal]');
+          if (closeMod) {
+            closeModal(closeMod.getAttribute('data-close-modal'));
+            return;
+          }
+
+          const closeDrw = e.target.closest('[data-close-drawer]');
+          if (closeDrw) {
+            document.getElementById(closeDrw.getAttribute('data-close-drawer')).classList.remove('open');
+            return;
+          }
+        });
+
+        // Close modal on backdrop click
+        document.querySelectorAll('.modal-backdrop').forEach(function (bd) {
+          bd.addEventListener('click', function (e) {
+            if (e.target === bd) bd.classList.remove('open');
+          });
+        });
+
+        // Dual-Control Modal live validation & submit
+        document.getElementById('dualIpCounselSelect').addEventListener('change', validateDualControlModal);
+        document.getElementById('dualBuOwnerSelect').addEventListener('change', validateDualControlModal);
+
+        document.getElementById('btnSwitchToPayRenew').addEventListener('click', async function () {
+          const btn = this;
+          const rec = state.annuities.find(function (a) { return a.id === state.activeDualRecordId; });
+          if (!rec) return;
+          btn.disabled = true;
+          try {
+            const patch = {
+              decision: 'PAY_RENEW',
+              status: 'INSTRUCTED_TO_PAY',
+              ipCounselApproverId: document.getElementById('dualIpCounselSelect').value || rec.ipCounselApproverId,
+              businessOwnerApproverId: document.getElementById('dualBuOwnerSelect').value || rec.businessOwnerApproverId,
+              version: (Number(rec.version) || 1) + 1
+            };
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('LglIpRenewalAnnuity', rec.id, patch);
+              invalidateSwrCache();
+            }
+            Object.assign(rec, patch);
+            closeModal('dualControlModal');
+            renderAll();
+            toast(rec.annuityRef + ' retained as PAY_RENEW.', 'success');
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        document.getElementById('dualControlForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          if (!validateDualControlModal()) {
+            toast('403 DUAL_APPROVAL_REQUIRED — Distinct IP Counsel and Business Unit Owner approvers required.', 'danger');
+            return;
+          }
+          if (!document.getElementById('dualConfirmCheckbox').checked) {
+            toast('Please confirm the product-coverage verification checkbox before authorizing abandonment.', 'warning');
+            return;
+          }
+          const rec = state.annuities.find(function (a) { return a.id === state.activeDualRecordId; });
+          if (!rec) return;
+          const btn = document.getElementById('btnConfirmAbandonPrune');
+          btn.disabled = true;
+          try {
+            const counselId = document.getElementById('dualIpCounselSelect').value;
+            const buId = document.getElementById('dualBuOwnerSelect').value;
+            const patch = {
+              decision: 'ABANDON_PRUNE',
+              status: 'ABANDONED_CONFIRMED',
+              ipCounselApproverId: counselId,
+              businessOwnerApproverId: buId,
+              version: (Number(rec.version) || 1) + 1
+            };
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('LglIpRenewalAnnuity', rec.id, patch);
+              invalidateSwrCache();
+            }
+            Object.assign(rec, patch);
+            closeModal('dualControlModal');
+            renderAll();
+            toast('Dual-control ABANDON_PRUNE confirmed for ' + rec.annuityRef + ' (' + getEmployeeName(counselId) + ' + ' + getEmployeeName(buId) + ').', 'success');
+          } catch (err) {
+            toast('Unable to finalize abandonment: ' + (err && err.message ? err.message : 'Error'), 'danger');
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        // Emit Consolidated FinSupplierBill
+        document.getElementById('btnConfirmEmitBill').addEventListener('click', async function () {
+          const btn = this;
+          const checkedIds = Array.from(document.querySelectorAll('.bill-annuity-check:checked')).map(function (c) { return c.value; });
+          if (checkedIds.length === 0) {
+            toast('Select at least one PAY_RENEW schedule to include in the AP bill batch.', 'warning');
+            return;
+          }
+          btn.disabled = true;
+          try {
+            const selectedRows = state.annuities.filter(function (a) { return checkedIds.indexOf(a.id) !== -1; });
+            const totalUsd = selectedRows.reduce(function (acc, a) { return acc + toUsd(a.totalAmount, a.currency); }, 0);
+            const newBillNum = 'BILL-IP-2027-' + String(440 + state.bills.length).padStart(4, '0');
+            const newBillPayload = {
+              billNumber: newBillNum,
+              supplierId: selectedRows[0].annuitySupplierId,
+              poNumber: 'PO-IP-2027-Q1-ANN',
+              billDate: '2026-12-12',
+              dueDate: '2027-01-11',
+              currency: 'USD',
+              subtotal: Number(totalUsd.toFixed(2)),
+              taxAmount: 0,
+              totalAmount: Number(totalUsd.toFixed(2)),
+              status: 'APPROVED',
+              matchedStatus: 'MATCHED',
+              approvalStatus: 'APPROVED',
+              paymentStatus: 'SCHEDULED',
+              category: 'IP Patent Annuities & Renewals',
+              notes: 'Consolidated PAY_RENEW handoff covering ' + selectedRows.map(function (r) { return r.annuityRef; }).join(', ') + '.'
+            };
+            let createdBill = Object.assign({ id: 'bill-gen-' + Date.now() }, newBillPayload);
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              const res = await window.rapiderApi.create('FinSupplierBill', newBillPayload);
+              if (res && res.id) createdBill = res;
+              for (let i = 0; i < selectedRows.length; i++) {
+                await window.rapiderApi.updateById('LglIpRenewalAnnuity', selectedRows[i].id, {
+                  supplierBillId: createdBill.id,
+                  status: 'INSTRUCTED_TO_PAY',
+                  version: (Number(selectedRows[i].version) || 1) + 1
+                });
+              }
+              invalidateSwrCache();
+            }
+            state.bills.unshift(createdBill);
+            selectedRows.forEach(function (r) {
+              r.supplierBillId = createdBill.id;
+              r.status = 'INSTRUCTED_TO_PAY';
+              r.version = (Number(r.version) || 1) + 1;
+            });
+            rebuildMaps();
+            closeModal('supplierBillModal');
+            renderAll();
+            toast('Emitted ' + createdBill.billNumber + ' (' + formatMoney(createdBill.totalAmount, createdBill.currency) + ') to accpayable for ' + selectedRows.length + ' renewals.', 'success');
+          } catch (err) {
+            toast('Failed to emit supplier bill: ' + (err && err.message ? err.message : 'Error'), 'danger');
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        // CRUD Modal live calculation & validation
+        ['formPtoFee', 'formAgentFee', 'formSurcharge', 'formCurrency'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', updateFormComputedTotal);
+          document.getElementById(id).addEventListener('change', updateFormComputedTotal);
+        });
+        document.getElementById('formDueDate').addEventListener('change', function (e) {
+          document.getElementById('formGraceDate').value = addMonthsIso(e.target.value, 6);
+        });
+        ['formDecision', 'formCounselApprover', 'formBuApprover'].forEach(function (id) {
+          document.getElementById(id).addEventListener('change', validateFormDualGuardrail);
+        });
+
+        document.getElementById('annuityCrudForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          if (!validateFormDualGuardrail()) {
+            toast('403 DUAL_APPROVAL_REQUIRED — Assign two distinct approvers for ABANDON_PRUNE.', 'danger');
+            return;
+          }
+          const btn = document.getElementById('btnSaveAnnuity');
+          btn.disabled = true;
+          try {
+            const editId = document.getElementById('formAnnuityId').value;
+            const pto = Number(document.getElementById('formPtoFee').value || 0);
+            const agent = Number(document.getElementById('formAgentFee').value || 0);
+            const sur = Number(document.getElementById('formSurcharge').value || 0);
+            const payload = {
+              annuityRef: document.getElementById('formAnnuityRef').value.trim(),
+              ipAssetId: document.getElementById('formIpAssetId').value,
+              annuitySupplierId: document.getElementById('formSupplierId').value,
+              renewalCycleLabel: document.getElementById('formCycleLabel').value.trim(),
+              dueDate: document.getElementById('formDueDate').value,
+              surchargeGraceEndDate: document.getElementById('formGraceDate').value,
+              currency: document.getElementById('formCurrency').value,
+              officialPtoFee: pto,
+              agentServiceFee: agent,
+              surchargeAmount: sur,
+              totalAmount: Number((pto + agent + sur).toFixed(2)),
+              aiPruningRoiScore: Number(document.getElementById('formRoiScore').value || 50),
+              decision: document.getElementById('formDecision').value,
+              status: document.getElementById('formStatus').value,
+              ipCounselApproverId: document.getElementById('formCounselApprover').value || null,
+              businessOwnerApproverId: document.getElementById('formBuApprover').value || null
+            };
+
+            if (editId) {
+              const existing = state.annuities.find(function (a) { return a.id === editId; });
+              payload.version = (existing ? Number(existing.version || 1) : 1) + 1;
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                await window.rapiderApi.updateById('LglIpRenewalAnnuity', editId, payload);
+                invalidateSwrCache();
+              }
+              if (existing) Object.assign(existing, payload);
+              toast('Updated annuity schedule ' + payload.annuityRef + '.', 'success');
+            } else {
+              payload.version = 1;
+              payload.supplierBillId = null;
+              payload.paidDate = null;
+              let created = Object.assign({ id: 'ann-new-' + Date.now(), isDeleted: false }, payload);
+              if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                const res = await window.rapiderApi.create('LglIpRenewalAnnuity', payload);
+                if (res && res.id) created = res;
+                invalidateSwrCache();
+              }
+              state.annuities.unshift(created);
+              toast('Scheduled new annuity ' + payload.annuityRef + ' (' + formatMoney(payload.totalAmount, payload.currency) + ').', 'success');
+            }
+            closeModal('annuityFormModal');
+            renderAll();
+          } catch (err) {
+            toast('Could not save annuity schedule: ' + (err && err.message ? err.message : 'Error'), 'danger');
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        // Custom Delete Confirmation OK
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          const btn = this;
+          const delId = state.pendingDeleteId;
+          if (!delId) return;
+          btn.disabled = true;
+          try {
+            const rec = state.annuities.find(function (a) { return a.id === delId; });
+            if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+              await window.rapiderApi.deleteById('LglIpRenewalAnnuity', delId);
+              invalidateSwrCache();
+            }
+            state.annuities = state.annuities.filter(function (a) { return a.id !== delId; });
+            state.pendingDeleteId = null;
+            closeModal('rapiderConfirmModal');
+            renderAll();
+            toast('Deleted annuity schedule ' + (rec ? rec.annuityRef : '') + '.', 'success');
+          } catch (err) {
+            toast('Delete failed: ' + (err && err.message ? err.message : 'Error'), 'danger');
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        // Grounded IP Copilot Drawer
+        document.getElementById('btnAskCopilot').addEventListener('click', function () {
+          if (state.copilotMessages.length === 0) {
+            state.copilotMessages.push({
+              role: 'ai',
+              html: buildCopilotReply('Which upcoming LglIpRenewalAnnuity items have aiPruningRoiScore < 30?')
+            });
+          }
+          renderCopilotMessages();
+          document.getElementById('copilotDrawer').classList.add('open');
+        });
+        document.getElementById('copilotDrawer').addEventListener('click', function (e) {
+          if (e.target.id === 'copilotDrawer') {
+            e.target.classList.remove('open');
+          }
+        });
+        document.getElementById('copilotQuickPrompts').addEventListener('click', function (e) {
+          const chip = e.target.closest('[data-prompt]');
+          if (chip) sendCopilotQuery(chip.getAttribute('data-prompt'));
+        });
+        document.getElementById('copilotForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const inp = document.getElementById('copilotInput');
+          sendCopilotQuery(inp.value);
+          inp.value = '';
+        });
+      }
+
+      // ---------- Bootstrap ----------
+      document.addEventListener('DOMContentLoaded', function () {
+        restoreFilters();
+        bindEvents();
+        hydrateAll();
+      });
+    })();
+  </script>
+</body>
+</html>
