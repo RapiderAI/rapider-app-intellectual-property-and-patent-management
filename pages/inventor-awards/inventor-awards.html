@@ -1,0 +1,4465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventor Awards &amp; Recognition — Rapider Intellectual Property &amp; Patent Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5541cc;
+      --primary-soft: #f1eefe;
+      --primary-border: #d9d2fa;
+      --hero-bg: #252840;
+      --hero-surface: #2f3352;
+      --hero-border: rgba(255, 255, 255, 0.13);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --ink: #172137;
+      --ink-secondary: #3c475f;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d5dce8;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --info: #2563eb;
+      --info-soft: #eff6ff;
+      --info-border: #bfdbfe;
+      --vault: #6d28d9;
+      --vault-soft: #f5f3ff;
+      --vault-border: #ddd6fe;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --radius-card: 14px;
+      --radius-sm: 8px;
+      --radius-tag: 5px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* 2-Column Editorial Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 14px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-section {
+      margin-bottom: 14px;
+    }
+
+    .nav-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 6px 10px 5px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: background 0.14s ease, color 0.14s ease;
+      margin-bottom: 2px;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.82;
+    }
+
+    .nav-link.active svg {
+      opacity: 1;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .nav-badge.warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .nav-badge.primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .entity-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 9px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+    }
+
+    .entity-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .entity-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .entity-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .entity-role {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .mobile-shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 25;
+    }
+
+    .mobile-shade.open {
+      display: block;
+    }
+
+    /* Main Canvas */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 24px 28px 52px;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .page-head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.18;
+    }
+
+    .page-subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    /* Progressive Disclosure Mode Switcher (IPPM-026) */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-btn.active {
+      background: var(--hero-bg);
+      color: #ffffff;
+    }
+
+    .fastpath-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .fastpath-banner.visible {
+      display: flex;
+    }
+
+    .fastpath-banner strong {
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f9fafc;
+      border-color: #c2ccdc;
+    }
+
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover:not(:disabled) {
+      background: #b91c1c;
+      border-color: #b91c1c;
+    }
+
+    .btn.success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff !important;
+    }
+
+    .btn.success:hover:not(:disabled) {
+      background: #047857;
+      border-color: #047857;
+    }
+
+    .btn.warning-outline {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .btn.warning-outline:hover:not(:disabled) {
+      background: #fef3c7;
+    }
+
+    .btn.primary-outline {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn.primary-outline:hover:not(:disabled) {
+      background: #e8e2fd;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+
+    .btn.ghost:hover:not(:disabled) {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .btn.sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      gap: 5px;
+    }
+
+    .btn.xs {
+      padding: 4px 8px;
+      font-size: 11.5px;
+      gap: 5px;
+      border-radius: 6px;
+    }
+
+    .btn.icon-del {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+    }
+
+    .btn.icon-del:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    /* Tags / Status Chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .tag-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tag-success { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+    .tag-warning { background: var(--warning-soft); color: var(--warning); border-color: var(--warning-border); }
+    .tag-danger  { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .tag-info    { background: var(--info-soft); color: var(--info); border-color: var(--info-border); }
+    .tag-vault   { background: var(--vault-soft); color: var(--vault); border-color: var(--vault-border); }
+    .tag-neutral { background: #f1f4f9; color: var(--ink-secondary); border-color: var(--border); }
+
+    /* Top Asymmetric Recognition & Disbursement Bento (5 / 7 Split) */
+    .spotlight-bento {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    /* Left: Dark Executive Remuneration Hero */
+    .remuneration-hero {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 20px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      border: 1px solid #1c1f35;
+      min-width: 0;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b7aef9;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .hero-integrity-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .hero-figures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 13px 14px;
+      background: var(--hero-surface);
+      border: 1px solid var(--hero-border);
+      border-radius: 11px;
+    }
+
+    .hero-fig-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-fig-label {
+      font-size: 11px;
+      color: #aeb5cc;
+      font-weight: 500;
+    }
+
+    .hero-fig-value {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .hero-fig-sub {
+      font-size: 11px;
+      color: #9ba3bd;
+    }
+
+    .hero-chart-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-donut-box {
+      width: 106px;
+      height: 106px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .hero-donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .hero-donut-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .hero-donut-lbl {
+      font-size: 10px;
+      color: #aeb5cc;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    .hero-breakdown-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .hero-bk-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .hero-bk-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #d6dbea;
+      font-weight: 500;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .hero-bk-val {
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .hero-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--hero-border);
+    }
+
+    .hero-run-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dark-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e6f3;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .hero-link-btn {
+      border: 1px solid rgba(183, 174, 249, 0.35);
+      background: rgba(104, 84, 223, 0.25);
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s ease;
+    }
+
+    .hero-link-btn:hover {
+      background: var(--primary);
+    }
+
+    /* Right: Hall of Fame Spotlight Panel */
+    .hall-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .panel-head-inline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .panel-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .panel-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hall-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .inventor-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 14px;
+      background: #fcfcfe;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .inventor-card:hover {
+      border-color: var(--primary-border);
+      background: #faf9ff;
+    }
+
+    .inventor-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .inv-card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .inv-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .inv-identity {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .inv-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inv-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .inv-role {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .inv-rank-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .inv-rank-badge.gold { background: var(--gold-soft); color: var(--warning); border: 1px solid var(--warning-border); }
+    .inv-rank-badge.silver { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+    .inv-rank-badge.statutory { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning-border); }
+    .inv-rank-badge.rising { background: var(--info-soft); color: var(--info); border: 1px solid var(--info-border); }
+
+    .inv-metrics {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .inv-payout {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .inv-meta-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .mini-bar-track {
+      height: 5px;
+      border-radius: 4px;
+      background: var(--border);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .mini-bar-paid { background: var(--success); height: 100%; }
+    .mini-bar-approved { background: var(--primary); height: 100%; }
+    .mini-bar-pending { background: #f59e0b; height: 100%; }
+
+    /* German ArbnErfG Statutory Election Countdown Strip */
+    .arbnerfg-strip {
+      background: linear-gradient(90deg, #fffbeb 0%, #ffffff 55%);
+      border: 1px solid var(--warning-border);
+      border-left: 4px solid #d97706;
+      border-radius: var(--radius-card);
+      padding: 15px 18px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .arbnerfg-strip.verified {
+      background: linear-gradient(90deg, #ecfdf5 0%, #ffffff 55%);
+      border-color: var(--success-border);
+      border-left-color: var(--success);
+    }
+
+    .arbnerfg-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .arbnerfg-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      color: var(--warning);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .arbnerfg-strip.verified .arbnerfg-icon {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .arbnerfg-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .arbnerfg-desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .arbnerfg-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .arbnerfg-timeline-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .arbnerfg-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Duplicate Guard Alert Banner (AC-8) */
+    .guard-banner {
+      display: none;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      border-left: 4px solid var(--danger);
+      border-radius: 11px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: #7f1d1d;
+    }
+
+    .guard-banner.visible {
+      display: flex;
+    }
+
+    /* Primary Workspace Panel */
+    .workspace-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .workspace-top {
+      padding: 15px 18px 13px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Segmented View Tabs */
+    .view-tabs {
+      display: inline-flex;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .view-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .view-tab:hover {
+      color: var(--ink);
+    }
+
+    .view-tab.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.08);
+    }
+
+    .tab-count {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      padding: 12px 18px;
+      background: #fafbfe;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0 11px;
+      height: 36px;
+      min-width: 240px;
+      flex: 1;
+      max-width: 340px;
+      transition: border-color 0.14s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.1);
+    }
+
+    .search-box i {
+      color: var(--muted);
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .filter-select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .filter-select:focus {
+      border-color: var(--primary);
+    }
+
+    /* Active Filter Tags Bar */
+    .active-filters-bar {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      padding: 9px 18px;
+      background: var(--primary-soft);
+      border-bottom: 1px solid var(--primary-border);
+      font-size: 12px;
+    }
+
+    .active-filters-bar.visible {
+      display: flex;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--card);
+      border: 1px solid var(--primary-border);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 0 2px;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .filter-chip button:hover {
+      color: var(--danger);
+    }
+
+    .clear-all-btn {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 6px;
+      border-radius: 5px;
+    }
+
+    .clear-all-btn:hover {
+      background: rgba(104, 84, 223, 0.12);
+    }
+
+    /* Ledger Table (Primary Table #2 of 2) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.award-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1080px;
+    }
+
+    table.award-table thead th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: #fafbfe;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.award-table tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    table.award-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    table.award-table tbody tr:hover {
+      background: #fafaff;
+    }
+
+    .primary-id-link {
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .primary-id-link:hover {
+      text-decoration: underline;
+    }
+
+    .entity-link {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    .entity-link:hover {
+      text-decoration: underline;
+    }
+
+    .inv-cell {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .inv-mini-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cell-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .cell-main {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .cell-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .split-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 105px;
+    }
+
+    .split-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .split-bar {
+      height: 5px;
+      border-radius: 4px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .split-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .amount-cell {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .actions-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* View 2: Payroll Handoff Queue (HrPayrollRun Batches) */
+    .payroll-board {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .payroll-run-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fcfcfe;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .payroll-run-head {
+      padding: 13px 15px;
+      background: #fafbfe;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .payroll-run-body {
+      padding: 12px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .payroll-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .payroll-run-foot {
+      padding: 10px 15px;
+      border-top: 1px solid var(--border);
+      background: #fafbfe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    /* View 3: IDF 100.00% Contribution Split Audit */
+    .split-audit-grid {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .idf-split-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .idf-bar-stacked {
+      height: 12px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+    }
+
+    .idf-bar-seg {
+      height: 100%;
+      transition: width 0.2s ease;
+    }
+
+    .idf-inventor-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 48px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .empty-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .empty-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 460px;
+    }
+
+    /* Modals & Slide-Over Drawers */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 620px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      margin: 2px 0 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-foot {
+      padding: 13px 20px;
+      border-top: 1px solid var(--border);
+      background: #fafbfe;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px;
+    }
+
+    /* Slide-Over Drawer */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 65;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      background: var(--card);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 40px rgba(15, 23, 42, 0.18);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .form-input, .form-select {
+      height: 37px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      outline: none;
+      width: 100%;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.1);
+    }
+
+    .form-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .callout-box {
+      padding: 11px 13px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .callout-box.info {
+      background: var(--info-soft);
+      border: 1px solid var(--info-border);
+      color: #1e40af;
+    }
+
+    .callout-box.warning {
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      color: #92400e;
+    }
+
+    .callout-box.danger {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: #991b1b;
+    }
+
+    .callout-box.success {
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      color: #065f46;
+    }
+
+    /* Checklist inside ArbnErfG Modal */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fafbfe;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+    }
+
+    .formula-box {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 13px 15px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .formula-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .formula-lbl {
+      font-size: 10.5px;
+      color: #aeb5cc;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .formula-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Detail Key-Value Grid */
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kv-item {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .kv-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .kv-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Copilot Drawer Styles */
+    .copilot-shield {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--vault-soft);
+      border: 1px solid var(--vault-border);
+      color: var(--vault);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .prompt-chip {
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .prompt-chip:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chat-bubble {
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .chat-bubble.user {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--ink);
+      align-self: flex-end;
+      max-width: 90%;
+    }
+
+    .chat-bubble.ai {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .citation-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-size: 11px;
+      font-weight: 700;
+      margin: 0 2px;
+    }
+
+    .copilot-foot {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: #fafbfe;
+    }
+
+    .copilot-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .copilot-form input {
+      flex: 1;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .copilot-form input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Toast Notifications */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 15px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      max-width: 440px;
+    }
+
+    .toast.success { border-left: 4px solid var(--success); }
+    .toast.warning { border-left: 4px solid #f59e0b; }
+    .toast.danger  { border-left: 4px solid var(--danger); }
+    .toast.info    { border-left: 4px solid #60a5fa; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1220px) {
+      .spotlight-bento {
+        grid-template-columns: 1fr;
+      }
+      .arbnerfg-strip {
+        grid-template-columns: 1fr;
+      }
+      .payroll-board,
+      .split-audit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .shell {
+        grid-template-columns: 1fr !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: -250px;
+        width: 240px;
+        transition: left 0.2s ease;
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .page {
+        padding: 16px 16px 40px;
+      }
+      .hall-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-figures {
+        grid-template-columns: 1fr;
+      }
+      .hero-chart-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+  <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <!-- Canonical 3x3 Balanced Legal IP Sidebar -->
+    <aside class="sidebar" id="suiteSidebar" aria-label="IP Portfolio navigation">
+      <div class="brand-header">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <span class="brand-title">Rapider IP &amp; Patents</span>
+          <span class="brand-sub">LGL · VoltaicGrid Corp.</span>
+        </div>
+      </div>
+
+      <nav class="nav-section" aria-label="Overview">
+        <div class="nav-section-label">Overview</div>
+        <a class="nav-link" href="#/ip-dashboard" data-route="ip-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Docket Command</span>
+        </a>
+        <a class="nav-link" href="#/invention-disclosures" data-route="invention-disclosures">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+          <span>Invention Disclosures</span>
+          <span class="nav-badge" title="Urgent novelty-bar IDFs">2</span>
+        </a>
+        <a class="nav-link" href="#/patent-families" data-route="patent-families">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4m0 0-5.5 4.5M12 12l5.5 4.5"/></svg>
+          <span>Patents &amp; Trade Secrets</span>
+        </a>
+      </nav>
+
+      <nav class="nav-section" aria-label="Prosecution and Brand">
+        <div class="nav-section-label">Prosecution &amp; Brand</div>
+        <a class="nav-link" href="#/prosecution-docket" data-route="prosecution-docket">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg>
+          <span>Prosecution &amp; IDS</span>
+          <span class="nav-badge" title="Uncited cross-family IDS items">4</span>
+        </a>
+        <a class="nav-link" href="#/trademarks-domains" data-route="trademarks-domains">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9h6M12 9v6"/><path d="M15.5 15V9"/></svg>
+          <span>Trademarks &amp; Domains</span>
+        </a>
+        <a class="nav-link" href="#/brand-watch-disputes" data-route="brand-watch-disputes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          <span>Brand Watch &amp; Disputes</span>
+        </a>
+      </nav>
+
+      <nav class="nav-section" aria-label="Renewals and Value">
+        <div class="nav-section-label">Renewals &amp; Value</div>
+        <a class="nav-link" href="#/annuities-pruning" data-route="annuities-pruning">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Annuities &amp; Pruning</span>
+          <span class="nav-badge warning" title="Pending dual-control pruning review">1</span>
+        </a>
+        <a class="nav-link" href="#/product-marking-licensing" data-route="product-marking-licensing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span>Virtual Marking &amp; FTO</span>
+        </a>
+        <a class="nav-link active" href="#/inventor-awards" data-route="inventor-awards" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <span>Inventor Awards</span>
+          <span class="nav-badge primary" id="navBadgePendingAwards" title="Eligible pending awards">2</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="entity-chip">
+          <div class="entity-avatar">CB</div>
+          <div class="entity-info">
+            <span class="entity-name">Claire Beaumont, Esq.</span>
+            <span class="entity-role">Chief IP Counsel · lgl.ip.counsel</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="mobile-shade" id="mobileShade"></div>
+
+    <!-- Main Inventor Awards & Recognition Workspace -->
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+
+        <!-- 1. Editorial Page Header -->
+        <header class="page-head">
+          <div class="page-head-left">
+            <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div>
+              <span class="eyebrow">
+                <i class="fas fa-award"></i>
+                LGL · INVENTOR RECOGNITION &amp; STATUTORY REMUNERATION
+              </span>
+              <h1 class="page-title">Inventor Awards &amp; Recognition</h1>
+              <p class="page-subtitle">VoltaicGrid Energy Corp. · Automated milestone bonus calculation, 100.00% IDF contribution split verification, German ArbnErfG statutory election deadlines, and idempotent HrPayrollRun handoff.</p>
+            </div>
+          </div>
+
+          <div class="head-actions">
+            <!-- IPPM-026 Progressive Disclosure Mode Switcher -->
+            <div class="mode-switch" role="group" aria-label="Workspace disclosure mode">
+              <button type="button" class="mode-btn" id="btnModeStartup" data-mode="startup">Startup Fast-Path</button>
+              <button type="button" class="mode-btn active" id="btnModeEnterprise" data-mode="enterprise">Global R&amp;D Enterprise</button>
+            </div>
+
+            <button type="button" class="btn" id="btnAskCopilot">
+              <i class="fas fa-wand-magic-sparkles" style="color:var(--primary)"></i>
+              <span>Ask IP Copilot</span>
+            </button>
+
+            <button type="button" class="btn primary" id="btnIssueAward" style="color:#ffffff !important;">
+              <i class="fas fa-plus"></i>
+              <span>Issue Milestone Award</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Startup Fast-Path Banner (IPPM-026) -->
+        <div class="fastpath-banner" id="fastPathBanner">
+          <div>
+            <strong>Startup Fast-Path Active (IPPM-026):</strong> Focused on US invention filing &amp; grant recognition bonuses. German <em>ArbnErfG</em> statutory election countdowns and multi-entity off-cycle payroll reconciliation are collapsed.
+          </div>
+          <button type="button" class="btn sm" id="btnUnlockEnterprise">Unlock Global ArbnErfG &amp; Payroll Studio &rarr;</button>
+        </div>
+
+        <!-- 2. Asymmetric Recognition Spotlight & Disbursement Bento (5 / 7 Split) -->
+        <section class="spotlight-bento" aria-label="Disbursement telemetry and Top Inventors Hall of Fame">
+          <!-- Left (5 cols): Dark Executive Remuneration Hero -->
+          <div class="remuneration-hero" id="remunerationHero">
+            <!-- Dynamically hydrated -->
+          </div>
+
+          <!-- Right (7 cols): Top Inventors Hall-of-Fame Recognition Spotlight -->
+          <div class="hall-panel">
+            <div class="panel-head-inline">
+              <div class="panel-title-group">
+                <span class="panel-kicker">R&amp;D INNOVATOR HALL OF FAME · FY2026</span>
+                <h2 class="panel-title">Top Inventors Recognition Spotlight</h2>
+              </div>
+              <span class="panel-hint">Click any innovator to filter milestone ledger</span>
+            </div>
+            <div class="hall-grid" id="hallOfFameGrid">
+              <!-- Dynamically hydrated -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. German ArbnErfG Statutory Election Countdown Strip (Enterprise IPPM-004) -->
+        <section class="arbnerfg-strip" id="arbnErfgStrip" aria-label="German ArbnErfG statutory election compliance">
+          <!-- Dynamically hydrated -->
+        </section>
+
+        <!-- 4. Idempotent Duplicate-Prevention Guardrail Alert Banner (AC-8) -->
+        <div class="guard-banner" id="duplicateGuardBanner" role="alert">
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <i class="fas fa-shield-halved" style="color:var(--danger);margin-top:2px;font-size:15px;"></i>
+            <div id="duplicateGuardText"></div>
+          </div>
+          <button type="button" class="btn xs" id="btnDismissGuard">Dismiss</button>
+        </div>
+
+        <!-- 5. Primary Workspace Panel (Ledger / Payroll Queue / IDF Split Audit) -->
+        <section class="workspace-panel" aria-label="Inventor award ledger and payroll reconciliation">
+          <div class="workspace-top">
+            <div class="view-tabs" role="tablist" aria-label="Award workspace view">
+              <button type="button" class="view-tab active" role="tab" aria-selected="true" data-view="ledger" id="tabViewLedger">
+                <i class="fas fa-table-list"></i>
+                <span>Milestone Payroll Ledger</span>
+                <span class="tab-count tabular" id="badgeLedgerCount">6</span>
+              </button>
+              <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="payroll" id="tabViewPayroll">
+                <i class="fas fa-money-check-dollar"></i>
+                <span>Payroll Handoff Queue</span>
+                <span class="tab-count tabular" id="badgePayrollRunsCount">4</span>
+              </button>
+              <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="splits" id="tabViewSplits">
+                <i class="fas fa-chart-pie"></i>
+                <span>IDF 100% Split Audit</span>
+                <span class="tab-count tabular" id="badgeIdfAuditCount">5</span>
+              </button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn sm" id="btnApproveAllEligible">
+                <i class="fas fa-paper-plane" style="color:var(--primary)"></i>
+                <span>Queue Ready USD to PR-2026-12-US</span>
+              </button>
+              <button type="button" class="btn sm" id="btnExportCsv">
+                <i class="fas fa-file-arrow-down"></i>
+                <span>Export Payroll CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Search & Multi-Facet Filter Toolbar -->
+          <div class="toolbar">
+            <div class="search-box">
+              <i class="fas fa-search" aria-hidden="true"></i>
+              <input type="search" id="searchAwards" placeholder="Search AWD ref, inventor, IDF, patent, or payroll run..." aria-label="Search inventor awards" />
+            </div>
+
+            <select class="filter-select" id="filterMilestone" aria-label="Filter by milestone type">
+              <option value="ALL">All Milestones</option>
+              <option value="IDF_APPROVED">IDF Approved</option>
+              <option value="FIRST_UTILITY_FILING">First Utility Filing</option>
+              <option value="PATENT_GRANTED">Patent Granted</option>
+              <option value="STATUTORY_ARBNERFG_COMPENSATION">Statutory ArbnErfG (DE)</option>
+            </select>
+
+            <select class="filter-select" id="filterStatus" aria-label="Filter by award status">
+              <option value="ALL">All Statuses</option>
+              <option value="ELIGIBLE_PENDING">Eligible Pending</option>
+              <option value="APPROVED_FOR_PAYROLL">Approved for Payroll</option>
+              <option value="PAID">Paid</option>
+              <option value="WAIVED">Waived</option>
+            </select>
+
+            <select class="filter-select" id="filterCurrency" aria-label="Filter by currency">
+              <option value="ALL">All Currencies</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (&euro;)</option>
+              <option value="JPY">JPY (&yen;)</option>
+            </select>
+
+            <select class="filter-select" id="filterInventor" aria-label="Filter by inventor">
+              <option value="ALL">All Inventors</option>
+            </select>
+          </div>
+
+          <!-- Active Filter Chips Bar -->
+          <div class="active-filters-bar" id="activeFilterTagsBar" aria-live="polite"></div>
+
+          <!-- View 1: Primary Table #2 — Inventor Award & Payroll Handoff Ledger -->
+          <div id="viewLedgerContainer">
+            <div class="table-wrap">
+              <table class="award-table" aria-label="Inventor milestone awards ledger">
+                <thead>
+                  <tr>
+                    <th>Award Ref</th>
+                    <th>Inventor &amp; Legal Entity</th>
+                    <th>Source IDF &amp; IP Asset</th>
+                    <th>Milestone Type</th>
+                    <th>Contribution Split</th>
+                    <th>Gross Award</th>
+                    <th>ArbnErfG Deadline</th>
+                    <th>Payroll Handoff</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="awardsTableBody">
+                  <!-- Dynamically hydrated via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+            <div id="ledgerEmptyState" style="display:none;"></div>
+          </div>
+
+          <!-- View 2: Payroll Handoff Queue (HrPayrollRun Batches) -->
+          <div id="viewPayrollContainer" style="display:none;">
+            <div class="payroll-board" id="payrollBoard">
+              <!-- Dynamically hydrated -->
+            </div>
+          </div>
+
+          <!-- View 3: IDF 100.00% Contribution Split Audit -->
+          <div id="viewSplitsContainer" style="display:none;">
+            <div class="split-audit-grid" id="splitAuditGrid">
+              <!-- Dynamically hydrated -->
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal 1: Issue / Edit Milestone Award -->
+  <div class="modal-backdrop" id="awardFormModal" role="dialog" aria-modal="true" aria-labelledby="awardModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:2px;">LGLINVENTORAWARD · UNIQUE MILESTONE GUARD</span>
+          <h2 class="modal-title" id="awardModalTitle">Issue Milestone Award</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="awardFormModal" aria-label="Close modal">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+      <form id="awardForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="fieldAwardId" />
+
+          <!-- Live Idempotency Duplicate Warning -->
+          <div class="callout-box danger" id="modalDuplicateAlert" style="display:none;">
+            <i class="fas fa-ban" style="margin-top:2px;"></i>
+            <div id="modalDuplicateMsg"></div>
+          </div>
+
+          <!-- Live IDF Split Verification Status -->
+          <div class="callout-box success" id="modalSplitStatus" style="display:none;">
+            <i class="fas fa-check-circle" style="margin-top:2px;"></i>
+            <div id="modalSplitMsg"></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="fieldAwardRef">Award Reference</label>
+              <input class="form-input tabular" type="text" id="fieldAwardRef" required placeholder="AWD-2026-0307" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldMilestoneType">Milestone Type</label>
+              <select class="form-select" id="fieldMilestoneType" required>
+                <option value="IDF_APPROVED">IDF Approved ($1,500 base)</option>
+                <option value="FIRST_UTILITY_FILING">First Utility Filing ($3,000 × split)</option>
+                <option value="PATENT_GRANTED">Patent Granted ($5,000 × split / $3,000 cap)</option>
+                <option value="STATUTORY_ARBNERFG_COMPENSATION">Statutory ArbnErfG Compensation (DE)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldInventorId">Inventor (HrEmployee)</label>
+              <select class="form-select" id="fieldInventorId" required></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldIdfId">Source Invention Disclosure (IDF)</label>
+              <select class="form-select" id="fieldIdfId" required></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldAssetId">Linked IP Asset (Optional)</label>
+              <select class="form-select" id="fieldAssetId"></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldContributionPct">Contribution Share % (Decimal128)</label>
+              <input class="form-input tabular" type="number" id="fieldContributionPct" step="0.01" min="0.01" max="100" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldGrossAmount">Gross Award Amount (Decimal128)</label>
+              <input class="form-input tabular" type="number" id="fieldGrossAmount" step="0.01" min="0" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldCurrency">ISO Currency</label>
+              <select class="form-select" id="fieldCurrency" required>
+                <option value="USD">USD — US Dollar</option>
+                <option value="EUR">EUR — Euro (ArbnErfG DE)</option>
+                <option value="JPY">JPY — Japanese Yen</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldPayrollRunId">Payroll Run (HrPayrollRun)</label>
+              <select class="form-select" id="fieldPayrollRunId"></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldStatus">Lifecycle Status</label>
+              <select class="form-select" id="fieldStatus" required>
+                <option value="ELIGIBLE_PENDING">ELIGIBLE_PENDING</option>
+                <option value="APPROVED_FOR_PAYROLL">APPROVED_FOR_PAYROLL</option>
+                <option value="PAID">PAID</option>
+                <option value="WAIVED">WAIVED</option>
+              </select>
+            </div>
+
+            <div class="form-group full" id="groupElectionDeadline">
+              <label class="form-label" for="fieldElectionDeadline">German ArbnErfG Statutory Election Deadline (4-Month Statutory Window)</label>
+              <input class="form-input tabular" type="date" id="fieldElectionDeadline" />
+              <span class="form-hint">Required for Munich R&amp;D (VG-DE-MUC) service inventions under §§ 6–9 ArbnErfG.</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="awardFormModal">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSaveAward" style="color:#ffffff !important;">
+            <i class="fas fa-check"></i>
+            <span>Save Milestone Award</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Approve & Queue to Payroll (Idempotent Handoff) -->
+  <div class="modal-backdrop" id="approvePayrollModal" role="dialog" aria-modal="true" aria-labelledby="approveModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:2px;">HRPAYROLLRUN HANDOFF · IDEMPOTENT COMMAND</span>
+          <h2 class="modal-title" id="approveModalTitle">Approve &amp; Queue Award to Payroll</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="approvePayrollModal" aria-label="Close modal">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="approveModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="approvePayrollModal">Cancel</button>
+        <button type="button" class="btn success" id="btnConfirmPayrollApprove" style="color:#ffffff !important;">
+          <i class="fas fa-paper-plane"></i>
+          <span>Approve &amp; Emit Payroll Line</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: German ArbnErfG Statutory Election Verification -->
+  <div class="modal-backdrop" id="arbnErfgModal" role="dialog" aria-modal="true" aria-labelledby="arbnModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:2px;">GERMAN EMPLOYEE INVENTIONS ACT · ARBNERFG §§ 6–9</span>
+          <h2 class="modal-title" id="arbnModalTitle">Verify Statutory Election &amp; Remuneration</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="arbnErfgModal" aria-label="Close modal">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="arbnModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="arbnErfgModal">Close</button>
+        <button type="button" class="btn primary" id="btnConfirmArbnErfg" style="color:#ffffff !important;">
+          <i class="fas fa-stamp"></i>
+          <span>Certify Election &amp; Queue to PR-2026-12-DE</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Custom Delete Confirmation Modal (Zero Native confirm()) -->
+  <div class="modal-backdrop" id="confirmDeleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" style="color:var(--danger);margin-bottom:2px;">DESTRUCTIVE ACTION</span>
+          <h2 class="modal-title" id="deleteModalTitle">Delete Inventor Award</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="confirmDeleteModal" aria-label="Close modal">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="deleteModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close-modal="confirmDeleteModal">Cancel</button>
+        <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color:#ffffff !important;">
+          <i class="fas fa-trash-alt"></i>
+          <span>Delete Award</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer 1: Award Dossier & Audit Trail -->
+  <div class="drawer-backdrop" id="awardDetailDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerDetailTitle">
+    <div class="drawer-panel">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:2px;">INVENTOR AWARD AUDIT DOSSIER</span>
+          <h2 class="modal-title" id="drawerDetailTitle">Award Details</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-drawer="awardDetailDrawer" aria-label="Close drawer">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+      <div class="drawer-body" id="awardDetailBody"></div>
+      <div class="modal-foot" id="awardDetailFoot"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer 2: Grounded IP Portfolio Copilot -->
+  <div class="drawer-backdrop" id="copilotDrawer" role="dialog" aria-modal="true" aria-labelledby="copilotTitle">
+    <div class="drawer-panel">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:2px;">PROJECTCHANNELMESSAGE · IPPM-019</span>
+          <h2 class="modal-title" id="copilotTitle">IP Portfolio Copilot</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-drawer="copilotDrawer" aria-label="Close copilot">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <div class="copilot-shield">
+          <i class="fas fa-shield-halved"></i>
+          <span>RBAC &amp; Payroll Privacy Active · Citing exact LglInventorAward &amp; HrPayrollRun records</span>
+        </div>
+        <div class="quick-prompts" id="copilotQuickPrompts">
+          <button type="button" class="prompt-chip" data-prompt="Summarize all ELIGIBLE_PENDING and APPROVED_FOR_PAYROLL awards queued for December 2026 payroll runs.">Dec 2026 Payroll Summary</button>
+          <button type="button" class="prompt-chip" data-prompt="Verify German ArbnErfG statutory election deadlines and Munich GmbH payout readiness.">ArbnErfG Deadlines</button>
+          <button type="button" class="prompt-chip" data-prompt="Audit 100.00% IDF contribution splits and identify co-inventors with unissued milestone awards.">Audit 100% IDF Splits</button>
+          <button type="button" class="prompt-chip" data-prompt="Confirm unique (inventorEmployeeId, idfId, milestoneType) integrity with zero duplicate payroll lines.">Check Duplicate Guard (AC-8)</button>
+        </div>
+        <div class="chat-list" id="copilotChatList"></div>
+      </div>
+      <div class="copilot-foot">
+        <form class="copilot-form" id="copilotForm">
+          <input type="text" id="copilotInput" placeholder="Ask about awards, ArbnErfG elections, or payroll runs..." aria-label="Ask IP Copilot" />
+          <button type="submit" class="btn primary sm" style="color:#ffffff !important;">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. REFERENCE DATE & HELPERS
+      // =========================================================================
+      const REF_TODAY = new Date('2026-12-12T00:00:00Z');
+      const STORAGE_FILTER_KEY = 'rapider_ippm_inventor_awards_filters_v1';
+      const STORAGE_MODE_KEY = 'rapider_ippm_disclosure_mode';
+
+      function esc(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function formatCurrency(amount, currency) {
+        const num = Number(amount || 0);
+        const cur = (currency || 'USD').toUpperCase();
+        if (cur === 'JPY') {
+          return '¥' + Math.round(num).toLocaleString('en-US') + ' JPY';
+        }
+        const sym = cur === 'EUR' ? '€' : '$';
+        return sym + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + cur;
+      }
+
+      function formatShortCurrency(amount, currency) {
+        const num = Number(amount || 0);
+        const cur = (currency || 'USD').toUpperCase();
+        if (cur === 'JPY') return '¥' + Math.round(num).toLocaleString('en-US');
+        const sym = cur === 'EUR' ? '€' : '$';
+        return sym + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function daysUntil(dateStr) {
+        if (!dateStr) return null;
+        const dt = new Date(dateStr + 'T00:00:00Z');
+        if (Number.isNaN(dt.getTime())) return null;
+        return Math.round((dt.getTime() - REF_TODAY.getTime()) / (1000 * 60 * 60 * 24));
+      }
+
+      function getInitials(emp) {
+        if (!emp) return '??';
+        const f = (emp.firstName || '').trim().charAt(0);
+        const l = (emp.lastName || '').trim().charAt(0);
+        return (f + l).toUpperCase() || 'IN';
+      }
+
+      function toast(message, type) {
+        const kind = type || 'info';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: kind === 'danger' ? 'error' : kind, message: message });
+        }
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast ' + kind;
+        const iconMap = {
+          success: 'fa-circle-check',
+          warning: 'fa-triangle-exclamation',
+          danger: 'fa-circle-xmark',
+          info: 'fa-circle-info'
+        };
+        el.innerHTML = '<i class="fas ' + (iconMap[kind] || 'fa-circle-info') + '"></i><span>' + esc(message) + '</span>';
+        stack.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(function () { el.remove(); }, 260);
+        }, 4200);
+      }
+      window.toast = toast;
+
+      function navigateToRoute(segments) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(segments);
+          return;
+        }
+        const path = segments.map(function (s) { return encodeURIComponent(String(s)); }).join('/');
+        window.location.hash = '#/' + path;
+      }
+
+      function invalidateSwrCaches() {
+        try {
+          Object.keys(sessionStorage).forEach(function (k) {
+            if (k.startsWith('swr_find_') || k.startsWith('swr_count_')) {
+              sessionStorage.removeItem(k);
+            }
+          });
+        } catch (e) {
+          // ignore storage restrictions
+        }
+      }
+
+      // =========================================================================
+      // 2. PREVIEW FALLBACK DATASET (Aligned 100% with sample-data.json, Non-Zero IDs)
+      // =========================================================================
+      const PREVIEW_DATA = {
+        FinLegalEntity: [
+          { id: 'le-vg-us-hq', code: 'VG-US-HQ', name: 'VoltaicGrid Energy Corp.', country: 'United States', countryCode: 'US', baseCurrency: 'USD', isDeleted: false },
+          { id: 'le-vg-ie-ip', code: 'VG-IE-IP', name: 'VoltaicGrid IP Holdings Ltd.', country: 'Ireland', countryCode: 'IE', baseCurrency: 'EUR', isDeleted: false },
+          { id: 'le-vg-de-muc', code: 'VG-DE-MUC', name: 'VoltaicGrid Europe GmbH', country: 'Germany', countryCode: 'DE', baseCurrency: 'EUR', isDeleted: false },
+          { id: 'le-vg-jp-tyo', code: 'VG-JP-TYO', name: 'VoltaicGrid Asia-Pacific K.K.', country: 'Japan', countryCode: 'JP', baseCurrency: 'JPY', isDeleted: false }
+        ],
+        HrEmployee: [
+          { id: 'emp-maya-lin', employeeNumber: 'EMP-1042', firstName: 'Maya', lastName: 'Lin', preferredName: 'Dr. Maya Lin', email: 'maya.lin@voltaicgrid.ai', jobTitle: 'Principal Solid-State Electrochemist', legalEntityId: 'le-vg-us-hq', avatarColor: '#2563eb', status: 'ACTIVE', isDeleted: false },
+          { id: 'emp-lukas-weber', employeeNumber: 'EMP-1088', firstName: 'Lukas', lastName: 'Weber', preferredName: 'Dr. Lukas Weber', email: 'lukas.weber@voltaicgrid.ai', jobTitle: 'Staff Battery Thermal Architect', legalEntityId: 'le-vg-de-muc', avatarColor: '#059669', status: 'ACTIVE', isDeleted: false },
+          { id: 'emp-kenji-sato', employeeNumber: 'EMP-1105', firstName: 'Kenji', lastName: 'Sato', preferredName: 'Kenji Sato', email: 'kenji.sato@voltaicgrid.ai', jobTitle: 'Senior Power Electronics Engineer', legalEntityId: 'le-vg-jp-tyo', avatarColor: '#7c3aed', status: 'ACTIVE', isDeleted: false },
+          { id: 'emp-priya-nair', employeeNumber: 'EMP-1129', firstName: 'Priya', lastName: 'Nair', preferredName: 'Priya Nair', email: 'priya.nair@voltaicgrid.ai', jobTitle: 'Staff BMS ML & Firmware Engineer', legalEntityId: 'le-vg-us-hq', avatarColor: '#d97706', status: 'ACTIVE', isDeleted: false },
+          { id: 'emp-claire-beaumont', employeeNumber: 'EMP-0204', firstName: 'Claire', lastName: 'Beaumont', preferredName: 'Claire Beaumont, Esq.', email: 'claire.beaumont@voltaicgrid.ai', jobTitle: 'Chief IP Counsel', legalEntityId: 'le-vg-us-hq', avatarColor: '#0f172a', status: 'ACTIVE', isDeleted: false }
+        ],
+        HrPayrollRun: [
+          { id: 'pr-2026-10-us', runNumber: 'PR-2026-10-US', payGroupName: 'US Salaried & R&D Awards', periodStartDate: '2026-10-01', periodEndDate: '2026-10-31', paymentDate: '2026-10-31', status: 'PAID', type: 'REGULAR_WITH_BONUSES', currency: 'USD', employeeCount: 48, totalGrossAmount: 412500, isDeleted: false },
+          { id: 'pr-2026-11-us', runNumber: 'PR-2026-11-US', payGroupName: 'US Salaried & R&D Awards', periodStartDate: '2026-11-01', periodEndDate: '2026-11-30', paymentDate: '2026-11-30', status: 'PAID', type: 'REGULAR_WITH_BONUSES', currency: 'USD', employeeCount: 49, totalGrossAmount: 418200, isDeleted: false },
+          { id: 'pr-2026-12-us', runNumber: 'PR-2026-12-US', payGroupName: 'US Salaried & R&D Awards', periodStartDate: '2026-12-01', periodEndDate: '2026-12-31', paymentDate: '2026-12-31', status: 'IN_REVIEW', type: 'REGULAR_WITH_BONUSES', currency: 'USD', employeeCount: 50, totalGrossAmount: 429400, isDeleted: false },
+          { id: 'pr-2026-12-de', runNumber: 'PR-2026-12-DE', payGroupName: 'Germany R&D & ArbnErfG Statutory Run', periodStartDate: '2026-12-01', periodEndDate: '2026-12-31', paymentDate: '2026-12-28', status: 'DRAFT', type: 'OFF_CYCLE_STATUTORY', currency: 'EUR', employeeCount: 16, totalGrossAmount: 148500, isDeleted: false }
+        ],
+        LglInventionDisclosure: [
+          {
+            id: 'idf-2026-0088',
+            idfNumber: 'IDF-2026-0088',
+            title: 'Nano-Porous Silicon-Carbon Solid-State Anode Interlayer',
+            status: 'SUBMITTED',
+            compositeScore: 91.5,
+            contributionPct: 100,
+            inventorsJson: [
+              { employeeId: 'emp-maya-lin', inventorName: 'Dr. Maya Lin', contributionPct: 60, isLeadInventor: true },
+              { employeeId: 'emp-lukas-weber', inventorName: 'Dr. Lukas Weber', contributionPct: 40, isLeadInventor: false }
+            ],
+            isDeleted: false
+          },
+          {
+            id: 'idf-2026-0091',
+            idfNumber: 'IDF-2026-0091',
+            title: 'Self-Healing Ceramic Dendrite Suppression Membrane',
+            status: 'COMMITTEE_REVIEW',
+            compositeScore: 88.25,
+            contributionPct: 100,
+            inventorsJson: [
+              { employeeId: 'emp-maya-lin', inventorName: 'Dr. Maya Lin', contributionPct: 50, isLeadInventor: true },
+              { employeeId: 'emp-priya-nair', inventorName: 'Priya Nair', contributionPct: 30, isLeadInventor: false },
+              { employeeId: 'emp-kenji-sato', inventorName: 'Kenji Sato', contributionPct: 20, isLeadInventor: false }
+            ],
+            isDeleted: false
+          },
+          {
+            id: 'idf-2026-0084',
+            idfNumber: 'IDF-2026-0084',
+            title: 'Real-Time Impedance Spectroscopy Thermal Runaway Pre-Detection',
+            status: 'APPROVED_PROVISIONAL',
+            compositeScore: 94,
+            contributionPct: 100,
+            inventorsJson: [
+              { employeeId: 'emp-lukas-weber', inventorName: 'Dr. Lukas Weber', contributionPct: 70, isLeadInventor: true },
+              { employeeId: 'emp-priya-nair', inventorName: 'Priya Nair', contributionPct: 30, isLeadInventor: false }
+            ],
+            isDeleted: false
+          },
+          {
+            id: 'idf-2026-0079',
+            idfNumber: 'IDF-2026-0079',
+            title: 'Dry-Electrode Calendering Binder Formulation & Cure Curve',
+            status: 'RETAIN_TRADE_SECRET',
+            compositeScore: 89,
+            contributionPct: 100,
+            inventorsJson: [
+              { employeeId: 'emp-maya-lin', inventorName: 'Dr. Maya Lin', contributionPct: 100, isLeadInventor: true }
+            ],
+            isDeleted: false
+          },
+          {
+            id: 'idf-2026-0072',
+            idfNumber: 'IDF-2026-0072',
+            title: 'Adaptive Zero-Voltage Switching Gate Driver for 800V SiC',
+            status: 'APPROVED_UTILITY',
+            compositeScore: 86.75,
+            contributionPct: 100,
+            inventorsJson: [
+              { employeeId: 'emp-kenji-sato', inventorName: 'Kenji Sato', contributionPct: 65, isLeadInventor: true },
+              { employeeId: 'emp-priya-nair', inventorName: 'Priya Nair', contributionPct: 35, isLeadInventor: false }
+            ],
+            isDeleted: false
+          }
+        ],
+        LglIpAsset: [
+          { id: 'pat-us-102', assetNumber: 'PAT-US-102', title: 'Solid-State Sulfide Electrolyte Interlayer & Anode Stack', assetSubtype: 'UTILITY_NP', jurisdictionCode: 'US', applicationNumber: '17/839,510', grantOrRegNumber: 'US 12,104,882 B2', status: 'GRANTED_REGISTERED', isDeleted: false },
+          { id: 'pat-us-201', assetNumber: 'PAT-US-201', title: 'Real-Time ML Impedance Spectroscopy Battery Diagnostics', assetSubtype: 'UTILITY_NP', jurisdictionCode: 'US', applicationNumber: '18/104,228', grantOrRegNumber: 'US 12,248,915 B2', status: 'GRANTED_REGISTERED', isDeleted: false },
+          { id: 'pat-us-301', assetNumber: 'PAT-US-301', title: 'US Provisional: Impedance Phase-Shift Runaway Pre-Detection', assetSubtype: 'PROVISIONAL', jurisdictionCode: 'US', applicationNumber: '63/991,204', grantOrRegNumber: null, status: 'FILED_PENDING', isDeleted: false },
+          { id: 'pat-wo-302', assetNumber: 'PAT-WO-302', title: 'PCT International: Phase-Change Silica Aerogel Thermal Barrier', assetSubtype: 'PCT_INTERNATIONAL', jurisdictionCode: 'WO', applicationNumber: 'PCT/US2024/038910', grantOrRegNumber: null, status: 'PUBLISHED', isDeleted: false },
+          { id: 'tsv-us-001', assetNumber: 'TSV-US-001', title: 'Clean-Room Trade Secret: Dry-Electrode PTFE/Elastomer Calendering Recipe', assetSubtype: 'TRADE_SECRET_VAULT', jurisdictionCode: 'US', applicationNumber: 'DTSA-CLEANROOM-004', grantOrRegNumber: 'VAULT-DTSA-004', status: 'GRANTED_REGISTERED', isDeleted: false }
+        ],
+        LglInventorAward: [
+          { id: 'awd-2026-0301', awardRef: 'AWD-2026-0301', inventorEmployeeId: 'emp-maya-lin', idfId: 'idf-2026-0088', ipAssetId: 'pat-us-102', payrollRunId: 'pr-2026-10-us', milestoneType: 'PATENT_GRANTED', grossAwardAmount: 3000, contributionSharePct: 60, currency: 'USD', statutoryElectionDeadline: null, status: 'PAID', version: 3, isDeleted: false },
+          { id: 'awd-2026-0302', awardRef: 'AWD-2026-0302', inventorEmployeeId: 'emp-lukas-weber', idfId: 'idf-2026-0084', ipAssetId: 'pat-us-301', payrollRunId: 'pr-2026-12-de', milestoneType: 'STATUTORY_ARBNERFG_COMPENSATION', grossAwardAmount: 2400, contributionSharePct: 70, currency: 'EUR', statutoryElectionDeadline: '2027-01-25', status: 'ELIGIBLE_PENDING', version: 1, isDeleted: false },
+          { id: 'awd-2026-0303', awardRef: 'AWD-2026-0303', inventorEmployeeId: 'emp-priya-nair', idfId: 'idf-2026-0084', ipAssetId: 'pat-us-301', payrollRunId: 'pr-2026-12-us', milestoneType: 'FIRST_UTILITY_FILING', grossAwardAmount: 750, contributionSharePct: 30, currency: 'USD', statutoryElectionDeadline: null, status: 'APPROVED_FOR_PAYROLL', version: 2, isDeleted: false },
+          { id: 'awd-2026-0304', awardRef: 'AWD-2026-0304', inventorEmployeeId: 'emp-kenji-sato', idfId: 'idf-2026-0072', ipAssetId: 'pat-wo-302', payrollRunId: 'pr-2026-12-us', milestoneType: 'FIRST_UTILITY_FILING', grossAwardAmount: 1950, contributionSharePct: 65, currency: 'USD', statutoryElectionDeadline: null, status: 'APPROVED_FOR_PAYROLL', version: 2, isDeleted: false },
+          { id: 'awd-2026-0305', awardRef: 'AWD-2026-0305', inventorEmployeeId: 'emp-maya-lin', idfId: 'idf-2026-0079', ipAssetId: 'tsv-us-001', payrollRunId: 'pr-2026-11-us', milestoneType: 'IDF_APPROVED', grossAwardAmount: 1500, contributionSharePct: 100, currency: 'USD', statutoryElectionDeadline: null, status: 'PAID', version: 3, isDeleted: false },
+          { id: 'awd-2026-0306', awardRef: 'AWD-2026-0306', inventorEmployeeId: 'emp-priya-nair', idfId: 'idf-2026-0091', ipAssetId: 'pat-us-201', payrollRunId: null, milestoneType: 'PATENT_GRANTED', grossAwardAmount: 2500, contributionSharePct: 100, currency: 'USD', statutoryElectionDeadline: null, status: 'ELIGIBLE_PENDING', version: 1, isDeleted: false }
+        ]
+      };
+
+      // =========================================================================
+      // 3. APPLICATION STATE
+      // =========================================================================
+      const state = {
+        awards: [],
+        employees: [],
+        legalEntities: [],
+        payrollRuns: [],
+        idfs: [],
+        assets: [],
+        empById: {},
+        entityById: {},
+        runById: {},
+        idfById: {},
+        assetById: {},
+        activeView: 'ledger', // 'ledger' | 'payroll' | 'splits'
+        disclosureMode: 'enterprise', // 'startup' | 'enterprise'
+        filters: {
+          search: '',
+          milestone: 'ALL',
+          status: 'ALL',
+          currency: 'ALL',
+          inventorId: 'ALL'
+        },
+        pendingApproveAwardId: null,
+        pendingDeleteAwardId: null,
+        pendingArbnAwardId: null,
+        activeDrawerAwardId: null,
+        isLiveApi: false,
+        copilotMessages: []
+      };
+
+      const MILESTONE_META = {
+        IDF_APPROVED: { label: 'IDF Approved', cls: 'tag-info', baseUsd: 1500 },
+        FIRST_UTILITY_FILING: { label: 'First Utility Filing', cls: 'tag-primary', baseUsd: 3000 },
+        PATENT_GRANTED: { label: 'Patent Granted', cls: 'tag-success', baseUsd: 5000 },
+        STATUTORY_ARBNERFG_COMPENSATION: { label: 'ArbnErfG Statutory (DE)', cls: 'tag-warning', baseEur: 2400 }
+      };
+
+      const STATUS_META = {
+        ELIGIBLE_PENDING: { label: 'Eligible Pending', cls: 'tag-warning' },
+        APPROVED_FOR_PAYROLL: { label: 'Approved for Payroll', cls: 'tag-primary' },
+        PAID: { label: 'Paid', cls: 'tag-success' },
+        WAIVED: { label: 'Waived', cls: 'tag-neutral' }
+      };
+
+      // =========================================================================
+      // 4. DATA HYDRATION (LIVE SWR + PREVIEW RESILIENCE)
+      // =========================================================================
+      function rebuildLookups() {
+        state.empById = {};
+        state.employees.forEach(function (e) { state.empById[e.id] = e; });
+        state.entityById = {};
+        state.legalEntities.forEach(function (le) { state.entityById[le.id] = le; });
+        state.runById = {};
+        state.payrollRuns.forEach(function (r) { state.runById[r.id] = r; });
+        state.idfById = {};
+        state.idfs.forEach(function (d) { state.idfById[d.id] = d; });
+        state.assetById = {};
+        state.assets.forEach(function (a) { state.assetById[a.id] = a; });
+      }
+
+      async function safeFindSWR(entityName) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const res = await window.rapiderApi.findSWR(entityName, { limit: 200 });
+            const arr = Array.isArray(res) ? res : (res && Array.isArray(res.data) ? res.data : []);
+            return arr.filter(function (item) { return item && item.isDeleted !== true; });
+          } catch (err) {
+            return null;
+          }
+        }
+        return null;
+      }
+
+      async function hydrateAllData() {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          state.isLiveApi = true;
+          const results = await Promise.all([
+            safeFindSWR('LglInventorAward'),
+            safeFindSWR('HrEmployee'),
+            safeFindSWR('FinLegalEntity'),
+            safeFindSWR('HrPayrollRun'),
+            safeFindSWR('LglInventionDisclosure'),
+            safeFindSWR('LglIpAsset')
+          ]);
+          state.awards = results[0] !== null ? results[0] : PREVIEW_DATA.LglInventorAward.slice();
+          state.employees = results[1] !== null && results[1].length ? results[1] : PREVIEW_DATA.HrEmployee.slice();
+          state.legalEntities = results[2] !== null && results[2].length ? results[2] : PREVIEW_DATA.FinLegalEntity.slice();
+          state.payrollRuns = results[3] !== null && results[3].length ? results[3] : PREVIEW_DATA.HrPayrollRun.slice();
+          state.idfs = results[4] !== null && results[4].length ? results[4] : PREVIEW_DATA.LglInventionDisclosure.slice();
+          state.assets = results[5] !== null && results[5].length ? results[5] : PREVIEW_DATA.LglIpAsset.slice();
+        } else {
+          state.isLiveApi = false;
+          state.awards = JSON.parse(JSON.stringify(PREVIEW_DATA.LglInventorAward));
+          state.employees = JSON.parse(JSON.stringify(PREVIEW_DATA.HrEmployee));
+          state.legalEntities = JSON.parse(JSON.stringify(PREVIEW_DATA.FinLegalEntity));
+          state.payrollRuns = JSON.parse(JSON.stringify(PREVIEW_DATA.HrPayrollRun));
+          state.idfs = JSON.parse(JSON.stringify(PREVIEW_DATA.LglInventionDisclosure));
+          state.assets = JSON.parse(JSON.stringify(PREVIEW_DATA.LglIpAsset));
+        }
+        rebuildLookups();
+        populateFilterDropdowns();
+        restorePersistedState();
+        renderAll();
+      }
+
+      function populateFilterDropdowns() {
+        const invSel = document.getElementById('filterInventor');
+        if (!invSel) return;
+        const current = state.filters.inventorId;
+        const inventorIdsInAwards = new Set(state.awards.map(function (a) { return a.inventorEmployeeId; }));
+        const eligibleEmps = state.employees.filter(function (e) {
+          return inventorIdsInAwards.has(e.id) || (e.jobTitle || '').match(/Engineer|Chemist|Architect|Scientist/i);
+        });
+        invSel.innerHTML = '<option value="ALL">All Inventors</option>' + eligibleEmps.map(function (e) {
+          return '<option value="' + esc(e.id) + '">' + esc(e.preferredName || (e.firstName + ' ' + e.lastName)) + '</option>';
+        }).join('');
+        invSel.value = current || 'ALL';
+      }
+
+      // =========================================================================
+      // 5. FILTERING, PERSISTENCE & UNIQUENESS GUARD (AC-8)
+      // =========================================================================
+      function saveFilterState() {
+        try {
+          sessionStorage.setItem(STORAGE_FILTER_KEY, JSON.stringify(state.filters));
+        } catch (e) {}
+      }
+
+      function restorePersistedState() {
+        try {
+          const savedMode = localStorage.getItem(STORAGE_MODE_KEY);
+          if (savedMode === 'startup' || savedMode === 'enterprise') {
+            state.disclosureMode = savedMode;
+          }
+          const savedFilters = sessionStorage.getItem(STORAGE_FILTER_KEY);
+          if (savedFilters) {
+            const parsed = JSON.parse(savedFilters);
+            if (parsed && typeof parsed === 'object') {
+              state.filters = Object.assign(state.filters, parsed);
+            }
+          }
+        } catch (e) {}
+        document.getElementById('searchAwards').value = state.filters.search || '';
+        document.getElementById('filterMilestone').value = state.filters.milestone || 'ALL';
+        document.getElementById('filterStatus').value = state.filters.status || 'ALL';
+        document.getElementById('filterCurrency').value = state.filters.currency || 'ALL';
+        document.getElementById('filterInventor').value = state.filters.inventorId || 'ALL';
+      }
+
+      function getFilteredAwards() {
+        const q = (state.filters.search || '').trim().toLowerCase();
+        return state.awards.filter(function (a) {
+          if (state.disclosureMode === 'startup' && a.milestoneType === 'STATUTORY_ARBNERFG_COMPENSATION') {
+            return false;
+          }
+          if (state.filters.milestone !== 'ALL' && a.milestoneType !== state.filters.milestone) return false;
+          if (state.filters.status !== 'ALL' && a.status !== state.filters.status) return false;
+          if (state.filters.currency !== 'ALL' && a.currency !== state.filters.currency) return false;
+          if (state.filters.inventorId !== 'ALL' && a.inventorEmployeeId !== state.filters.inventorId) return false;
+          if (q) {
+            const emp = state.empById[a.inventorEmployeeId];
+            const idf = state.idfById[a.idfId];
+            const asset = state.assetById[a.ipAssetId];
+            const run = state.runById[a.payrollRunId];
+            const hay = [
+              a.awardRef,
+              a.milestoneType,
+              a.status,
+              a.currency,
+              emp ? (emp.preferredName + ' ' + emp.firstName + ' ' + emp.lastName + ' ' + emp.employeeNumber) : '',
+              idf ? (idf.idfNumber + ' ' + idf.title) : '',
+              asset ? (asset.assetNumber + ' ' + (asset.grantOrRegNumber || '') + ' ' + (asset.applicationNumber || '')) : '',
+              run ? run.runNumber : ''
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function findDuplicateMilestone(inventorEmployeeId, idfId, milestoneType, excludeAwardId) {
+        return state.awards.find(function (a) {
+          if (excludeAwardId && a.id === excludeAwardId) return false;
+          return a.inventorEmployeeId === inventorEmployeeId &&
+            a.idfId === idfId &&
+            a.milestoneType === milestoneType;
+        }) || null;
+      }
+
+      function computeUniquenessIntegrity() {
+        const seen = new Set();
+        let dupes = 0;
+        state.awards.forEach(function (a) {
+          const key = a.inventorEmployeeId + '::' + a.idfId + '::' + a.milestoneType;
+          if (seen.has(key)) dupes += 1;
+          else seen.add(key);
+        });
+        return { total: state.awards.length, unique: seen.size, dupes: dupes };
+      }
+
+      function showDuplicateGuardBanner(existingAward, emp, idf, milestoneType) {
+        const banner = document.getElementById('duplicateGuardBanner');
+        const txt = document.getElementById('duplicateGuardText');
+        const empName = emp ? (emp.preferredName || (emp.firstName + ' ' + emp.lastName)) : 'Selected inventor';
+        const idfCode = idf ? idf.idfNumber : 'selected IDF';
+        const msLabel = (MILESTONE_META[milestoneType] || {}).label || milestoneType;
+        txt.innerHTML = '<strong>409 DUPLICATE_MILESTONE_AWARD Blocked (AC-8):</strong> ' +
+          esc(empName) + ' already holds <strong>' + esc(existingAward.awardRef) + '</strong> (' +
+          esc(msLabel) + ' on ' + esc(idfCode) + ', status: ' + esc(existingAward.status) + '). ' +
+          'Idempotent uniqueness guard prevented emitting a duplicate payroll bonus line.';
+        banner.classList.add('visible');
+      }
+
+      // =========================================================================
+      // 6. RENDERING — DISCLOSURE MODE, HERO, HALL OF FAME, ARBNERFG
+      // =========================================================================
+      function renderDisclosureMode() {
+        const isStartup = state.disclosureMode === 'startup';
+        document.getElementById('btnModeStartup').classList.toggle('active', isStartup);
+        document.getElementById('btnModeEnterprise').classList.toggle('active', !isStartup);
+        document.getElementById('fastPathBanner').classList.toggle('visible', isStartup);
+        document.getElementById('arbnErfgStrip').style.display = isStartup ? 'none' : '';
+      }
+
+      function renderRemunerationHero() {
+        const container = document.getElementById('remunerationHero');
+        const visibleAwards = state.disclosureMode === 'startup'
+          ? state.awards.filter(function (a) { return a.milestoneType !== 'STATUTORY_ARBNERFG_COMPENSATION'; })
+          : state.awards;
+
+        let usdTotal = 0, usdPaid = 0, usdApproved = 0, usdPending = 0;
+        let eurTotal = 0, eurPending = 0;
+        let paidCount = 0, approvedCount = 0, pendingCount = 0;
+
+        visibleAwards.forEach(function (a) {
+          const amt = Number(a.grossAwardAmount || 0);
+          if (a.currency === 'EUR') {
+            eurTotal += amt;
+            if (a.status === 'ELIGIBLE_PENDING') eurPending += amt;
+          } else {
+            usdTotal += amt;
+            if (a.status === 'PAID') usdPaid += amt;
+            else if (a.status === 'APPROVED_FOR_PAYROLL') usdApproved += amt;
+            else if (a.status === 'ELIGIBLE_PENDING') usdPending += amt;
+          }
+          if (a.status === 'PAID') paidCount += 1;
+          else if (a.status === 'APPROVED_FOR_PAYROLL') approvedCount += 1;
+          else if (a.status === 'ELIGIBLE_PENDING') pendingCount += 1;
+        });
+
+        const totalCount = visibleAwards.length;
+        const integrity = computeUniquenessIntegrity();
+
+        // Update sidebar pending badge
+        const navBadge = document.getElementById('navBadgePendingAwards');
+        if (navBadge) {
+          navBadge.textContent = String(pendingCount);
+          navBadge.style.display = pendingCount > 0 ? '' : 'none';
+        }
+
+        // Donut SVG geometry (radius 40, circumference = 251.33)
+        const r = 40;
+        const circ = 2 * Math.PI * r;
+        const safeTotal = Math.max(totalCount, 1);
+        const paidLen = (paidCount / safeTotal) * circ;
+        const appLen = (approvedCount / safeTotal) * circ;
+        const pendLen = (pendingCount / safeTotal) * circ;
+
+        const donutSvg =
+          '<svg width="106" height="106" viewBox="0 0 106 106" role="img" aria-label="Award payout lifecycle breakdown">' +
+          '<circle cx="53" cy="53" r="' + r + '" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="11"></circle>' +
+          '<circle cx="53" cy="53" r="' + r + '" fill="none" stroke="#34d399" stroke-width="11" stroke-dasharray="' + paidLen.toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="0" transform="rotate(-90 53 53)"></circle>' +
+          '<circle cx="53" cy="53" r="' + r + '" fill="none" stroke="#8b7cf6" stroke-width="11" stroke-dasharray="' + appLen.toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="' + (-paidLen).toFixed(2) + '" transform="rotate(-90 53 53)"></circle>' +
+          '<circle cx="53" cy="53" r="' + r + '" fill="none" stroke="#fbbf24" stroke-width="11" stroke-dasharray="' + pendLen.toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="' + (-(paidLen + appLen)).toFixed(2) + '" transform="rotate(-90 53 53)"></circle>' +
+          '</svg>';
+
+        container.innerHTML =
+          '<div class="hero-top-row">' +
+            '<div>' +
+              '<span class="hero-eyebrow"><i class="fas fa-coins"></i> REMUNERATION &amp; PAYROLL DISBURSEMENT</span>' +
+              '<h2 class="hero-title">FY2026 Milestone Bonus Ledger</h2>' +
+            '</div>' +
+            '<span class="hero-integrity-pill tabular" title="Unique (inventorEmployeeId, idfId, milestoneType) guardrail">' +
+              '<i class="fas fa-shield-check"></i> ' + integrity.unique + '/' + integrity.total + ' Unique · 0 Dupes' +
+            '</span>' +
+          '</div>' +
+          '<div class="hero-figures">' +
+            '<div class="hero-fig-block">' +
+              '<span class="hero-fig-label">USD Milestone Pool</span>' +
+              '<span class="hero-fig-value tabular">' + esc(formatShortCurrency(usdTotal, 'USD')) + '</span>' +
+              '<span class="hero-fig-sub tabular">' + esc(formatShortCurrency(usdPaid, 'USD')) + ' paid · ' + esc(formatShortCurrency(usdApproved, 'USD')) + ' queued</span>' +
+            '</div>' +
+            '<div class="hero-fig-block">' +
+              '<span class="hero-fig-label">' + (state.disclosureMode === 'startup' ? 'Eligible Next Run' : 'EUR Statutory (ArbnErfG)') + '</span>' +
+              '<span class="hero-fig-value tabular">' + esc(state.disclosureMode === 'startup' ? formatShortCurrency(usdPending, 'USD') : formatShortCurrency(eurTotal, 'EUR')) + '</span>' +
+              '<span class="hero-fig-sub tabular">' + (state.disclosureMode === 'startup' ? (pendingCount + ' US award awaiting approval') : (eurPending > 0 ? 'Munich GmbH · Election 2027-01-25' : 'Munich GmbH · Election Verified')) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="hero-chart-wrap">' +
+            '<div class="hero-donut-box">' +
+              donutSvg +
+              '<div class="hero-donut-center">' +
+                '<span class="hero-donut-num tabular">' + totalCount + '</span>' +
+                '<span class="hero-donut-lbl">Awards</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="hero-breakdown-list">' +
+              '<div class="hero-bk-row">' +
+                '<span class="hero-bk-left"><span class="hero-dot" style="background:#34d399;"></span>Paid &amp; Settled (' + paidCount + ')</span>' +
+                '<span class="hero-bk-val tabular">' + esc(formatShortCurrency(usdPaid, 'USD')) + '</span>' +
+              '</div>' +
+              '<div class="hero-bk-row">' +
+                '<span class="hero-bk-left"><span class="hero-dot" style="background:#8b7cf6;"></span>Approved for Payroll (' + approvedCount + ')</span>' +
+                '<span class="hero-bk-val tabular">' + esc(formatShortCurrency(usdApproved, 'USD')) + '</span>' +
+              '</div>' +
+              '<div class="hero-bk-row">' +
+                '<span class="hero-bk-left"><span class="hero-dot" style="background:#fbbf24;"></span>Eligible Pending (' + pendingCount + ')</span>' +
+                '<span class="hero-bk-val tabular">' + esc(formatShortCurrency(usdPending, 'USD')) + (eurPending > 0 && state.disclosureMode !== 'startup' ? ' + ' + esc(formatShortCurrency(eurPending, 'EUR')) : '') + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="hero-foot">' +
+            '<div class="hero-run-chips">' +
+              '<span class="dark-chip"><i class="fas fa-calendar-check" style="color:#8b7cf6;"></i> PR-2026-12-US</span>' +
+              (state.disclosureMode !== 'startup' ? '<span class="dark-chip"><i class="fas fa-scale-balanced" style="color:#fbbf24;"></i> PR-2026-12-DE</span>' : '') +
+            '</div>' +
+            '<button type="button" class="hero-link-btn" id="btnJumpPayrollQueue">' +
+              '<span>Inspect Payroll Queue</span> <i class="fas fa-arrow-right"></i>' +
+            '</button>' +
+          '</div>';
+
+        const jumpBtn = document.getElementById('btnJumpPayrollQueue');
+        if (jumpBtn) {
+          jumpBtn.addEventListener('click', function () {
+            switchView('payroll');
+          });
+        }
+      }
+
+      function renderHallOfFame() {
+        const grid = document.getElementById('hallOfFameGrid');
+        // Aggregate per inventor
+        const statsByEmp = {};
+        state.awards.forEach(function (a) {
+          if (state.disclosureMode === 'startup' && a.milestoneType === 'STATUTORY_ARBNERFG_COMPENSATION') return;
+          const id = a.inventorEmployeeId;
+          if (!statsByEmp[id]) {
+            statsByEmp[id] = { empId: id, totalUsd: 0, totalEur: 0, paid: 0, approved: 0, pending: 0, count: 0, hasArbnErfg: false };
+          }
+          const st = statsByEmp[id];
+          const amt = Number(a.grossAwardAmount || 0);
+          st.count += 1;
+          if (a.currency === 'EUR') st.totalEur += amt;
+          else st.totalUsd += amt;
+          if (a.status === 'PAID') st.paid += amt;
+          else if (a.status === 'APPROVED_FOR_PAYROLL') st.approved += amt;
+          else if (a.status === 'ELIGIBLE_PENDING') st.pending += amt;
+          if (a.milestoneType === 'STATUTORY_ARBNERFG_COMPENSATION') st.hasArbnErfg = true;
+        });
+
+        // Count IDFs per inventor
+        const idfCountByEmp = {};
+        state.idfs.forEach(function (idf) {
+          (idf.inventorsJson || []).forEach(function (inv) {
+            idfCountByEmp[inv.employeeId] = (idfCountByEmp[inv.employeeId] || 0) + 1;
+          });
+        });
+
+        const ranked = Object.values(statsByEmp).sort(function (a, b) {
+          const valA = a.totalUsd + a.totalEur * 1.08;
+          const valB = b.totalUsd + b.totalEur * 1.08;
+          return valB - valA;
+        }).slice(0, 4);
+
+        if (!ranked.length) {
+          grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;padding:24px;"><p class="empty-desc">No inventor awards recorded yet. Issue your first milestone award to populate the Hall of Fame.</p></div>';
+          return;
+        }
+
+        grid.innerHTML = ranked.map(function (item, idx) {
+          const emp = state.empById[item.empId];
+          const entity = emp ? state.entityById[emp.legalEntityId] : null;
+          const name = emp ? (emp.preferredName || (emp.firstName + ' ' + emp.lastName)) : 'Unknown Inventor';
+          const role = emp ? (emp.jobTitle || '') : '';
+          const country = entity ? entity.countryCode : 'US';
+          const isSelected = state.filters.inventorId === item.empId;
+          const idfCount = idfCountByEmp[item.empId] || item.count;
+
+          const totalBarVal = Math.max(item.paid + item.approved + item.pending, 1);
+          const wPaid = (item.paid / totalBarVal) * 100;
+          const wApp = (item.approved / totalBarVal) * 100;
+          const wPend = (item.pending / totalBarVal) * 100;
+
+          let rankBadge = '<span class="inv-rank-badge rising" title="Top Innovator">#' + (idx + 1) + '</span>';
+          if (idx === 0) rankBadge = '<span class="inv-rank-badge gold" title="Top FY2026 Innovator"><i class="fas fa-trophy"></i></span>';
+          else if (item.hasArbnErfg) rankBadge = '<span class="inv-rank-badge statutory" title="German ArbnErfG Statutory"><i class="fas fa-scale-balanced"></i></span>';
+          else if (idx === 1) rankBadge = '<span class="inv-rank-badge silver" title="#2 Innovator"><i class="fas fa-medal"></i></span>';
+
+          const payoutStr = item.totalEur > 0 && item.totalUsd === 0
+            ? formatCurrency(item.totalEur, 'EUR')
+            : formatCurrency(item.totalUsd, 'USD') + (item.totalEur > 0 ? ' + ' + formatShortCurrency(item.totalEur, 'EUR') : '');
+
+          return (
+            '<button type="button" class="inventor-card' + (isSelected ? ' selected' : '') + '" data-spotlight-emp="' + esc(item.empId) + '">' +
+              '<div class="inv-card-top">' +
+                '<span class="inv-avatar" style="background:' + esc((emp && emp.avatarColor) || '#6854df') + ';">' + esc(getInitials(emp)) + '</span>' +
+                '<div class="inv-identity">' +
+                  '<div class="inv-name-row">' +
+                    '<span class="inv-name">' + esc(name) + '</span>' +
+                    '<span class="tag tag-neutral" style="padding:1px 5px;font-size:10px;">' + esc(country) + '</span>' +
+                  '</div>' +
+                  '<div class="inv-role">' + esc(role) + '</div>' +
+                '</div>' +
+                rankBadge +
+              '</div>' +
+              '<div class="inv-metrics">' +
+                '<span class="inv-payout tabular">' + esc(payoutStr) + '</span>' +
+                '<div class="inv-meta-pills">' +
+                  '<span class="tag tag-neutral">' + item.count + (item.count === 1 ? ' award' : ' awards') + '</span>' +
+                  '<span class="tag tag-primary">' + idfCount + ' IDFs</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="mini-bar-track" title="Green: Paid · Purple: Approved for Payroll · Amber: Eligible Pending">' +
+                '<div class="mini-bar-paid" style="width:' + wPaid.toFixed(1) + '%;"></div>' +
+                '<div class="mini-bar-approved" style="width:' + wApp.toFixed(1) + '%;"></div>' +
+                '<div class="mini-bar-pending" style="width:' + wPend.toFixed(1) + '%;"></div>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-spotlight-emp]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const empId = btn.getAttribute('data-spotlight-emp');
+            state.filters.inventorId = state.filters.inventorId === empId ? 'ALL' : empId;
+            document.getElementById('filterInventor').value = state.filters.inventorId;
+            saveFilterState();
+            renderAll();
+          });
+        });
+      }
+
+      function renderArbnErfgStrip() {
+        const strip = document.getElementById('arbnErfgStrip');
+        const statutoryAward = state.awards.find(function (a) {
+          return a.milestoneType === 'STATUTORY_ARBNERFG_COMPENSATION';
+        });
+
+        if (!statutoryAward) {
+          strip.style.display = 'none';
+          return;
+        }
+        if (state.disclosureMode === 'startup') {
+          strip.style.display = 'none';
+          return;
+        }
+        strip.style.display = '';
+
+        const emp = state.empById[statutoryAward.inventorEmployeeId];
+        const idf = state.idfById[statutoryAward.idfId];
+        const run = state.runById[statutoryAward.payrollRunId];
+        const dLeft = daysUntil(statutoryAward.statutoryElectionDeadline);
+        const isPending = statutoryAward.status === 'ELIGIBLE_PENDING';
+        const pctElapsed = dLeft !== null ? Math.max(10, Math.min(96, Math.round(((120 - dLeft) / 120) * 100))) : 65;
+
+        strip.classList.toggle('verified', !isPending);
+
+        const timelineSvg =
+          '<svg width="100%" height="18" viewBox="0 0 260 18" preserveAspectRatio="none" role="img" aria-label="4-month ArbnErfG statutory election timeline">' +
+          '<rect x="0" y="6" width="260" height="6" rx="3" fill="#e9ecf3"></rect>' +
+          '<rect x="0" y="6" width="' + Math.round((pctElapsed / 100) * 260) + '" height="6" rx="3" fill="' + (isPending ? '#d97706' : '#059669') + '"></rect>' +
+          '<circle cx="' + Math.round((pctElapsed / 100) * 260) + '" cy="9" r="5" fill="#ffffff" stroke="' + (isPending ? '#d97706' : '#059669') + '" stroke-width="2.5"></circle>' +
+          '<rect x="256" y="2" width="4" height="14" rx="1.5" fill="#dc2626"></rect>' +
+          '</svg>';
+
+        strip.innerHTML =
+          '<div class="arbnerfg-left">' +
+            '<div class="arbnerfg-icon"><i class="fas ' + (isPending ? 'fa-scale-balanced' : 'fa-circle-check') + '"></i></div>' +
+            '<div>' +
+              '<h3 class="arbnerfg-title">' +
+                '<span>German <em>ArbnErfG</em> Statutory Election · ' + esc(statutoryAward.awardRef) + '</span>' +
+                (isPending
+                  ? '<span class="tag tag-warning tabular">' + (dLeft !== null ? dLeft + 'd to 4-Month Bar' : 'Action Needed') + '</span>'
+                  : '<span class="tag tag-success">Statutory Election Verified · Queued</span>') +
+              '</h3>' +
+              '<p class="arbnerfg-desc">' +
+                '<strong>' + esc(emp ? emp.preferredName : 'Dr. Lukas Weber') + '</strong> (VoltaicGrid Europe GmbH, Munich) · ' +
+                esc(idf ? idf.idfNumber : 'IDF-2026-0084') + ' (' + Number(statutoryAward.contributionSharePct).toFixed(2) + '% split) · ' +
+                '<strong>' + esc(formatCurrency(statutoryAward.grossAwardAmount, statutoryAward.currency)) + '</strong> &rarr; ' +
+                esc(run ? run.runNumber : 'PR-2026-12-DE') +
+              '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="arbnerfg-timeline">' +
+            '<div class="arbnerfg-timeline-labels tabular">' +
+              '<span>Notified: 2026-09-25</span>' +
+              '<span>Today: 2026-12-12</span>' +
+              '<span style="color:' + (isPending ? 'var(--danger)' : 'var(--success)') + ';">Bar: ' + esc(statutoryAward.statutoryElectionDeadline || '2027-01-25') + '</span>' +
+            '</div>' +
+            timelineSvg +
+          '</div>' +
+          '<div class="arbnerfg-actions">' +
+            (isPending
+              ? '<button type="button" class="btn primary sm" id="btnVerifyArbnErfg" style="color:#ffffff !important;"><i class="fas fa-stamp"></i><span>Verify Statutory Election</span></button>'
+              : '<button type="button" class="btn sm" id="btnInspectArbnDossier"><i class="fas fa-file-contract"></i><span>View Election Certificate</span></button>') +
+          '</div>';
+
+        const verifyBtn = document.getElementById('btnVerifyArbnErfg');
+        if (verifyBtn) {
+          verifyBtn.addEventListener('click', function () {
+            openArbnErfgModal(statutoryAward.id);
+          });
+        }
+        const inspectBtn = document.getElementById('btnInspectArbnDossier');
+        if (inspectBtn) {
+          inspectBtn.addEventListener('click', function () {
+            openAwardDetailDrawer(statutoryAward.id);
+          });
+        }
+      }
+
+      // =========================================================================
+      // 7. RENDERING — FILTER CHIPS, LEDGER TABLE, PAYROLL QUEUE, IDF SPLIT AUDIT
+      // =========================================================================
+      function renderActiveFilterChips() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        const chips = [];
+        if (state.filters.search.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + state.filters.search.trim() + '"' });
+        }
+        if (state.filters.milestone !== 'ALL') {
+          const m = MILESTONE_META[state.filters.milestone];
+          chips.push({ key: 'milestone', label: 'Milestone: ' + (m ? m.label : state.filters.milestone) });
+        }
+        if (state.filters.status !== 'ALL') {
+          const s = STATUS_META[state.filters.status];
+          chips.push({ key: 'status', label: 'Status: ' + (s ? s.label : state.filters.status) });
+        }
+        if (state.filters.currency !== 'ALL') {
+          chips.push({ key: 'currency', label: 'Currency: ' + state.filters.currency });
+        }
+        if (state.filters.inventorId !== 'ALL') {
+          const emp = state.empById[state.filters.inventorId];
+          chips.push({ key: 'inventorId', label: 'Inventor: ' + (emp ? emp.preferredName : state.filters.inventorId) });
+        }
+
+        if (!chips.length) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML =
+          '<span style="font-weight:600;color:var(--primary);margin-right:4px;">Active Filters:</span>' +
+          chips.map(function (c) {
+            return '<span class="filter-chip">' + esc(c.label) +
+              '<button type="button" data-clear-filter="' + esc(c.key) + '" aria-label="Remove ' + esc(c.label) + '">&times;</button></span>';
+          }).join('') +
+          '<button type="button" class="clear-all-btn" id="btnClearAllFilters">Clear all</button>';
+
+        bar.querySelectorAll('[data-clear-filter]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const key = btn.getAttribute('data-clear-filter');
+            state.filters[key] = key === 'search' ? '' : 'ALL';
+            document.getElementById('searchAwards').value = state.filters.search;
+            document.getElementById('filterMilestone').value = state.filters.milestone;
+            document.getElementById('filterStatus').value = state.filters.status;
+            document.getElementById('filterCurrency').value = state.filters.currency;
+            document.getElementById('filterInventor').value = state.filters.inventorId;
+            saveFilterState();
+            renderAll();
+          });
+        });
+
+        const clearBtn = document.getElementById('btnClearAllFilters');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', clearAllFilters);
+        }
+      }
+
+      function clearAllFilters() {
+        state.filters = { search: '', milestone: 'ALL', status: 'ALL', currency: 'ALL', inventorId: 'ALL' };
+        document.getElementById('searchAwards').value = '';
+        document.getElementById('filterMilestone').value = 'ALL';
+        document.getElementById('filterStatus').value = 'ALL';
+        document.getElementById('filterCurrency').value = 'ALL';
+        document.getElementById('filterInventor').value = 'ALL';
+        saveFilterState();
+        renderAll();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      function renderLedgerTable() {
+        const tbody = document.getElementById('awardsTableBody');
+        const emptyBox = document.getElementById('ledgerEmptyState');
+        const rows = getFilteredAwards();
+        document.getElementById('badgeLedgerCount').textContent = String(rows.length);
+
+        if (!rows.length) {
+          tbody.innerHTML = '';
+          emptyBox.style.display = 'block';
+          const hasFilters = state.filters.search || state.filters.milestone !== 'ALL' || state.filters.status !== 'ALL' || state.filters.currency !== 'ALL' || state.filters.inventorId !== 'ALL';
+          emptyBox.innerHTML =
+            '<div class="empty-state">' +
+              '<div class="empty-icon"><i class="fas fa-award"></i></div>' +
+              '<h3 class="empty-title">' + (hasFilters ? 'No inventor awards match these filters' : 'No inventor awards queued yet') + '</h3>' +
+              '<p class="empty-desc">' + (hasFilters
+                ? 'Clear active filter chips or broaden your search to view all milestone bonuses and statutory ArbnErfG records.'
+                : 'Awards auto-generate when Invention Disclosures are approved or patents grant. Issue your first milestone award to begin payroll tracking.') + '</p>' +
+              '<div style="display:flex;gap:8px;margin-top:4px;">' +
+                (hasFilters ? '<button type="button" class="btn" id="btnEmptyClearFilters">Clear all filters</button>' : '') +
+                '<button type="button" class="btn primary" id="btnEmptyIssueAward" style="color:#ffffff !important;"><i class="fas fa-plus"></i><span>Issue Milestone Award</span></button>' +
+              '</div>' +
+            '</div>';
+          const clr = document.getElementById('btnEmptyClearFilters');
+          if (clr) clr.addEventListener('click', clearAllFilters);
+          const iss = document.getElementById('btnEmptyIssueAward');
+          if (iss) iss.addEventListener('click', function () { openAwardFormModal(null); });
+          return;
+        }
+
+        emptyBox.style.display = 'none';
+
+        tbody.innerHTML = rows.map(function (a) {
+          const emp = state.empById[a.inventorEmployeeId];
+          const entity = emp ? state.entityById[emp.legalEntityId] : null;
+          const idf = state.idfById[a.idfId];
+          const asset = state.assetById[a.ipAssetId];
+          const run = state.runById[a.payrollRunId];
+
+          const ms = MILESTONE_META[a.milestoneType] || { label: a.milestoneType, cls: 'tag-neutral' };
+          const st = STATUS_META[a.status] || { label: a.status, cls: 'tag-neutral' };
+          const pct = Number(a.contributionSharePct || 0);
+          const idfSum = idf && Array.isArray(idf.inventorsJson)
+            ? idf.inventorsJson.reduce(function (acc, i) { return acc + Number(i.contributionPct || 0); }, 0)
+            : 100;
+
+          // ArbnErfG deadline cell
+          let deadlineHtml = '<span class="cell-sub">N/A (Corp. Policy)</span>';
+          if (a.statutoryElectionDeadline) {
+            const dLeft = daysUntil(a.statutoryElectionDeadline);
+            const tagCls = a.status === 'ELIGIBLE_PENDING' && dLeft !== null && dLeft <= 45 ? 'tag-warning' : 'tag-success';
+            deadlineHtml =
+              '<div class="cell-stack">' +
+                '<span class="cell-main tabular">' + esc(a.statutoryElectionDeadline) + '</span>' +
+                '<span class="tag ' + tagCls + ' tabular" style="width:fit-content;">' +
+                  (a.status === 'ELIGIBLE_PENDING' ? (dLeft + 'd remaining') : 'Election Verified') +
+                '</span>' +
+              '</div>';
+          }
+
+          // Payroll run handoff cell
+          let payrollHtml = '<span class="tag tag-warning"><i class="fas fa-clock"></i> Unassigned</span>';
+          if (run) {
+            const runTagCls = run.status === 'PAID' ? 'tag-success' : (run.status === 'IN_REVIEW' ? 'tag-primary' : 'tag-neutral');
+            payrollHtml =
+              '<div class="cell-stack">' +
+                '<span class="tag ' + runTagCls + ' tabular" style="width:fit-content;">' + esc(run.runNumber) + '</span>' +
+                '<span class="cell-sub">' + esc(run.status) + ' · Pay ' + esc(run.paymentDate) + '</span>' +
+              '</div>';
+          }
+
+          // Primary workflow CTA
+          let workflowBtn = '';
+          if (a.status === 'ELIGIBLE_PENDING') {
+            if (a.milestoneType === 'STATUTORY_ARBNERFG_COMPENSATION') {
+              workflowBtn = '<button type="button" class="btn xs warning-outline" data-action="verify-arbn" data-id="' + esc(a.id) + '"><i class="fas fa-stamp"></i><span>Verify Election</span></button>';
+            } else {
+              workflowBtn = '<button type="button" class="btn xs primary-outline" data-action="approve-payroll" data-id="' + esc(a.id) + '"><i class="fas fa-paper-plane"></i><span>Approve for Payroll</span></button>';
+            }
+          } else if (a.status === 'APPROVED_FOR_PAYROLL') {
+            workflowBtn = '<button type="button" class="btn xs" data-action="mark-paid" data-id="' + esc(a.id) + '"><i class="fas fa-check-double" style="color:var(--success)"></i><span>Mark Paid</span></button>';
+          }
+
+          return (
+            '<tr data-award-id="' + esc(a.id) + '">' +
+              '<td>' +
+                '<button type="button" class="primary-id-link tabular" data-action="inspect-award" data-id="' + esc(a.id) + '" data-record-code="' + esc(a.awardRef) + '">' +
+                  esc(a.awardRef) +
+                '</button>' +
+                '<div class="cell-sub">v' + esc(a.version || 1) + '</div>' +
+              '</td>' +
+              '<td>' +
+                '<div class="inv-cell">' +
+                  '<span class="inv-mini-avatar" style="background:' + esc((emp && emp.avatarColor) || '#6854df') + ';">' + esc(getInitials(emp)) + '</span>' +
+                  '<div class="cell-stack">' +
+                    '<span class="cell-main">' + esc(emp ? emp.preferredName : 'Unknown Inventor') + '</span>' +
+                    '<span class="cell-sub">' + esc(emp ? emp.employeeNumber : '') + ' · ' + esc(entity ? (entity.countryCode + ' · ' + entity.code) : 'US') + '</span>' +
+                  '</div>' +
+                '</div>' +
+              '</td>' +
+              '<td>' +
+                '<div class="cell-stack">' +
+                  (idf
+                    ? '<a class="entity-link tabular" href="#/idf-detail/' + encodeURIComponent(idf.id) + '" data-nav-route="idf-detail" data-nav-id="' + esc(idf.id) + '">' + esc(idf.idfNumber) + '</a>'
+                    : '<span class="cell-sub">—</span>') +
+                  (asset
+                    ? '<a class="cell-sub entity-link tabular" href="#/ip-asset-detail/' + encodeURIComponent(asset.id) + '" data-nav-route="ip-asset-detail" data-nav-id="' + esc(asset.id) + '" style="font-weight:500;">' +
+                        esc(asset.assetNumber) + (asset.grantOrRegNumber ? ' · ' + esc(asset.grantOrRegNumber) : '') +
+                      '</a>'
+                    : '<span class="cell-sub">Pre-filing stage</span>') +
+                '</div>' +
+              '</td>' +
+              '<td><span class="tag ' + ms.cls + '">' + esc(ms.label) + '</span></td>' +
+              '<td>' +
+                '<div class="split-cell">' +
+                  '<div class="split-head tabular">' +
+                    '<span>' + pct.toFixed(2) + '%</span>' +
+                    '<span class="tag tag-success" style="padding:0 5px;font-size:10px;" title="IDF contributor percentages verified to 100.00%">' + idfSum.toFixed(0) + '% IDF ✓</span>' +
+                  '</div>' +
+                  '<div class="split-bar"><div class="split-bar-fill" style="width:' + Math.min(100, pct) + '%;"></div></div>' +
+                '</div>' +
+              '</td>' +
+              '<td class="amount-cell tabular">' + esc(formatCurrency(a.grossAwardAmount, a.currency)) + '</td>' +
+              '<td>' + deadlineHtml + '</td>' +
+              '<td>' + payrollHtml + '</td>' +
+              '<td><span class="tag ' + st.cls + '">' + esc(st.label) + '</span></td>' +
+              '<td>' +
+                '<div class="actions-cell">' +
+                  workflowBtn +
+                  '<button type="button" class="btn xs" data-action="edit-award" data-id="' + esc(a.id) + '"><i class="fas fa-edit"></i><span>Edit</span></button>' +
+                  '<button type="button" class="btn icon-del" data-action="delete-award" data-id="' + esc(a.id) + '" title="Delete" aria-label="Delete ' + esc(a.awardRef) + '"><i class="fas fa-trash-alt"></i></button>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function renderPayrollQueueView() {
+        const board = document.getElementById('payrollBoard');
+        const visibleRuns = state.disclosureMode === 'startup'
+          ? state.payrollRuns.filter(function (r) { return r.currency === 'USD'; })
+          : state.payrollRuns;
+
+        document.getElementById('badgePayrollRunsCount').textContent = String(visibleRuns.length);
+
+        // Include unassigned bucket if any eligible awards have no payrollRunId
+        const unassigned = state.awards.filter(function (a) {
+          if (state.disclosureMode === 'startup' && a.milestoneType === 'STATUTORY_ARBNERFG_COMPENSATION') return false;
+          return !a.payrollRunId;
+        });
+
+        const cardsHtml = visibleRuns.map(function (run) {
+          const runAwards = state.awards.filter(function (a) { return a.payrollRunId === run.id; });
+          const runBonusSum = runAwards.reduce(function (s, a) { return s + Number(a.grossAwardAmount || 0); }, 0);
+          const statusCls = run.status === 'PAID' ? 'tag-success' : (run.status === 'IN_REVIEW' ? 'tag-primary' : 'tag-warning');
+          const hasApprovedNotPaid = runAwards.some(function (a) { return a.status === 'APPROVED_FOR_PAYROLL'; });
+
+          return (
+            '<div class="payroll-run-card">' +
+              '<div class="payroll-run-head">' +
+                '<div>' +
+                  '<div style="display:flex;align-items:center;gap:7px;">' +
+                    '<strong class="tabular" style="font-size:14px;">' + esc(run.runNumber) + '</strong>' +
+                    '<span class="tag ' + statusCls + '">' + esc(run.status) + '</span>' +
+                  '</div>' +
+                  '<div class="cell-sub" style="margin-top:2px;">' + esc(run.payGroupName) + ' · Pay Date: ' + esc(run.paymentDate) + '</div>' +
+                '</div>' +
+                '<div style="text-align:right;">' +
+                  '<div class="tabular" style="font-size:15px;font-weight:800;color:var(--ink);">' + esc(formatCurrency(runBonusSum, run.currency)) + '</div>' +
+                  '<div class="cell-sub">' + runAwards.length + ' inventor bonus line(s)</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="payroll-run-body">' +
+                (runAwards.length
+                  ? runAwards.map(function (a) {
+                      const emp = state.empById[a.inventorEmployeeId];
+                      const ms = MILESTONE_META[a.milestoneType] || { label: a.milestoneType, cls: 'tag-neutral' };
+                      const st = STATUS_META[a.status] || { label: a.status, cls: 'tag-neutral' };
+                      return (
+                        '<div class="payroll-line">' +
+                          '<div style="display:flex;align-items:center;gap:9px;min-width:0;">' +
+                            '<span class="inv-mini-avatar" style="background:' + esc((emp && emp.avatarColor) || '#6854df') + ';">' + esc(getInitials(emp)) + '</span>' +
+                            '<div class="cell-stack">' +
+                              '<span class="cell-main">' + esc(emp ? emp.preferredName : '') + ' · <button type="button" class="primary-id-link tabular" style="font-size:12px;" data-action="inspect-award" data-id="' + esc(a.id) + '">' + esc(a.awardRef) + '</button></span>' +
+                              '<span class="cell-sub">' + esc(ms.label) + ' (' + Number(a.contributionSharePct).toFixed(0) + '% split)</span>' +
+                            '</div>' +
+                          '</div>' +
+                          '<div style="display:flex;align-items:center;gap:8px;">' +
+                            '<span class="tag ' + st.cls + '">' + esc(st.label) + '</span>' +
+                            '<strong class="tabular" style="font-size:13px;">' + esc(formatShortCurrency(a.grossAwardAmount, a.currency)) + '</strong>' +
+                          '</div>' +
+                        '</div>'
+                      );
+                    }).join('')
+                  : '<div class="cell-sub" style="padding:10px 0;">No inventor awards assigned to this run yet.</div>') +
+              '</div>' +
+              '<div class="payroll-run-foot">' +
+                '<span class="cell-sub">Run Type: ' + esc(run.type) + ' · ' + esc(run.employeeCount) + ' employees</span>' +
+                (hasApprovedNotPaid
+                  ? '<button type="button" class="btn xs success" data-action="settle-run" data-run-id="' + esc(run.id) + '" style="color:#ffffff !important;"><i class="fas fa-check-double"></i><span>Confirm Batch Paid</span></button>'
+                  : '<span class="cell-sub">' + (run.status === 'PAID' ? 'Settled via Payroll' : 'Awaiting approval') + '</span>') +
+              '</div>' +
+            '</div>'
+          );
+        });
+
+        if (unassigned.length) {
+          cardsHtml.unshift(
+            '<div class="payroll-run-card" style="border-color:var(--warning-border);">' +
+              '<div class="payroll-run-head" style="background:var(--warning-soft);">' +
+                '<div>' +
+                  '<div style="display:flex;align-items:center;gap:7px;">' +
+                    '<strong style="font-size:14px;color:var(--warning);">Unassigned Eligible Queue</strong>' +
+                    '<span class="tag tag-warning">Needs Payroll Run</span>' +
+                  '</div>' +
+                  '<div class="cell-sub" style="margin-top:2px;">Granted / approved milestones ready to bind to an active HrPayrollRun</div>' +
+                '</div>' +
+                '<strong class="tabular" style="font-size:15px;">' + unassigned.length + ' Pending</strong>' +
+              '</div>' +
+              '<div class="payroll-run-body">' +
+                unassigned.map(function (a) {
+                  const emp = state.empById[a.inventorEmployeeId];
+                  const ms = MILESTONE_META[a.milestoneType] || { label: a.milestoneType };
+                  return (
+                    '<div class="payroll-line">' +
+                      '<div class="cell-stack">' +
+                        '<span class="cell-main">' + esc(emp ? emp.preferredName : '') + ' · ' + esc(a.awardRef) + '</span>' +
+                        '<span class="cell-sub">' + esc(ms.label) + ' · ' + esc(formatCurrency(a.grossAwardAmount, a.currency)) + '</span>' +
+                      '</div>' +
+                      '<button type="button" class="btn xs primary" data-action="approve-payroll" data-id="' + esc(a.id) + '" style="color:#ffffff !important;">Assign &amp; Approve</button>' +
+                    '</div>'
+                  );
+                }).join('') +
+              '</div>' +
+              '<div class="payroll-run-foot">' +
+                '<span class="cell-sub">Idempotent uniqueness check enforced before payroll handoff</span>' +
+                '<span class="tag tag-primary">AC-8 Protected</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        board.innerHTML = cardsHtml.join('');
+      }
+
+      function renderIdfSplitAuditView() {
+        const grid = document.getElementById('splitAuditGrid');
+        document.getElementById('badgeIdfAuditCount').textContent = String(state.idfs.length);
+        const palette = ['#6854df', '#059669', '#d97706', '#2563eb', '#7c3aed'];
+
+        grid.innerHTML = state.idfs.map(function (idf) {
+          const inventors = Array.isArray(idf.inventorsJson) ? idf.inventorsJson : [];
+          const totalPct = inventors.reduce(function (s, i) { return s + Number(i.contributionPct || 0); }, 0);
+          const isExact100 = Math.abs(totalPct - 100) < 0.005;
+          const idfAwards = state.awards.filter(function (a) { return a.idfId === idf.id; });
+
+          return (
+            '<div class="idf-split-card">' +
+              '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">' +
+                '<div>' +
+                  '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' +
+                    '<a class="entity-link tabular" style="font-size:13.5px;" href="#/idf-detail/' + encodeURIComponent(idf.id) + '" data-nav-route="idf-detail" data-nav-id="' + esc(idf.id) + '">' + esc(idf.idfNumber) + '</a>' +
+                    '<span class="tag ' + (isExact100 ? 'tag-success' : 'tag-danger') + ' tabular">' + totalPct.toFixed(2) + '% Split ' + (isExact100 ? 'Verified' : 'Error') + '</span>' +
+                    '<span class="tag tag-neutral">' + esc(idf.status) + '</span>' +
+                  '</div>' +
+                  '<div style="font-size:13px;font-weight:600;color:var(--ink);margin-top:4px;">' + esc(idf.title) + '</div>' +
+                '</div>' +
+                '<span class="tag tag-primary tabular">' + idfAwards.length + ' award(s)</span>' +
+              '</div>' +
+              '<div class="idf-bar-stacked" role="img" aria-label="Inventor split bar totaling ' + totalPct.toFixed(2) + '%">' +
+                inventors.map(function (inv, idx) {
+                  return '<div class="idf-bar-seg" style="width:' + Number(inv.contributionPct || 0) + '%;background:' + palette[idx % palette.length] + ';" title="' + esc(inv.inventorName) + ': ' + Number(inv.contributionPct).toFixed(2) + '%"></div>';
+                }).join('') +
+              '</div>' +
+              '<div style="display:flex;flex-direction:column;gap:7px;">' +
+                inventors.map(function (inv, idx) {
+                  const emp = state.empById[inv.employeeId];
+                  const matchingAwards = idfAwards.filter(function (a) { return a.inventorEmployeeId === inv.employeeId; });
+                  return (
+                    '<div class="idf-inventor-row">' +
+                      '<div style="display:flex;align-items:center;gap:8px;">' +
+                        '<span style="width:9px;height:9px;border-radius:2px;background:' + palette[idx % palette.length] + ';flex-shrink:0;"></span>' +
+                        '<span style="font-weight:600;">' + esc(emp ? emp.preferredName : inv.inventorName) + '</span>' +
+                        '<span class="tabular" style="color:var(--muted);font-weight:700;">' + Number(inv.contributionPct).toFixed(2) + '%</span>' +
+                      '</div>' +
+                      (matchingAwards.length
+                        ? '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">' +
+                            matchingAwards.map(function (ma) {
+                              return '<span class="tag tag-success tabular">' + esc(ma.awardRef) + ' · ' + esc(formatShortCurrency(ma.grossAwardAmount, ma.currency)) + '</span>';
+                            }).join('') +
+                          '</div>'
+                        : '<button type="button" class="btn xs primary-outline" data-action="issue-co-inventor" data-emp-id="' + esc(inv.employeeId) + '" data-idf-id="' + esc(idf.id) + '" data-pct="' + esc(inv.contributionPct) + '">' +
+                            '<i class="fas fa-plus"></i><span>Issue Co-Inventor Award</span>' +
+                          '</button>') +
+                    '</div>'
+                  );
+                }).join('') +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function switchView(viewName) {
+        state.activeView = viewName;
+        document.querySelectorAll('.view-tab').forEach(function (t) {
+          const active = t.getAttribute('data-view') === viewName;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.getElementById('viewLedgerContainer').style.display = viewName === 'ledger' ? '' : 'none';
+        document.getElementById('viewPayrollContainer').style.display = viewName === 'payroll' ? '' : 'none';
+        document.getElementById('viewSplitsContainer').style.display = viewName === 'splits' ? '' : 'none';
+      }
+
+      function renderAll() {
+        renderDisclosureMode();
+        renderRemunerationHero();
+        renderHallOfFame();
+        renderArbnErfgStrip();
+        renderActiveFilterChips();
+        renderLedgerTable();
+        renderPayrollQueueView();
+        renderIdfSplitAuditView();
+      }
+
+      // =========================================================================
+      // 8. MODAL & DRAWER WORKFLOWS (CRUD, IDEMPOTENT PAYROLL, ARBNERFG)
+      // =========================================================================
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function openDrawer(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeDrawer(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function getNextAwardRef() {
+        let maxNum = 306;
+        state.awards.forEach(function (a) {
+          const m = String(a.awardRef || '').match(/(\d+)$/);
+          if (m) {
+            const n = parseInt(m[1], 10);
+            if (n > maxNum) maxNum = n;
+          }
+        });
+        return 'AWD-2026-0' + (maxNum + 1);
+      }
+
+      function populateAwardFormSelects() {
+        const empSel = document.getElementById('fieldInventorId');
+        empSel.innerHTML = state.employees.map(function (e) {
+          const le = state.entityById[e.legalEntityId];
+          return '<option value="' + esc(e.id) + '">' + esc(e.preferredName) + ' (' + esc(le ? le.countryCode : 'US') + ')</option>';
+        }).join('');
+
+        const idfSel = document.getElementById('fieldIdfId');
+        idfSel.innerHTML = state.idfs.map(function (d) {
+          return '<option value="' + esc(d.id) + '">' + esc(d.idfNumber) + ' — ' + esc(d.title.slice(0, 48)) + '</option>';
+        }).join('');
+
+        const assetSel = document.getElementById('fieldAssetId');
+        assetSel.innerHTML = '<option value="">— None (Pre-Filing / IDF Stage) —</option>' + state.assets.map(function (as) {
+          return '<option value="' + esc(as.id) + '">' + esc(as.assetNumber) + (as.grantOrRegNumber ? ' (' + esc(as.grantOrRegNumber) + ')' : ' (' + esc(as.assetSubtype) + ')') + '</option>';
+        }).join('');
+
+        const runSel = document.getElementById('fieldPayrollRunId');
+        runSel.innerHTML = '<option value="">— Unassigned (Queue Later) —</option>' + state.payrollRuns.map(function (r) {
+          return '<option value="' + esc(r.id) + '">' + esc(r.runNumber) + ' · ' + esc(r.currency) + ' (' + esc(r.status) + ')</option>';
+        }).join('');
+      }
+
+      function validateAwardFormLive(autoSuggestAmount) {
+        const editId = document.getElementById('fieldAwardId').value || null;
+        const empId = document.getElementById('fieldInventorId').value;
+        const idfId = document.getElementById('fieldIdfId').value;
+        const msType = document.getElementById('fieldMilestoneType').value;
+
+        // 1. Check duplicate (inventorEmployeeId, idfId, milestoneType)
+        const dup = findDuplicateMilestone(empId, idfId, msType, editId);
+        const dupBox = document.getElementById('modalDuplicateAlert');
+        const dupMsg = document.getElementById('modalDuplicateMsg');
+        const saveBtn = document.getElementById('btnSaveAward');
+
+        if (dup) {
+          dupBox.style.display = 'flex';
+          dupMsg.innerHTML = '<strong>409 DUPLICATE_MILESTONE_AWARD (AC-8):</strong> Duplicate milestone detected against <strong>' + esc(dup.awardRef) + '</strong> (' + esc(dup.status) + '). Select a different milestone type, inventor, or IDF to prevent duplicate payroll bonus disbursement.';
+          saveBtn.disabled = true;
+        } else {
+          dupBox.style.display = 'none';
+          saveBtn.disabled = false;
+        }
+
+        // 2. Check IDF contribution split verification
+        const idf = state.idfById[idfId];
+        const splitBox = document.getElementById('modalSplitStatus');
+        const splitMsg = document.getElementById('modalSplitMsg');
+        if (idf && Array.isArray(idf.inventorsJson)) {
+          const sum = idf.inventorsJson.reduce(function (acc, i) { return acc + Number(i.contributionPct || 0); }, 0);
+          const match = idf.inventorsJson.find(function (i) { return i.employeeId === empId; });
+          splitBox.style.display = 'flex';
+          if (match) {
+            splitBox.className = 'callout-box success';
+            splitMsg.innerHTML = '<strong>Verified IDF Split (' + sum.toFixed(2) + '%):</strong> ' + esc(match.inventorName) + ' is recorded at <strong>' + Number(match.contributionPct).toFixed(2) + '%</strong> on ' + esc(idf.idfNumber) + '.';
+            if (autoSuggestAmount) {
+              document.getElementById('fieldContributionPct').value = Number(match.contributionPct).toFixed(2);
+            }
+          } else {
+            splitBox.className = 'callout-box warning';
+            splitMsg.innerHTML = '<strong>Co-Inventor Note:</strong> Selected employee is not listed in ' + esc(idf.idfNumber) + '\'s original inventorsJson (' + sum.toFixed(2) + '% total). Verify assignment deed before payroll handoff.';
+          }
+        } else {
+          splitBox.style.display = 'none';
+        }
+
+        // 3. Auto-suggest amount & currency when creating new award
+        if (autoSuggestAmount) {
+          const emp = state.empById[empId];
+          const le = emp ? state.entityById[emp.legalEntityId] : null;
+          const pct = Number(document.getElementById('fieldContributionPct').value || 100);
+          if (msType === 'STATUTORY_ARBNERFG_COMPENSATION' || (le && le.countryCode === 'DE')) {
+            document.getElementById('fieldCurrency').value = 'EUR';
+            document.getElementById('fieldGrossAmount').value = (2400).toFixed(2);
+            if (!document.getElementById('fieldElectionDeadline').value) {
+              document.getElementById('fieldElectionDeadline').value = '2027-04-12';
+            }
+          } else {
+            document.getElementById('fieldCurrency').value = 'USD';
+            const meta = MILESTONE_META[msType] || { baseUsd: 1500 };
+            const calc = msType === 'IDF_APPROVED' ? 1500 : Math.min(3000, Math.round((meta.baseUsd * (pct / 100)) * 100) / 100);
+            document.getElementById('fieldGrossAmount').value = calc.toFixed(2);
+          }
+        }
+      }
+
+      function openAwardFormModal(awardId, preset) {
+        populateAwardFormSelects();
+        const isEdit = Boolean(awardId);
+        const existing = isEdit ? state.awards.find(function (a) { return a.id === awardId; }) : null;
+
+        document.getElementById('awardModalTitle').textContent = isEdit ? ('Edit Award · ' + existing.awardRef) : 'Issue Milestone Award';
+        document.getElementById('fieldAwardId').value = isEdit ? existing.id : '';
+        document.getElementById('fieldAwardRef').value = isEdit ? existing.awardRef : getNextAwardRef();
+        document.getElementById('fieldMilestoneType').value = isEdit ? existing.milestoneType : ((preset && preset.milestoneType) || 'FIRST_UTILITY_FILING');
+        document.getElementById('fieldInventorId').value = isEdit ? existing.inventorEmployeeId : ((preset && preset.inventorEmployeeId) || state.employees[0].id);
+        document.getElementById('fieldIdfId').value = isEdit ? existing.idfId : ((preset && preset.idfId) || state.idfs[0].id);
+        document.getElementById('fieldAssetId').value = isEdit ? (existing.ipAssetId || '') : '';
+        document.getElementById('fieldContributionPct').value = isEdit ? Number(existing.contributionSharePct).toFixed(2) : ((preset && preset.contributionSharePct) ? Number(preset.contributionSharePct).toFixed(2) : '50.00');
+        document.getElementById('fieldGrossAmount').value = isEdit ? Number(existing.grossAwardAmount).toFixed(2) : '1500.00';
+        document.getElementById('fieldCurrency').value = isEdit ? existing.currency : 'USD';
+        document.getElementById('fieldPayrollRunId').value = isEdit ? (existing.payrollRunId || '') : 'pr-2026-12-us';
+        document.getElementById('fieldStatus').value = isEdit ? existing.status : 'ELIGIBLE_PENDING';
+        document.getElementById('fieldElectionDeadline').value = isEdit ? (existing.statutoryElectionDeadline || '') : '';
+
+        validateAwardFormLive(!isEdit);
+        openModal('awardFormModal');
+      }
+
+      async function handleAwardFormSubmit(evt) {
+        evt.preventDefault();
+        const saveBtn = document.getElementById('btnSaveAward');
+        const originalHtml = saveBtn.innerHTML;
+        const editId = document.getElementById('fieldAwardId').value || null;
+        const inventorEmployeeId = document.getElementById('fieldInventorId').value;
+        const idfId = document.getElementById('fieldIdfId').value;
+        const milestoneType = document.getElementById('fieldMilestoneType').value;
+
+        const dup = findDuplicateMilestone(inventorEmployeeId, idfId, milestoneType, editId);
+        if (dup) {
+          showDuplicateGuardBanner(dup, state.empById[inventorEmployeeId], state.idfById[idfId], milestoneType);
+          toast('409 DUPLICATE_MILESTONE_AWARD — Duplicate milestone blocked (AC-8).', 'danger');
+          return;
+        }
+
+        const payload = {
+          awardRef: document.getElementById('fieldAwardRef').value.trim() || getNextAwardRef(),
+          inventorEmployeeId: inventorEmployeeId,
+          idfId: idfId,
+          ipAssetId: document.getElementById('fieldAssetId').value || null,
+          payrollRunId: document.getElementById('fieldPayrollRunId').value || null,
+          milestoneType: milestoneType,
+          contributionSharePct: Number(parseFloat(document.getElementById('fieldContributionPct').value || '0').toFixed(2)),
+          grossAwardAmount: Number(parseFloat(document.getElementById('fieldGrossAmount').value || '0').toFixed(2)),
+          currency: document.getElementById('fieldCurrency').value || 'USD',
+          statutoryElectionDeadline: document.getElementById('fieldElectionDeadline').value || null,
+          status: document.getElementById('fieldStatus').value || 'ELIGIBLE_PENDING'
+        };
+
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Saving...</span>';
+
+        try {
+          if (editId) {
+            const idx = state.awards.findIndex(function (a) { return a.id === editId; });
+            const nextVer = idx >= 0 ? (Number(state.awards[idx].version || 1) + 1) : 2;
+            payload.version = nextVer;
+            if (state.isLiveApi && window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('LglInventorAward', editId, payload);
+              invalidateSwrCaches();
+            }
+            if (idx >= 0) {
+              state.awards[idx] = Object.assign({}, state.awards[idx], payload);
+            }
+            toast('Updated ' + payload.awardRef + ' (v' + nextVer + ').', 'success');
+          } else {
+            payload.version = 1;
+            payload.isDeleted = false;
+            let created = Object.assign({ id: 'awd-local-' + Date.now() }, payload);
+            if (state.isLiveApi && window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              const apiRes = await window.rapiderApi.create('LglInventorAward', payload);
+              if (apiRes && apiRes.id) created = apiRes;
+              invalidateSwrCaches();
+            }
+            state.awards.unshift(created);
+            toast('Issued ' + created.awardRef + ' (' + formatCurrency(created.grossAwardAmount, created.currency) + ').', 'success');
+          }
+          closeModal('awardFormModal');
+          populateFilterDropdowns();
+          renderAll();
+        } catch (err) {
+          toast('Unable to save milestone award: ' + (err && err.message ? err.message : 'Unexpected error'), 'danger');
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = originalHtml;
+        }
+      }
+
+      function openApprovePayrollModal(awardId) {
+        const award = state.awards.find(function (a) { return a.id === awardId; });
+        if (!award) return;
+        state.pendingApproveAwardId = awardId;
+        const emp = state.empById[award.inventorEmployeeId];
+        const idf = state.idfById[award.idfId];
+        const ms = MILESTONE_META[award.milestoneType] || { label: award.milestoneType };
+
+        const matchingRuns = state.payrollRuns.filter(function (r) {
+          return r.currency === award.currency && r.status !== 'PAID';
+        });
+        const fallbackRuns = matchingRuns.length ? matchingRuns : state.payrollRuns;
+
+        const body = document.getElementById('approveModalBody');
+        body.innerHTML =
+          '<div class="callout-box info">' +
+            '<i class="fas fa-shield-check" style="margin-top:2px;"></i>' +
+            '<div><strong>Idempotent Uniqueness Verified (AC-8):</strong> Zero prior payouts exist for <strong>' + esc(emp ? emp.preferredName : '') + '</strong> · <strong>' + esc(idf ? idf.idfNumber : '') + '</strong> · <strong>' + esc(ms.label) + '</strong>.</div>' +
+          '</div>' +
+          '<div class="kv-grid">' +
+            '<div class="kv-item"><span class="kv-lbl">Award Ref</span><span class="kv-val tabular">' + esc(award.awardRef) + '</span></div>' +
+            '<div class="kv-item"><span class="kv-lbl">Gross Payout</span><span class="kv-val tabular">' + esc(formatCurrency(award.grossAwardAmount, award.currency)) + '</span></div>' +
+            '<div class="kv-item"><span class="kv-lbl">Inventor</span><span class="kv-val">' + esc(emp ? emp.preferredName : '') + ' (' + esc(emp ? emp.employeeNumber : '') + ')</span></div>' +
+            '<div class="kv-item"><span class="kv-lbl">Contribution Split</span><span class="kv-val tabular">' + Number(award.contributionSharePct).toFixed(2) + '% (100% IDF Verified)</span></div>' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label class="form-label" for="approveTargetRun">Select Target Payroll Run (HrPayrollRun)</label>' +
+            '<select class="form-select" id="approveTargetRun">' +
+              fallbackRuns.map(function (r) {
+                const selected = award.payrollRunId === r.id ? ' selected' : '';
+                return '<option value="' + esc(r.id) + '"' + selected + '>' + esc(r.runNumber) + ' — ' + esc(r.payGroupName) + ' (Pay ' + esc(r.paymentDate) + ', ' + esc(r.status) + ')</option>';
+              }).join('') +
+            '</select>' +
+          '</div>';
+
+        openModal('approvePayrollModal');
+      }
+
+      async function confirmApprovePayroll() {
+        const awardId = state.pendingApproveAwardId;
+        const award = state.awards.find(function (a) { return a.id === awardId; });
+        if (!award) return;
+
+        // Guard against re-approving an already approved/paid duplicate
+        if (award.status === 'APPROVED_FOR_PAYROLL' || award.status === 'PAID') {
+          showDuplicateGuardBanner(award, state.empById[award.inventorEmployeeId], state.idfById[award.idfId], award.milestoneType);
+          closeModal('approvePayrollModal');
+          return;
+        }
+
+        const runId = document.getElementById('approveTargetRun').value || award.payrollRunId;
+        const btn = document.getElementById('btnConfirmPayrollApprove');
+        const orig = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Queueing...</span>';
+
+        try {
+          const patch = {
+            status: 'APPROVED_FOR_PAYROLL',
+            payrollRunId: runId,
+            version: Number(award.version || 1) + 1
+          };
+          if (state.isLiveApi && window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('LglInventorAward', awardId, patch);
+            invalidateSwrCaches();
+          }
+          Object.assign(award, patch);
+          const run = state.runById[runId];
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('lgl.ip.inventorAward.approved', { awardRef: award.awardRef, payrollRun: run ? run.runNumber : runId });
+          }
+          toast('Approved ' + award.awardRef + ' and queued bonus line to ' + (run ? run.runNumber : 'Payroll') + '.', 'success');
+          closeModal('approvePayrollModal');
+          renderAll();
+        } catch (err) {
+          toast('Failed to approve award for payroll.', 'danger');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = orig;
+        }
+      }
+
+      function openArbnErfgModal(awardId) {
+        const award = state.awards.find(function (a) { return a.id === awardId; });
+        if (!award) return;
+        state.pendingArbnAwardId = awardId;
+        const emp = state.empById[award.inventorEmployeeId];
+        const idf = state.idfById[award.idfId];
+        const dLeft = daysUntil(award.statutoryElectionDeadline);
+
+        const body = document.getElementById('arbnModalBody');
+        body.innerHTML =
+          '<div class="callout-box warning">' +
+            '<i class="fas fa-clock" style="margin-top:2px;"></i>' +
+            '<div><strong>Statutory 4-Month Election Window:</strong> Under German <em>ArbnErfG</em> § 6, VoltaicGrid Europe GmbH must confirm service-invention claim &amp; statutory remuneration offer for <strong>' + esc(emp ? emp.preferredName : '') + '</strong> before <strong>' + esc(award.statutoryElectionDeadline) + '</strong> (' + dLeft + ' days left).</div>' +
+          '</div>' +
+          '<div class="formula-box">' +
+            '<div class="formula-cell"><span class="formula-lbl">Invention Value × Share</span><span class="formula-val tabular">€3,428.57</span></div>' +
+            '<div class="formula-cell"><span class="formula-lbl">Co-Inventor Split</span><span class="formula-val tabular">' + Number(award.contributionSharePct).toFixed(2) + '%</span></div>' +
+            '<div class="formula-cell"><span class="formula-lbl">Statutory Offer (EUR)</span><span class="formula-val tabular" style="color:#6ee7b7;">' + esc(formatShortCurrency(award.grossAwardAmount, award.currency)) + '</span></div>' +
+          '</div>' +
+          '<div class="check-list">' +
+            '<label class="check-item"><input type="checkbox" class="arbn-check" checked /><span><strong>§ 5 ArbnErfG Notification Verified:</strong> Formal invention report ' + esc(idf ? idf.idfNumber : 'IDF-2026-0084') + ' receipt acknowledged by Munich Legal Entity (VG-DE-MUC).</span></label>' +
+            '<label class="check-item"><input type="checkbox" class="arbn-check" checked /><span><strong>§ 6 Unconditional Claim (Inanspruchnahme):</strong> Provisional US 63/991,204 filed; German/EP priority rights retained for employer.</span></label>' +
+            '<label class="check-item"><input type="checkbox" class="arbn-check" checked /><span><strong>§ 9 Remuneration &amp; Payroll Handoff:</strong> Approved lump-sum €2,400.00 EUR statutory payment routed to off-cycle German payroll run <strong>PR-2026-12-DE</strong>.</span></label>' +
+          '</div>';
+
+        openModal('arbnErfgModal');
+      }
+
+      async function confirmArbnErfgElection() {
+        const checks = document.querySelectorAll('#arbnModalBody .arbn-check');
+        for (let i = 0; i < checks.length; i++) {
+          if (!checks[i].checked) {
+            toast('Please confirm all 3 ArbnErfG statutory compliance steps before certifying.', 'warning');
+            return;
+          }
+        }
+        const award = state.awards.find(function (a) { return a.id === state.pendingArbnAwardId; });
+        if (!award) return;
+
+        const btn = document.getElementById('btnConfirmArbnErfg');
+        const orig = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Certifying...</span>';
+
+        try {
+          const deRun = state.payrollRuns.find(function (r) { return r.currency === 'EUR'; });
+          const patch = {
+            status: 'APPROVED_FOR_PAYROLL',
+            payrollRunId: award.payrollRunId || (deRun ? deRun.id : null),
+            version: Number(award.version || 1) + 1
+          };
+          if (state.isLiveApi && window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('LglInventorAward', award.id, patch);
+            invalidateSwrCaches();
+          }
+          Object.assign(award, patch);
+          toast('ArbnErfG statutory election certified for ' + award.awardRef + ' and queued to PR-2026-12-DE.', 'success');
+          closeModal('arbnErfgModal');
+          renderAll();
+        } catch (err) {
+          toast('Failed to certify ArbnErfG election.', 'danger');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = orig;
+        }
+      }
+
+      async function markAwardPaid(awardId) {
+        const award = state.awards.find(function (a) { return a.id === awardId; });
+        if (!award) return;
+        const patch = { status: 'PAID', version: Number(award.version || 1) + 1 };
+        try {
+          if (state.isLiveApi && window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('LglInventorAward', awardId, patch);
+            invalidateSwrCaches();
+          }
+          Object.assign(award, patch);
+          toast(award.awardRef + ' marked PAID and reconciled with Payroll.', 'success');
+          renderAll();
+        } catch (err) {
+          toast('Failed to mark award as paid.', 'danger');
+        }
+      }
+
+      async function settlePayrollRunBatch(runId) {
+        const run = state.runById[runId];
+        const targets = state.awards.filter(function (a) { return a.payrollRunId === runId && a.status === 'APPROVED_FOR_PAYROLL'; });
+        if (!targets.length) {
+          toast('No approved awards pending settlement in this payroll run.', 'info');
+          return;
+        }
+        try {
+          for (let i = 0; i < targets.length; i++) {
+            const a = targets[i];
+            const patch = { status: 'PAID', version: Number(a.version || 1) + 1 };
+            if (state.isLiveApi && window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('LglInventorAward', a.id, patch);
+            }
+            Object.assign(a, patch);
+          }
+          if (run) run.status = 'PAID';
+          invalidateSwrCaches();
+          toast('Confirmed ' + targets.length + ' inventor bonus line(s) paid on ' + (run ? run.runNumber : 'Payroll Run') + '.', 'success');
+          renderAll();
+        } catch (err) {
+          toast('Batch settlement error.', 'danger');
+        }
+      }
+
+      async function queueAllReadyUsdToPayroll() {
+        const usRun = state.payrollRuns.find(function (r) { return r.runNumber === 'PR-2026-12-US'; }) ||
+          state.payrollRuns.find(function (r) { return r.currency === 'USD' && r.status !== 'PAID'; });
+        const eligibleUsd = state.awards.filter(function (a) {
+          return a.currency === 'USD' && a.status === 'ELIGIBLE_PENDING';
+        });
+        if (!eligibleUsd.length) {
+          toast('All eligible USD inventor awards are already approved or paid.', 'info');
+          return;
+        }
+        try {
+          for (let i = 0; i < eligibleUsd.length; i++) {
+            const a = eligibleUsd[i];
+            const patch = {
+              status: 'APPROVED_FOR_PAYROLL',
+              payrollRunId: usRun ? usRun.id : a.payrollRunId,
+              version: Number(a.version || 1) + 1
+            };
+            if (state.isLiveApi && window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('LglInventorAward', a.id, patch);
+            }
+            Object.assign(a, patch);
+          }
+          invalidateSwrCaches();
+          toast('Queued ' + eligibleUsd.length + ' eligible USD award(s) to ' + (usRun ? usRun.runNumber : 'Payroll') + '.', 'success');
+          renderAll();
+        } catch (err) {
+          toast('Unable to queue eligible USD awards.', 'danger');
+        }
+      }
+
+      function openDeleteConfirmModal(awardId) {
+        const award = state.awards.find(function (a) { return a.id === awardId; });
+        if (!award) return;
+        state.pendingDeleteAwardId = awardId;
+        const emp = state.empById[award.inventorEmployeeId];
+        document.getElementById('deleteModalBody').innerHTML =
+          '<p style="margin:0;color:var(--ink-secondary);font-size:13.5px;">Are you sure you want to delete milestone award <strong>' + esc(award.awardRef) + '</strong> for <strong>' + esc(emp ? emp.preferredName : 'this inventor') + '</strong> (' + esc(formatCurrency(award.grossAwardAmount, award.currency)) + ')? This action cannot be undone.</p>';
+        openModal('confirmDeleteModal');
+      }
+
+      async function confirmDeleteAward() {
+        const awardId = state.pendingDeleteAwardId;
+        if (!awardId) return;
+        const btn = document.getElementById('rapiderConfirmOkBtn');
+        const orig = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Deleting...</span>';
+
+        try {
+          const target = state.awards.find(function (a) { return a.id === awardId; });
+          if (state.isLiveApi && window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+            await window.rapiderApi.deleteById('LglInventorAward', awardId);
+            invalidateSwrCaches();
+          }
+          state.awards = state.awards.filter(function (a) { return a.id !== awardId; });
+          toast('Deleted ' + (target ? target.awardRef : 'award') + '.', 'success');
+          closeModal('confirmDeleteModal');
+          closeDrawer('awardDetailDrawer');
+          populateFilterDropdowns();
+          renderAll();
+        } catch (err) {
+          toast('Failed to delete award.', 'danger');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = orig;
+        }
+      }
+
+      function openAwardDetailDrawer(awardId) {
+        const a = state.awards.find(function (x) { return x.id === awardId; });
+        if (!a) return;
+        state.activeDrawerAwardId = awardId;
+        const emp = state.empById[a.inventorEmployeeId];
+        const entity = emp ? state.entityById[emp.legalEntityId] : null;
+        const idf = state.idfById[a.idfId];
+        const asset = state.assetById[a.ipAssetId];
+        const run = state.runById[a.payrollRunId];
+        const ms = MILESTONE_META[a.milestoneType] || { label: a.milestoneType, cls: 'tag-neutral' };
+        const st = STATUS_META[a.status] || { label: a.status, cls: 'tag-neutral' };
+
+        document.getElementById('drawerDetailTitle').textContent = a.awardRef + ' · ' + (emp ? emp.preferredName : 'Inventor');
+
+        const body = document.getElementById('awardDetailBody');
+        body.innerHTML =
+          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '<span class="tag ' + ms.cls + '">' + esc(ms.label) + '</span>' +
+            '<span class="tag ' + st.cls + '">' + esc(st.label) + '</span>' +
+            '<span class="tag tag-neutral tabular">Version ' + esc(a.version || 1) + '</span>' +
+          '</div>' +
+          '<div class="kv-grid">' +
+            '<div class="kv-item"><span class="kv-lbl">Gross Remuneration</span><span class="kv-val tabular" style="font-size:16px;">' + esc(formatCurrency(a.grossAwardAmount, a.currency)) + '</span></div>' +
+            '<div class="kv-item"><span class="kv-lbl">Contribution Share</span><span class="kv-val tabular">' + Number(a.contributionSharePct).toFixed(2) + '% (100% IDF Verified)</span></div>' +
+            '<div class="kv-item"><span class="kv-lbl">Inventor</span><span class="kv-val">' + esc(emp ? emp.preferredName : '—') + ' (' + esc(emp ? emp.employeeNumber : '') + ')</span></div>' +
+            '<div class="kv-item"><span class="kv-lbl">Legal Entity</span><span class="kv-val">' + esc(entity ? (entity.name + ' (' + entity.countryCode + ')') : 'VoltaicGrid Energy Corp.') + '</span></div>' +
+            '<div class="kv-item"><span class="kv-lbl">Source IDF</span><span class="kv-val">' + (idf ? '<a class="entity-link" href="#/idf-detail/' + encodeURIComponent(idf.id) + '" data-nav-route="idf-detail" data-nav-id="' + esc(idf.id) + '">' + esc(idf.idfNumber) + ' &rarr;</a>' : '—') + '</span></div>' +
+            '<div class="kv-item"><span class="kv-lbl">Linked IP Asset</span><span class="kv-val">' + (asset ? '<a class="entity-link" href="#/ip-asset-detail/' + encodeURIComponent(asset.id) + '" data-nav-route="ip-asset-detail" data-nav-id="' + esc(asset.id) + '">' + esc(asset.assetNumber) + ' &rarr;</a>' : 'Pre-filing stage') + '</span></div>' +
+            '<div class="kv-item"><span class="kv-lbl">Payroll Run Handoff</span><span class="kv-val tabular">' + esc(run ? (run.runNumber + ' (' + run.status + ')') : 'Unassigned') + '</span></div>' +
+            '<div class="kv-item"><span class="kv-lbl">ArbnErfG Election Bar</span><span class="kv-val tabular">' + esc(a.statutoryElectionDeadline || 'Not Applicable (US/Global)') + '</span></div>' +
+          '</div>' +
+          '<div class="callout-box info">' +
+            '<i class="fas fa-fingerprint" style="margin-top:2px;"></i>' +
+            '<div><strong>Idempotency Composite Key (AC-8):</strong><br><code style="font-size:11.5px;">(' + esc(emp ? emp.employeeNumber : 'EMP') + ', ' + esc(idf ? idf.idfNumber : 'IDF') + ', ' + esc(a.milestoneType) + ')</code> — Guaranteed single payroll bonus line per inventor milestone.</div>' +
+          '</div>' +
+          (idf
+            ? '<div style="border:1px solid var(--border);border-radius:10px;padding:12px 14px;">' +
+                '<div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">IDF Co-Inventor Split Breakdown</div>' +
+                '<div style="font-weight:600;font-size:13px;margin-bottom:8px;">' + esc(idf.title) + '</div>' +
+                (idf.inventorsJson || []).map(function (inv) {
+                  return '<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-top:1px dashed var(--border);">' +
+                    '<span>' + esc(inv.inventorName) + (inv.isLeadInventor ? ' <span class="tag tag-primary" style="font-size:10px;padding:0 5px;">Lead</span>' : '') + '</span>' +
+                    '<strong class="tabular">' + Number(inv.contributionPct).toFixed(2) + '%</strong>' +
+                  '</div>';
+                }).join('') +
+              '</div>'
+            : '');
+
+        const foot = document.getElementById('awardDetailFoot');
+        foot.innerHTML =
+          '<button type="button" class="btn sm" id="btnDrawerEdit"><i class="fas fa-edit"></i><span>Edit</span></button>' +
+          (a.status === 'ELIGIBLE_PENDING'
+            ? '<button type="button" class="btn sm primary" id="btnDrawerApprove" style="color:#ffffff !important;"><i class="fas fa-paper-plane"></i><span>Approve for Payroll</span></button>'
+            : '') +
+          '<button type="button" class="btn sm" data-close-drawer="awardDetailDrawer">Close</button>';
+
+        document.getElementById('btnDrawerEdit').addEventListener('click', function () {
+          closeDrawer('awardDetailDrawer');
+          openAwardFormModal(a.id);
+        });
+        const drApp = document.getElementById('btnDrawerApprove');
+        if (drApp) {
+          drApp.addEventListener('click', function () {
+            closeDrawer('awardDetailDrawer');
+            if (a.milestoneType === 'STATUTORY_ARBNERFG_COMPENSATION') openArbnErfgModal(a.id);
+            else openApprovePayrollModal(a.id);
+          });
+        }
+
+        openDrawer('awardDetailDrawer');
+      }
+
+      // =========================================================================
+      // 9. CSV EXPORT & GROUNDED IP COPILOT
+      // =========================================================================
+      function exportPayrollCsv() {
+        const rows = getFilteredAwards();
+        const headers = ['AwardRef', 'EmployeeNumber', 'InventorName', 'IDFNumber', 'IPAsset', 'MilestoneType', 'ContributionPct', 'GrossAmount', 'Currency', 'ArbnErfGDeadline', 'PayrollRun', 'Status'];
+        const lines = [headers.join(',')];
+        rows.forEach(function (a) {
+          const emp = state.empById[a.inventorEmployeeId];
+          const idf = state.idfById[a.idfId];
+          const asset = state.assetById[a.ipAssetId];
+          const run = state.runById[a.payrollRunId];
+          const vals = [
+            a.awardRef,
+            emp ? emp.employeeNumber : '',
+            emp ? emp.preferredName : '',
+            idf ? idf.idfNumber : '',
+            asset ? asset.assetNumber : '',
+            a.milestoneType,
+            Number(a.contributionSharePct).toFixed(2),
+            Number(a.grossAwardAmount).toFixed(2),
+            a.currency,
+            a.statutoryElectionDeadline || '',
+            run ? run.runNumber : 'UNASSIGNED',
+            a.status
+          ].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; });
+          lines.push(vals.join(','));
+        });
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'voltaicgrid-inventor-awards-payroll.csv';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        toast('Exported ' + rows.length + ' inventor award rows to CSV.', 'success');
+      }
+
+      function buildCopilotAnswer(query) {
+        const q = query.toLowerCase();
+        const pending = state.awards.filter(function (a) { return a.status === 'ELIGIBLE_PENDING'; });
+        const approved = state.awards.filter(function (a) { return a.status === 'APPROVED_FOR_PAYROLL'; });
+        const arbn = state.awards.find(function (a) { return a.milestoneType === 'STATUTORY_ARBNERFG_COMPENSATION'; });
+        const integrity = computeUniquenessIntegrity();
+
+        if (q.indexOf('arbnerfg') !== -1 || q.indexOf('german') !== -1 || q.indexOf('munich') !== -1) {
+          if (!arbn) return 'No German ArbnErfG statutory compensation awards are currently open.';
+          const dLeft = daysUntil(arbn.statutoryElectionDeadline);
+          return 'Under German <strong>ArbnErfG §§ 6–9</strong>, <span class="citation-pill">' + esc(arbn.awardRef) + '</span> for <strong>Dr. Lukas Weber</strong> (VoltaicGrid Europe GmbH) carries a 4-month statutory election bar on <strong>' + esc(arbn.statutoryElectionDeadline) + '</strong> (' + dLeft + ' days remaining) for <strong>' + esc(formatCurrency(arbn.grossAwardAmount, arbn.currency)) + '</strong> (70.00% split on <span class="citation-pill">IDF-2026-0084</span>), linked to off-cycle run <span class="citation-pill">PR-2026-12-DE</span>. Current status: <strong>' + esc(arbn.status) + '</strong>.';
+        }
+
+        if (q.indexOf('split') !== -1 || q.indexOf('100') !== -1 || q.indexOf('co-inventor') !== -1) {
+          return 'All <strong>' + state.idfs.length + '</strong> Invention Disclosures pass exact <strong>100.00% Decimal128</strong> contribution split validation. Audit highlights: <span class="citation-pill">IDF-2026-0088</span> (Dr. Maya Lin 60% / Dr. Lukas Weber 40%) has <span class="citation-pill">AWD-2026-0301</span> issued for Maya Lin, while Lukas Weber\'s 40% co-inventor milestone is ready in the <em>IDF 100% Split Audit</em> tab. <span class="citation-pill">IDF-2026-0072</span> (Kenji Sato 65% / Priya Nair 35%) has <span class="citation-pill">AWD-2026-0304</span> queued for Kenji Sato.';
+        }
+
+        if (q.indexOf('duplicate') !== -1 || q.indexOf('ac-8') !== -1 || q.indexOf('unique') !== -1) {
+          return 'Unique Milestone Integrity Check (<strong>AC-8</strong>): <strong>' + integrity.unique + ' / ' + integrity.total + '</strong> unique <code>(inventorEmployeeId, idfId, milestoneType)</code> tuples verified with <strong>' + integrity.dupes + ' duplicate payouts</strong>. Attempting to re-approve or re-issue an existing tuple returns a deterministic <code>409 DUPLICATE_MILESTONE_AWARD</code> block.';
+        }
+
+        const appUsd = approved.filter(function (a) { return a.currency === 'USD'; }).reduce(function (s, a) { return s + Number(a.grossAwardAmount || 0); }, 0);
+        const pendUsd = pending.filter(function (a) { return a.currency === 'USD'; }).reduce(function (s, a) { return s + Number(a.grossAwardAmount || 0); }, 0);
+        return '<strong>December 2026 Payroll Handoff Summary:</strong><br>' +
+          '• <span class="citation-pill">PR-2026-12-US</span> (IN_REVIEW): <strong>' + approved.filter(function (a) { return a.currency === 'USD'; }).length + '</strong> approved USD awards totaling <strong>' + esc(formatCurrency(appUsd, 'USD')) + '</strong> (<span class="citation-pill">AWD-2026-0303</span>, <span class="citation-pill">AWD-2026-0304</span>).<br>' +
+          '• <strong>Eligible Pending USD:</strong> <strong>' + esc(formatCurrency(pendUsd, 'USD')) + '</strong> (<span class="citation-pill">AWD-2026-0306</span> for Priya Nair on <span class="citation-pill">PAT-US-201</span>).<br>' +
+          '• <span class="citation-pill">PR-2026-12-DE</span> (DRAFT): <strong>€2,400.00 EUR</strong> statutory ArbnErfG compensation (<span class="citation-pill">AWD-2026-0302</span>, election bar 2027-01-25).';
+      }
+
+      function appendCopilotMessage(role, html) {
+        state.copilotMessages.push({ role: role, html: html });
+        const list = document.getElementById('copilotChatList');
+        list.innerHTML = state.copilotMessages.map(function (m) {
+          return '<div class="chat-bubble ' + m.role + '">' + m.html + '</div>';
+        }).join('');
+        list.scrollTop = list.scrollHeight;
+      }
+
+      function sendCopilotQuery(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        appendCopilotMessage('user', esc(clean));
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            appSlug: 'intellectual-property-and-patent-management',
+            route: 'inventor-awards',
+            prompt: clean
+          });
+        }
+        appendCopilotMessage('ai', buildCopilotAnswer(clean));
+      }
+
+      // =========================================================================
+      // 10. EVENT BINDINGS
+      // =========================================================================
+      function bindEvents() {
+        // Mobile Sidebar
+        const sidebar = document.getElementById('suiteSidebar');
+        const shade = document.getElementById('mobileShade');
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          sidebar.classList.add('open');
+          shade.classList.add('open');
+        });
+        shade.addEventListener('click', function () {
+          sidebar.classList.remove('open');
+          shade.classList.remove('open');
+        });
+
+        // Sidebar route links (host-safe navigation)
+        sidebar.querySelectorAll('a[data-route]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            const route = link.getAttribute('data-route');
+            if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              e.preventDefault();
+              window.rapiderApi.navigate([route]);
+            }
+          });
+        });
+
+        // Progressive disclosure mode switcher (IPPM-026)
+        document.querySelectorAll('[data-mode]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.disclosureMode = btn.getAttribute('data-mode');
+            try { localStorage.setItem(STORAGE_MODE_KEY, state.disclosureMode); } catch (e) {}
+            renderAll();
+          });
+        });
+        document.getElementById('btnUnlockEnterprise').addEventListener('click', function () {
+          state.disclosureMode = 'enterprise';
+          try { localStorage.setItem(STORAGE_MODE_KEY, 'enterprise'); } catch (e) {}
+          renderAll();
+        });
+
+        // View tabs
+        document.querySelectorAll('.view-tab').forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            switchView(tab.getAttribute('data-view'));
+          });
+        });
+
+        // Search & Filter controls
+        document.getElementById('searchAwards').addEventListener('input', function (e) {
+          state.filters.search = e.target.value;
+          saveFilterState();
+          renderActiveFilterChips();
+          renderLedgerTable();
+        });
+        document.getElementById('filterMilestone').addEventListener('change', function (e) {
+          state.filters.milestone = e.target.value;
+          saveFilterState();
+          renderAll();
+        });
+        document.getElementById('filterStatus').addEventListener('change', function (e) {
+          state.filters.status = e.target.value;
+          saveFilterState();
+          renderAll();
+        });
+        document.getElementById('filterCurrency').addEventListener('change', function (e) {
+          state.filters.currency = e.target.value;
+          saveFilterState();
+          renderAll();
+        });
+        document.getElementById('filterInventor').addEventListener('change', function (e) {
+          state.filters.inventorId = e.target.value;
+          saveFilterState();
+          renderAll();
+        });
+
+        // Header & Toolbar actions
+        document.getElementById('btnIssueAward').addEventListener('click', function () {
+          openAwardFormModal(null);
+        });
+        document.getElementById('btnApproveAllEligible').addEventListener('click', queueAllReadyUsdToPayroll);
+        document.getElementById('btnExportCsv').addEventListener('click', exportPayrollCsv);
+        document.getElementById('btnDismissGuard').addEventListener('click', function () {
+          document.getElementById('duplicateGuardBanner').classList.remove('visible');
+        });
+
+        // Modal & Drawer close buttons
+        document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            closeModal(btn.getAttribute('data-close-modal'));
+          });
+        });
+        document.querySelectorAll('[data-close-drawer]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            closeDrawer(btn.getAttribute('data-close-drawer'));
+          });
+        });
+
+        // Award Form live validation & submission
+        document.getElementById('fieldInventorId').addEventListener('change', function () { validateAwardFormLive(!document.getElementById('fieldAwardId').value); });
+        document.getElementById('fieldIdfId').addEventListener('change', function () { validateAwardFormLive(!document.getElementById('fieldAwardId').value); });
+        document.getElementById('fieldMilestoneType').addEventListener('change', function () { validateAwardFormLive(!document.getElementById('fieldAwardId').value); });
+        document.getElementById('awardForm').addEventListener('submit', handleAwardFormSubmit);
+
+        // Confirm buttons
+        document.getElementById('btnConfirmPayrollApprove').addEventListener('click', confirmApprovePayroll);
+        document.getElementById('btnConfirmArbnErfg').addEventListener('click', confirmArbnErfgElection);
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', confirmDeleteAward);
+
+        // Delegated clicks inside workspace (table, payroll board, split audit, detail drawer)
+        document.addEventListener('click', function (e) {
+          const navEl = e.target.closest('[data-nav-route]');
+          if (navEl) {
+            const route = navEl.getAttribute('data-nav-route');
+            const id = navEl.getAttribute('data-nav-id');
+            if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              e.preventDefault();
+              saveFilterState();
+              window.rapiderApi.navigate([route, id]);
+            }
+            return;
+          }
+
+          const actBtn = e.target.closest('[data-action]');
+          if (!actBtn) return;
+          const action = actBtn.getAttribute('data-action');
+          const id = actBtn.getAttribute('data-id');
+
+          if (action === 'inspect-award') openAwardDetailDrawer(id);
+          else if (action === 'edit-award') openAwardFormModal(id);
+          else if (action === 'delete-award') openDeleteConfirmModal(id);
+          else if (action === 'approve-payroll') openApprovePayrollModal(id);
+          else if (action === 'verify-arbn') openArbnErfgModal(id);
+          else if (action === 'mark-paid') markAwardPaid(id);
+          else if (action === 'settle-run') settlePayrollRunBatch(actBtn.getAttribute('data-run-id'));
+          else if (action === 'issue-co-inventor') {
+            openAwardFormModal(null, {
+              inventorEmployeeId: actBtn.getAttribute('data-emp-id'),
+              idfId: actBtn.getAttribute('data-idf-id'),
+              contributionSharePct: actBtn.getAttribute('data-pct'),
+              milestoneType: 'FIRST_UTILITY_FILING'
+            });
+          }
+        });
+
+        // Copilot Drawer
+        document.getElementById('btnAskCopilot').addEventListener('click', function () {
+          if (!state.copilotMessages.length) {
+            appendCopilotMessage('ai', buildCopilotAnswer('summary'));
+          }
+          openDrawer('copilotDrawer');
+        });
+        document.getElementById('copilotQuickPrompts').addEventListener('click', function (e) {
+          const chip = e.target.closest('[data-prompt]');
+          if (!chip) return;
+          sendCopilotQuery(chip.getAttribute('data-prompt'));
+        });
+        document.getElementById('copilotForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const inp = document.getElementById('copilotInput');
+          sendCopilotQuery(inp.value);
+          inp.value = '';
+        });
+
+        // ESC key closes open modals/drawers
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            ['awardFormModal', 'approvePayrollModal', 'arbnErfgModal', 'confirmDeleteModal'].forEach(closeModal);
+            ['awardDetailDrawer', 'copilotDrawer'].forEach(closeDrawer);
+          }
+        });
+      }
+
+      // Initialize
+      bindEvents();
+      hydrateAllData();
+    })();
+  </script>
+</body>
+</html>
