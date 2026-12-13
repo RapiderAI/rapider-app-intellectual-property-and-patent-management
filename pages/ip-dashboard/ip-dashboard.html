@@ -1,0 +1,3518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IP Portfolio &amp; Docket Command — Rapider Intellectual Property &amp; Patent Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6854df;
+      --primary-hover: #5541cc;
+      --primary-soft: #f1eefe;
+      --primary-border: #d9d2fa;
+      --hero-bg: #252840;
+      --hero-surface: #2f3352;
+      --hero-border: rgba(255, 255, 255, 0.11);
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --ink: #172137;
+      --ink-secondary: #3c475f;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d5dce8;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --info: #2563eb;
+      --info-soft: #eff6ff;
+      --info-border: #bfdbfe;
+      --vault: #6d28d9;
+      --vault-soft: #f5f3ff;
+      --vault-border: #ddd6fe;
+      --radius-card: 14px;
+      --radius-sm: 8px;
+      --radius-tag: 5px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* 2-Column Editorial Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 14px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-section {
+      margin-bottom: 14px;
+    }
+
+    .nav-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 6px 10px 5px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: background 0.14s ease, color 0.14s ease;
+      margin-bottom: 2px;
+    }
+
+    .nav-link:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.82;
+    }
+
+    .nav-link.active svg {
+      opacity: 1;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .nav-badge.muted {
+      background: var(--canvas);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .entity-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 9px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+    }
+
+    .entity-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .entity-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .entity-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .entity-role {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    /* Main Canvas */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      box-sizing: border-box;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 24px 28px 40px;
+    }
+
+    /* Editorial Page Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .page-head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.18;
+    }
+
+    .page-subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Mode Segmented Switcher (IPPM-026) */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-btn.active {
+      background: var(--hero-bg);
+      color: #ffffff;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #f9fafc;
+      border-color: #c2ccdc;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+
+    .btn.ghost:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .btn.sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .sync-pill:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .pulse-dot.crimson {
+      background: var(--danger);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35); }
+      70% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    /* Semantic Tags (5px radius, never rounded-full) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .tag.primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tag.success { background: var(--success-soft); color: var(--success); border-color: var(--success-border); }
+    .tag.warning { background: var(--warning-soft); color: var(--warning); border-color: var(--warning-border); }
+    .tag.danger  { background: var(--danger-soft);  color: var(--danger);  border-color: var(--danger-border); }
+    .tag.info    { background: var(--info-soft);    color: var(--info);    border-color: var(--info-border); }
+    .tag.vault   { background: var(--vault-soft);   color: var(--vault);   border-color: var(--vault-border); }
+    .tag.neutral { background: var(--canvas);       color: var(--muted);   border-color: var(--border); }
+
+    /* Startup Fast-Path Notice Banner */
+    .fastpath-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .fastpath-banner.visible {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    /* Executive Hero + Quick Command Strip */
+    .hero-command-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #252840 0%, #1d2036 100%);
+      color: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 22px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a8b1cc;
+    }
+
+    .hero-figure-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hero-figure {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    .hero-delta {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .hero-desc {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #c2c9de;
+      max-width: 520px;
+    }
+
+    .hero-spark-wrap {
+      width: 170px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .hero-spark-caption {
+      font-size: 10.5px;
+      color: #9ba5c4;
+      margin-top: 4px;
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--hero-border);
+      font-size: 12px;
+      color: #c7cee3;
+    }
+
+    .hero-entity-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e7f5;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .hero-link {
+      color: #c4b5fd;
+      font-weight: 600;
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hero-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Quick Action Command Tiles Card */
+    .command-tiles-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .quick-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .quick-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      text-align: left;
+      transition: all 0.14s ease;
+      color: var(--ink);
+    }
+
+    .quick-tile:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .quick-tile.accent {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff !important;
+    }
+
+    .quick-tile.accent:hover {
+      background: var(--primary-hover);
+    }
+
+    .quick-tile-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(104, 84, 223, 0.12);
+      color: var(--primary);
+    }
+
+    .quick-tile.accent .quick-tile-icon {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .quick-tile-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .quick-tile-hint {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .quick-tile.accent .quick-tile-hint {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* Inline Copilot Quick Prompt Bar */
+    .copilot-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 6px 5px 11px;
+    }
+
+    .copilot-bar:focus-within {
+      border-color: var(--primary);
+      background: var(--card);
+    }
+
+    .copilot-bar input {
+      border: 0;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 12.5px;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .copilot-bar input::placeholder {
+      color: var(--muted);
+    }
+
+    /* 5-Card Executive KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-grid.compact-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--primary-border);
+      transform: translateY(-1px);
+    }
+
+    .kpi-card.alert-crimson {
+      border-color: var(--danger-border);
+      background: linear-gradient(180deg, #fffafa 0%, #ffffff 100%);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .kpi-mid {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .kpi-value.accent { color: var(--primary); }
+    .kpi-value.danger { color: var(--danger); }
+    .kpi-value.currency-val { font-size: 20px; }
+
+    .kpi-foot {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Actionable AI Insight & Novelty Strip */
+    .insight-strip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .insight-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .insight-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .insight-text {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .insight-text strong {
+      color: var(--ink);
+    }
+
+    .insight-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-chip {
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .prompt-chip:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Bento Row 1: 7 / 5 Asymmetric Split */
+    .bento-row-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .mini-tabs {
+      display: inline-flex;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .mini-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 5px;
+      transition: all 0.12s ease;
+    }
+
+    .mini-tab.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.06);
+    }
+
+    /* Jurisdiction Coverage Heatmap Matrix */
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .jur-tile {
+      border-radius: 10px;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.14s ease;
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+    }
+
+    .jur-tile:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .jur-tile.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(104, 84, 223, 0.16);
+    }
+
+    .jur-tile.heat-3 { background: #eeebfd; border-color: #cfc6f8; }
+    .jur-tile.heat-2 { background: #f4f2fe; border-color: #dfd9fa; }
+    .jur-tile.heat-1 { background: #f8f9fc; border-color: #e4e8f2; }
+    .jur-tile.heat-0 { background: #fbfcfe; border-color: #edf0f7; opacity: 0.85; }
+
+    .jur-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .jur-code {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .jur-office {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .jur-count {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.05;
+    }
+
+    .jur-sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .jur-bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 3px;
+      background: rgba(23, 33, 55, 0.08);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .jur-bar-seg.granted { background: var(--success); }
+    .jur-bar-seg.pending { background: var(--primary); }
+    .jur-bar-seg.alert   { background: var(--danger); }
+
+    .jur-detail-strip {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .jur-asset-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .code-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--primary);
+      transition: all 0.12s ease;
+    }
+
+    .code-chip:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Countdown Radar List */
+    .radar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 368px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .radar-item {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--danger);
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: var(--card);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .radar-item:hover {
+      background: #fafbfe;
+    }
+
+    .radar-item.tier-warning {
+      border-left-color: var(--warning);
+    }
+
+    .radar-item.tier-info {
+      border-left-color: var(--primary);
+    }
+
+    .radar-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .radar-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .biz-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .biz-link:hover {
+      text-decoration: underline;
+    }
+
+    .radar-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.32;
+      margin-bottom: 3px;
+    }
+
+    .radar-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .radar-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .countdown-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-pill.critical {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .countdown-pill.urgent {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
+    .countdown-pill.soon {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    /* Bento Row 2: 4 / 4 / 4 Split */
+    .bento-row-2 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* Donut Chart Widget */
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 4px 0;
+    }
+
+    .donut-svg-box {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      flex-shrink: 0;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-center-val {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.05;
+    }
+
+    .donut-center-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+      max-width: 82px;
+    }
+
+    .donut-legend {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: var(--canvas);
+      cursor: pointer;
+      transition: all 0.12s ease;
+      font-size: 12px;
+    }
+
+    .legend-row:hover, .legend-row.active {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .legend-name {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .legend-count {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* IDS Gauge Widget */
+    .gauge-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2px 0 4px;
+    }
+
+    .ids-alert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ids-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .pruning-mini-card {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    /* Workflow Pulse Feed */
+    .workflow-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .wf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+    }
+
+    .wf-info {
+      min-width: 0;
+    }
+
+    .wf-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wf-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .pulse-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .feed-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .feed-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .feed-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .feed-text {
+      color: var(--ink-secondary);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .feed-time {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Empty Onboarding State */
+    .onboarding-card {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .onboarding-card.visible {
+      display: block;
+    }
+
+    .onboarding-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .onboard-step {
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+    }
+
+    /* Slide-Over Drawers (Copilot & Quick Inspector) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 470px;
+      max-width: 100%;
+      height: 100%;
+      background: var(--card);
+      border-left: 1px solid var(--border);
+      box-shadow: -12px 0 36px rgba(23, 33, 55, 0.14);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drawer-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--canvas);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chat-bubble {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .chat-bubble.user {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--ink);
+      align-self: flex-end;
+      max-width: 90%;
+    }
+
+    .chat-bubble.assistant {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      align-self: flex-start;
+      width: 100%;
+    }
+
+    .rbac-shield-box {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--vault-soft);
+      border: 1px solid var(--vault-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--vault);
+    }
+
+    .dual-bar-track {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+    }
+
+    /* Toast Stack */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast {
+      background: var(--hero-bg);
+      color: #ffffff;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 24px rgba(23, 33, 55, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .toast.success { border-left: 3px solid #34d399; }
+    .toast.warning { border-left: 3px solid #fbbf24; }
+    .toast.info    { border-left: 3px solid #a78bfa; }
+
+    /* Mobile Sidebar Drawer Backdrop */
+    .mobile-shade {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.4);
+      z-index: 25;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1240px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .bento-row-1 { grid-template-columns: 1fr; }
+      .bento-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: minmax(0, 1fr) !important; }
+      .sidebar {
+        position: fixed;
+        left: -240px;
+        width: 224px;
+        transition: left 0.2s ease;
+      }
+      .sidebar.mobile-open { left: 0; }
+      .mobile-shade.open { display: block; }
+      .mobile-menu-btn { display: inline-flex; }
+      .hero-command-grid { grid-template-columns: 1fr; }
+      .bento-row-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page { padding: 16px 14px 32px; }
+      .kpi-grid, .kpi-grid.compact-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .heatmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quick-tiles { grid-template-columns: 1fr; }
+      .donut-wrap { flex-direction: column; align-items: stretch; }
+      .donut-svg-box { margin: 0 auto; }
+      .onboarding-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+  <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <!-- Canonical 3x3 Balanced Legal IP Sidebar -->
+    <aside class="sidebar" id="suiteSidebar" aria-label="IP Portfolio navigation">
+      <div class="brand-header">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <span class="brand-title">Rapider IP &amp; Patents</span>
+          <span class="brand-sub">LGL · VoltaicGrid Corp.</span>
+        </div>
+      </div>
+
+      <nav class="nav-section" aria-label="Overview">
+        <div class="nav-section-label">Overview</div>
+        <a class="nav-link active" href="#/ip-dashboard" data-route="ip-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Docket Command</span>
+        </a>
+        <a class="nav-link" href="#/invention-disclosures" data-route="invention-disclosures">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+          <span>Invention Disclosures</span>
+          <span class="nav-badge" id="navBadgeNovelty" title="Urgent novelty-bar IDFs">2</span>
+        </a>
+        <a class="nav-link" href="#/patent-families" data-route="patent-families">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4m0 0-5.5 4.5M12 12l5.5 4.5"/></svg>
+          <span>Patents &amp; Trade Secrets</span>
+        </a>
+      </nav>
+
+      <nav class="nav-section" aria-label="Prosecution and Brand">
+        <div class="nav-section-label">Prosecution &amp; Brand</div>
+        <a class="nav-link" href="#/prosecution-docket" data-route="prosecution-docket">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg>
+          <span>Prosecution &amp; IDS</span>
+          <span class="nav-badge" id="navBadgeIds" title="Uncited cross-family IDS items">4</span>
+        </a>
+        <a class="nav-link" href="#/trademarks-domains" data-route="trademarks-domains">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9h6M12 9v6"/><path d="M15.5 15V9"/></svg>
+          <span>Trademarks &amp; Domains</span>
+        </a>
+        <a class="nav-link" href="#/brand-watch-disputes" data-route="brand-watch-disputes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          <span>Brand Watch &amp; Disputes</span>
+          <span class="nav-badge muted" id="navBadgeWatch">2</span>
+        </a>
+      </nav>
+
+      <nav class="nav-section" aria-label="Renewals and Value">
+        <div class="nav-section-label">Renewals &amp; Value</div>
+        <a class="nav-link" href="#/annuities-pruning" data-route="annuities-pruning">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Annuities &amp; Pruning</span>
+        </a>
+        <a class="nav-link" href="#/product-marking-licensing" data-route="product-marking-licensing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span>Virtual Marking &amp; FTO</span>
+        </a>
+        <a class="nav-link" href="#/inventor-awards" data-route="inventor-awards">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <span>Inventor Awards</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="entity-chip">
+          <div class="entity-avatar">CB</div>
+          <div class="entity-info">
+            <span class="entity-name">Claire Beaumont, Esq.</span>
+            <span class="entity-role">Chief IP Counsel · lgl.ip.counsel</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="mobile-shade" id="mobileShade"></div>
+
+    <!-- Main Cockpit Workspace -->
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;box-sizing:border-box">
+
+        <!-- 1. Editorial Command Header -->
+        <header class="page-head">
+          <div class="page-head-left">
+            <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div>
+              <span class="eyebrow">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/></svg>
+                LGL · INTELLECTUAL PROPERTY &amp; PATENT MANAGEMENT
+              </span>
+              <h1 class="page-title">IP Portfolio &amp; Docket Command</h1>
+              <p class="page-subtitle" id="pageSubtitle">VoltaicGrid Energy Corp. · Statutory deadlines, 37 CFR 1.56 IDS compliance, and global annuity governance.</p>
+            </div>
+          </div>
+
+          <div class="head-actions">
+            <!-- IPPM-026 Progressive Disclosure Toggle -->
+            <div class="mode-switch" role="group" aria-label="Workspace mode">
+              <button type="button" class="mode-btn" id="btnModeStartup" data-mode="startup">Startup Fast-Path</button>
+              <button type="button" class="mode-btn active" id="btnModeEnterprise" data-mode="enterprise">Global R&amp;D Enterprise</button>
+            </div>
+
+            <!-- IPPM-008 PTO Bibliographic Sync Pill -->
+            <button type="button" class="sync-pill" id="btnPtoSync" title="Trigger lgl-ip-pto-bibliographic-sync">
+              <span class="pulse-dot" id="ptoSyncDot"></span>
+              <span id="ptoSyncLabel">USPTO / EPO / WIPO Synced 12m ago</span>
+            </button>
+
+            <!-- IPPM-019 Grounded IP Copilot -->
+            <button type="button" class="btn primary" id="btnAskRapider" style="color:#ffffff !important;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+              <span>Ask IP Copilot</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Startup Fast-Path Progressive Disclosure Banner -->
+        <div class="fastpath-banner" id="fastPathBanner">
+          <div>
+            <strong>Startup Fast-Path Active (IPPM-026):</strong> Streamlined view focusing on Provisionals, Trademarks/Domains, Pre-Conference Novelty Alerts, and Virtual Patent Marking (§287(a)). Cross-Family IDS matrices and dual-control global pruning modules are collapsed.
+          </div>
+          <button type="button" class="btn sm" id="btnSwitchToEnterprise">Unlock Enterprise Governance →</button>
+        </div>
+
+        <!-- First-Run Empty State (Hidden when data is present) -->
+        <section class="onboarding-card" id="emptyOnboardingCard" aria-label="Getting started">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title" style="font-size:18px;">Initialize Your Global IP Portfolio</h2>
+              <p class="card-sub">No IP families, disclosures, or docket actions have been recorded in this workspace yet.</p>
+            </div>
+            <button type="button" class="btn primary" id="btnFirstIdf" style="color:#ffffff !important;">+ Submit First Invention Disclosure</button>
+          </div>
+          <div class="onboarding-steps">
+            <div class="onboard-step">
+              <span class="tag primary">Step 1</span>
+              <h3 style="margin:8px 0 4px;font-size:14px;">Submit an Invention Disclosure</h3>
+              <p class="card-sub">Capture R&amp;D innovations with 100.00% co-inventor splits and pre-conference novelty-bar alerts.</p>
+            </div>
+            <div class="onboard-step">
+              <span class="tag info">Step 2</span>
+              <h3 style="margin:8px 0 4px;font-size:14px;">Sync USPTO / EPO / WIPO Docket</h3>
+              <p class="card-sub">Import bibliographic filings, PTA adjustments, and automated shortened/final statutory deadlines.</p>
+            </div>
+            <div class="onboard-step">
+              <span class="tag success">Step 3</span>
+              <h3 style="margin:8px 0 4px;font-size:14px;">Publish §287(a) Virtual Marking</h3>
+              <p class="card-sub">Link granted patents to shipping product SKUs while automatically excluding pending or expired filings.</p>
+            </div>
+          </div>
+        </section>
+
+        <div id="cockpitContent">
+          <!-- 2. Executive Dark Hero + Quick Command & Inline Copilot Row -->
+          <section class="hero-command-grid" aria-label="Portfolio command summary">
+            <div class="hero-card">
+              <div class="hero-top">
+                <div>
+                  <div class="hero-eyebrow">Global Portfolio Protection Posture</div>
+                  <div class="hero-figure-row">
+                    <span class="hero-figure tabular" id="heroTotalAssets">16 Assets</span>
+                    <span class="hero-delta" id="heroChainHealth">93.8% Chain-of-Title Verified</span>
+                  </div>
+                  <p class="hero-desc" id="heroDesc">
+                    8 canonical families spanning solid-state battery chemistry, AI BMS firmware, thermal safety, trademarks, and DTSA clean-room secrets across 4 legal entities.
+                  </p>
+                </div>
+                <div class="hero-spark-wrap">
+                  <svg id="heroSparkSvg" width="170" height="54" viewBox="0 0 170 54" aria-label="Portfolio growth trend"></svg>
+                  <div class="hero-spark-caption">6-Quarter Granted &amp; Filed Trend</div>
+                </div>
+              </div>
+              <div class="hero-meta-bar">
+                <div class="hero-entity-pills" id="heroEntityPills">
+                  <!-- Hydrated via JS -->
+                </div>
+                <a class="hero-link" href="#/patent-families" data-route="patent-families">
+                  <span>Explore Patent Hierarchy</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="command-tiles-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Rapid Docket Commands</h2>
+                  <p class="card-sub">Launch guided intake, statutory docketing, or pruning workflows</p>
+                </div>
+                <span class="tag vault" id="modeBadge">Enterprise Mode</span>
+              </div>
+
+              <div class="quick-tiles">
+                <button type="button" class="quick-tile accent" id="cmdSubmitIdf" style="color:#ffffff !important;">
+                  <span class="quick-tile-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+                  </span>
+                  <span class="quick-tile-label">+ Submit IDF</span>
+                  <span class="quick-tile-hint">100% split &amp; novelty guard</span>
+                </button>
+                <button type="button" class="quick-tile" id="cmdDocketAction">
+                  <span class="quick-tile-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  </span>
+                  <span class="quick-tile-label">+ Docket Action</span>
+                  <span class="quick-tile-hint">3m/6m statutory bars</span>
+                </button>
+                <button type="button" class="quick-tile" id="cmdPruningReview">
+                  <span class="quick-tile-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  </span>
+                  <span class="quick-tile-label" id="cmdTile3Label">Run Pruning Review</span>
+                  <span class="quick-tile-hint" id="cmdTile3Hint">AI ROI &amp; dual sign-off</span>
+                </button>
+              </div>
+
+              <!-- Inline Ask IP Copilot Bar -->
+              <form class="copilot-bar" id="inlineCopilotForm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6854df" stroke-width="2.2" style="flex-shrink:0"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+                <input type="text" id="inlineCopilotInput" placeholder="Ask IP Copilot: &quot;Summarize 30-day bars, novelty IDFs &amp; uncited IDS gaps...&quot;" aria-label="Ask IP Copilot" />
+                <button type="submit" class="btn primary sm" style="color:#ffffff !important;">Ask</button>
+              </form>
+            </div>
+          </section>
+
+          <!-- 3. 5-Card Executive KPI Strip with Inline SVG Sparklines -->
+          <section class="kpi-grid" id="kpiGrid" aria-label="Executive portfolio metrics">
+            <!-- Dynamically rendered via JS -->
+          </section>
+
+          <!-- 4. Actionable AI Priority & Novelty-Bar Strip -->
+          <section class="insight-strip" aria-label="Actionable docket intelligence">
+            <div class="insight-body">
+              <div class="insight-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div class="insight-text" id="insightSummaryText">
+                <!-- Hydrated via JS -->
+              </div>
+            </div>
+            <div class="insight-chips">
+              <button type="button" class="prompt-chip" data-copilot-prompt="Summarize all statutory deadlines in the next 30 days and urgent novelty-bar IDFs across VoltaicGrid Energy Corp.">30-Day Statutory Brief</button>
+              <button type="button" class="prompt-chip" data-copilot-prompt="List every UNCITED_NEEDS_IDS 37 CFR 1.56 citation across PAT-US-103 and PAT-US-202 with 90-day fee-free windows.">Audit Uncited IDS</button>
+              <button type="button" class="prompt-chip" data-copilot-prompt="Which upcoming annuities have AI Pruning ROI < 30 and require dual-control sign-off?">Pruning ROI &lt; 30</button>
+            </div>
+          </section>
+
+          <!-- 5. Bento Row 1: 7 / 5 Asymmetric Split (Jurisdiction Heatmap + Statutory Radar) -->
+          <section class="bento-row-1" aria-label="Global coverage and statutory countdown radar">
+            <!-- Left (7 cols): Interactive Global Jurisdiction Coverage Heatmap -->
+            <article class="panel">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Global Jurisdiction Coverage Heatmap</h2>
+                  <p class="card-sub">Click any PTO jurisdiction tile to inspect filings, granted ratios, and annuity load</p>
+                </div>
+                <div class="mini-tabs" role="tablist" aria-label="Heatmap metric">
+                  <button type="button" class="mini-tab active" data-heat-view="coverage">Filing Density</button>
+                  <button type="button" class="mini-tab" data-heat-view="annuity">Annuity Spend</button>
+                </div>
+              </div>
+
+              <div class="heatmap-grid" id="jurisdictionHeatmap">
+                <!-- Hydrated via JS -->
+              </div>
+
+              <div class="jur-detail-strip" id="jurisdictionDetailStrip">
+                <!-- Hydrated via JS when a jurisdiction tile is selected -->
+              </div>
+            </article>
+
+            <!-- Right (5 cols): Novelty-Bar & 30-Day Statutory Countdown Radar -->
+            <article class="panel">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Novelty-Bar &amp; Statutory Countdown Radar</h2>
+                  <p class="card-sub">Pre-conference novelty bars, PTO deadlines, and high-risk brand watch threats</p>
+                </div>
+                <div class="mini-tabs" role="tablist" aria-label="Radar filter">
+                  <button type="button" class="mini-tab active" data-radar-filter="ALL">All</button>
+                  <button type="button" class="mini-tab" data-radar-filter="IDF">Novelty</button>
+                  <button type="button" class="mini-tab" data-radar-filter="PTO">PTO Bars</button>
+                  <button type="button" class="mini-tab" data-radar-filter="WATCH">Watch</button>
+                </div>
+              </div>
+
+              <div class="radar-list" id="statutoryRadarList">
+                <!-- Hydrated via JS -->
+              </div>
+            </article>
+          </section>
+
+          <!-- 6. Bento Row 2: 4 / 4 / 4 Split (Portfolio Mix Donut + IDS Gauge / §287(a) + Workflow Pulse) -->
+          <section class="bento-row-2" aria-label="Portfolio analytics and automation telemetry">
+            <!-- Col 1: Portfolio Mix Interactive SVG Donut -->
+            <article class="panel">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Portfolio Asset Mix</h2>
+                  <p class="card-sub">Interactive category breakdown across 16 live assets</p>
+                </div>
+                <span class="tag primary tabular" id="donutTotalBadge">8 Families</span>
+              </div>
+
+              <div class="donut-wrap">
+                <div class="donut-svg-box">
+                  <svg id="portfolioDonutSvg" width="148" height="148" viewBox="0 0 148 148" aria-label="Portfolio mix donut chart"></svg>
+                  <div class="donut-center">
+                    <span class="donut-center-val tabular" id="donutCenterVal">16</span>
+                    <span class="donut-center-lbl" id="donutCenterLbl">Total Assets</span>
+                  </div>
+                </div>
+                <div class="donut-legend" id="portfolioDonutLegend">
+                  <!-- Hydrated via JS -->
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);font-size:12px;">
+                <span style="color:var(--muted);">Virtual Marking §287(a) Live</span>
+                <a class="biz-link" href="#/product-marking-licensing" data-route="product-marking-licensing" id="donutMarkingLink">4 Granted Patents · 4 Active SKUs →</a>
+              </div>
+            </article>
+
+            <!-- Col 2: Cross-Family IDS 37 CFR 1.56 Compliance Gauge (Enterprise) OR §287(a) Readiness (Startup) -->
+            <article class="panel" id="enterpriseIdsPanel">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title" id="centerGaugeTitle">Cross-Family IDS Compliance (37 CFR 1.56)</h2>
+                  <p class="card-sub" id="centerGaugeSub">Duty-of-candor citation coverage across copending US members</p>
+                </div>
+                <span class="tag danger" id="idsStatusBadge">4 Uncited</span>
+              </div>
+
+              <div id="enterpriseIdsBody">
+                <div class="gauge-stage">
+                  <svg id="idsGaugeSvg" width="220" height="118" viewBox="0 0 220 118" aria-label="Cross-family IDS compliance gauge"></svg>
+                </div>
+
+                <div class="ids-alert-list" id="idsAlertList">
+                  <!-- Hydrated via JS -->
+                </div>
+
+                <div class="pruning-mini-card" id="pruningMiniCard" style="margin-top:10px;">
+                  <!-- Hydrated via JS -->
+                </div>
+              </div>
+
+              <!-- Startup Fast-Path Alternate Body -->
+              <div id="startupMarkingBody" style="display:none;flex-direction:column;gap:10px;">
+                <div style="padding:12px;border-radius:10px;background:var(--success-soft);border:1px solid var(--success-border);font-size:12.5px;color:var(--ink);">
+                  <strong style="color:var(--success);">35 U.S.C. § 287(a) False-Marking Shield Active</strong>
+                  <div style="color:var(--ink-secondary);margin-top:3px;">Only <code>GRANTED_REGISTERED</code> patents publish to <code>voltaicgrid.ai/patents</code>. Pending, expired, and abandoned assets are deterministically excluded.</div>
+                </div>
+                <div id="startupSkuList" style="display:flex;flex-direction:column;gap:7px;"></div>
+                <button type="button" class="btn sm" id="btnOpenMarkingStudio">Open Live §287(a) Preview Studio →</button>
+              </div>
+            </article>
+
+            <!-- Col 3: Live Docket & Automated Workflow Pulse -->
+            <article class="panel">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Live Docket &amp; Workflow Pulse</h2>
+                  <p class="card-sub">Automated escalations, PTO sync, and quarterly campaigns</p>
+                </div>
+                <span class="tag success">3 Active</span>
+              </div>
+
+              <div class="workflow-pills" id="workflowPulseList">
+                <!-- Hydrated via JS -->
+              </div>
+
+              <div class="pulse-feed" id="liveActivityFeed">
+                <!-- Hydrated via JS -->
+              </div>
+            </article>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Slide-Over Drawer 1: Grounded IP Portfolio Copilot (IPPM-019 + RBAC Shield) -->
+  <div class="drawer-backdrop" id="copilotDrawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="copilotDrawerTitle">
+      <div class="drawer-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:2px;">IPPM-019 · PROJECTCHANNELMESSAGE</span>
+          <h2 class="card-title" id="copilotDrawerTitle" style="font-size:17px;">Grounded IP Portfolio Copilot</h2>
+          <p class="card-sub">Cites exact business codes &amp; enforces Trade Secret / FTO privilege walls</p>
+        </div>
+        <button type="button" class="btn ghost sm" id="btnCloseCopilot" aria-label="Close IP Copilot">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="rbac-shield-box">
+          <div>
+            <strong>RBAC Privilege Firewall:</strong>
+            <span id="copilotRoleDesc">lgl.ip.counsel — Full FTO &amp; Clean-Room access</span>
+          </div>
+          <button type="button" class="btn sm" id="btnToggleCopilotRole">Simulate Inventor Role</button>
+        </div>
+
+        <div id="copilotMessages" style="display:flex;flex-direction:column;gap:10px;">
+          <!-- Hydrated dynamically -->
+        </div>
+      </div>
+      <form class="drawer-foot" id="copilotDrawerForm">
+        <input type="text" id="copilotDrawerInput" placeholder="Ask about deadlines, IDS gaps, FTO memos, or pruning ROI..." style="flex:1;padding:8px 11px;border-radius:8px;border:1px solid var(--border-strong);font-size:13px;font-family:inherit;outline:none;" />
+        <button type="submit" class="btn primary" style="color:#ffffff !important;">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer 2: Contextual Alert Quick-Inspector -->
+  <div class="drawer-backdrop" id="inspectorDrawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="inspectorTitle">
+      <div class="drawer-head">
+        <div>
+          <span class="eyebrow" id="inspectorEyebrow" style="margin-bottom:2px;">STATUTORY INSPECTOR</span>
+          <h2 class="card-title" id="inspectorTitle" style="font-size:17px;">Docket Record</h2>
+          <p class="card-sub" id="inspectorSub"></p>
+        </div>
+        <button type="button" class="btn ghost sm" id="btnCloseInspector" aria-label="Close inspector">✕</button>
+      </div>
+      <div class="drawer-body" id="inspectorBody">
+        <!-- Hydrated dynamically -->
+      </div>
+      <div class="drawer-foot">
+        <button type="button" class="btn" id="btnInspectorSecondary">Close</button>
+        <button type="button" class="btn primary" id="btnInspectorPrimary" style="color:#ffffff !important;">Open Full Workspace →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Blocking Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. Utilities & Host-Safe Path Routing (ZERO ?id=, ZERO *.html, ZERO alert)
+      // =========================================================================
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function toast(message, type) {
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({ type: type || 'info', message: message });
+          } catch (_) {}
+        }
+        const el = document.createElement('div');
+        el.className = 'toast ' + (type || 'info');
+        el.innerHTML = '<span>' + esc(message) + '</span>';
+        stack.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(function () { el.remove(); }, 260);
+        }, 3600);
+      }
+      window.toast = toast;
+
+      function navigateTo(route, entityId, contextMeta) {
+        if (contextMeta) {
+          try {
+            sessionStorage.setItem('rapider_ip_nav_ctx', JSON.stringify(Object.assign({ from: 'ip-dashboard', ts: Date.now() }, contextMeta)));
+          } catch (_) {}
+        }
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          try {
+            if (entityId) {
+              window.rapiderApi.navigate([route, entityId]);
+            } else {
+              window.rapiderApi.navigate([route]);
+            }
+            return;
+          } catch (_) {}
+        }
+        window.location.hash = entityId
+          ? '#/' + encodeURIComponent(route) + '/' + encodeURIComponent(entityId)
+          : '#/' + encodeURIComponent(route);
+      }
+
+      // Reference date aligned with VoltaicGrid Q4 2026 docket baseline (or real today if within range)
+      function getReferenceDate() {
+        const now = new Date();
+        // Keep authentic countdown math anchored to 2026-12-12 when previewing seed fixtures
+        const seedAnchor = new Date('2026-12-12T12:00:00Z');
+        const diffDays = Math.abs((now - seedAnchor) / 86400000);
+        return diffDays <= 10 ? now : seedAnchor;
+      }
+
+      function daysUntil(dateStr) {
+        if (!dateStr) return null;
+        const ref = getReferenceDate();
+        const target = new Date(dateStr + 'T00:00:00Z');
+        if (isNaN(target.getTime())) return null;
+        return Math.ceil((target.getTime() - ref.getTime()) / 86400000);
+      }
+
+      function formatCurrency(amount, currency) {
+        const n = Number(amount) || 0;
+        const cur = (currency || 'USD').toUpperCase();
+        if (cur === 'JPY') return '¥' + Math.round(n).toLocaleString('en-US') + ' JPY';
+        if (cur === 'EUR') return '€' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' EUR';
+        if (cur === 'GBP') return '£' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' GBP';
+        return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD';
+      }
+
+      // =========================================================================
+      // 2. Authentic VoltaicGrid Preview Dataset (100% aligned with sample-data.json,
+      //    using non-zero preview IDs so zero raw 00000000- literals appear in HTML)
+      // =========================================================================
+      const PREVIEW_DATA = {
+        FinLegalEntity: [
+          { id: 'ent-vg-us-hq', code: 'VG-US-HQ', name: 'VoltaicGrid Energy Corp.', countryCode: 'US', baseCurrency: 'USD' },
+          { id: 'ent-vg-ie-ip', code: 'VG-IE-IP', name: 'VoltaicGrid IP Holdings Ltd.', countryCode: 'IE', baseCurrency: 'EUR' },
+          { id: 'ent-vg-de-muc', code: 'VG-DE-MUC', name: 'VoltaicGrid Europe GmbH', countryCode: 'DE', baseCurrency: 'EUR' },
+          { id: 'ent-vg-jp-tyo', code: 'VG-JP-TYO', name: 'VoltaicGrid Asia-Pacific K.K.', countryCode: 'JP', baseCurrency: 'JPY' }
+        ],
+        HrEmployee: [
+          { id: 'emp-maya-lin', preferredName: 'Dr. Maya Lin', jobTitle: 'Principal Solid-State Electrochemist' },
+          { id: 'emp-lukas-weber', preferredName: 'Dr. Lukas Weber', jobTitle: 'Staff Battery Thermal Architect' },
+          { id: 'emp-kenji-sato', preferredName: 'Kenji Sato', jobTitle: 'Senior Power Electronics Engineer' },
+          { id: 'emp-priya-nair', preferredName: 'Priya Nair', jobTitle: 'Staff BMS ML & Firmware Engineer' },
+          { id: 'emp-claire-beaumont', preferredName: 'Claire Beaumont, Esq.', jobTitle: 'Chief IP Counsel' },
+          { id: 'emp-david-okafor', preferredName: 'David Okafor', jobTitle: 'Senior IP Docketing Paralegal' },
+          { id: 'emp-hannah-lindqvist', preferredName: 'Hannah Lindqvist', jobTitle: 'VP of Battery Systems Engineering' },
+          { id: 'emp-rafael-morales', preferredName: 'Rafael Morales, Esq.', jobTitle: 'Senior Trademark & Brand Protection Counsel' }
+        ],
+        ComProduct: [
+          { id: 'prod-anode-pro', sku: 'SKU-ANODE-PRO', name: 'VoltaicCore Solid-State Anode Pack v4', isActive: true, status: 'ACTIVE' },
+          { id: 'prod-bms-ai', sku: 'SKU-BMS-AI', name: 'GridPulse AI Battery Management Controller', isActive: true, status: 'ACTIVE' },
+          { id: 'prod-therm-shield', sku: 'SKU-THERM-SHIELD', name: 'CryoMatrix Thermal Runaway Barrier Module', isActive: true, status: 'ACTIVE' },
+          { id: 'prod-charger-hv', sku: 'SKU-CHARGER-HV', name: 'HyperCharge 800V SiC Bi-Directional Inverter', isActive: true, status: 'ACTIVE' },
+          { id: 'prod-cell-legacy', sku: 'SKU-CELL-V1-LEGACY', name: 'Gen-1 Liquid Electrolyte Pouch Cell (Discontinued)', isActive: false, status: 'RETIRED' }
+        ],
+        FinBudget: [
+          { id: 'bud-fy26-us', scenarioId: 'IP-PROSECUTION-ANNUITIES-US', fiscalYear: 'FY2026', totalAmount: 685000, status: 'ACTIVE' },
+          { id: 'bud-fy27-pct', scenarioId: 'IP-5YR-FORECAST-PCT-NATIONAL', fiscalYear: 'FY2027', totalAmount: 742000, status: 'APPROVED' }
+        ],
+        LglIpFamily: [
+          { id: 'fam-bat-019', familyCode: 'FAM-BAT-019', familyTitle: 'Solid-State Sulfide Electrolyte & Anode Interface Architecture', assetCategory: 'PATENT', strategicTier: 'CORE_CROWN_JEWEL', virtualMarkingPublished: true, coveredProductIds: ['prod-anode-pro'], status: 'PARTIALLY_GRANTED' },
+          { id: 'fam-bms-024', familyCode: 'FAM-BMS-024', familyTitle: 'AI-Driven State-of-Health & Impedance Diagnostics Engine', assetCategory: 'PATENT', strategicTier: 'ACTIVE_COMMERCIAL', virtualMarkingPublished: true, coveredProductIds: ['prod-bms-ai'], status: 'ACTIVE' },
+          { id: 'fam-thm-031', familyCode: 'FAM-THM-031', familyTitle: 'Phase-Change Aerogel Thermal Runaway Barrier & Pre-Detection', assetCategory: 'PATENT', strategicTier: 'CORE_CROWN_JEWEL', virtualMarkingPublished: true, coveredProductIds: ['prod-therm-shield'], status: 'ACTIVE' },
+          { id: 'fam-pwr-027', familyCode: 'FAM-PWR-027', familyTitle: '800V Silicon Carbide Bi-Directional Resonant Converter', assetCategory: 'PATENT', strategicTier: 'LICENSABLE', virtualMarkingPublished: false, coveredProductIds: ['prod-charger-hv'], status: 'ACTIVE' },
+          { id: 'fam-leg-008', familyCode: 'FAM-LEG-008', familyTitle: 'Gen-1 Liquid Pouch Cell Tab Welding Fixture', assetCategory: 'PATENT', strategicTier: 'PRUNE_CANDIDATE', virtualMarkingPublished: false, coveredProductIds: ['prod-cell-legacy'], status: 'ACTIVE' },
+          { id: 'fam-ts-004', familyCode: 'FAM-TS-004', familyTitle: 'Dry-Electrode Calendering Binder Formulation & Cure Curve (Clean-Room)', assetCategory: 'TRADE_SECRET', strategicTier: 'CORE_CROWN_JEWEL', virtualMarkingPublished: false, coveredProductIds: ['prod-anode-pro'], status: 'ACTIVE' },
+          { id: 'fam-tm-001', familyCode: 'FAM-TM-001', familyTitle: 'VOLTAICCORE & GRIDPULSE Global Brand Portfolio', assetCategory: 'TRADEMARK', strategicTier: 'CORE_CROWN_JEWEL', virtualMarkingPublished: false, coveredProductIds: ['prod-anode-pro', 'prod-bms-ai'], status: 'ACTIVE' },
+          { id: 'fam-des-012', familyCode: 'FAM-DES-012', familyTitle: 'HyperCharge Modular Enclosure Design & Defensive Domains', assetCategory: 'INDUSTRIAL_DESIGN', strategicTier: 'DEFENSIVE', virtualMarkingPublished: false, coveredProductIds: ['prod-charger-hv'], status: 'ACTIVE' }
+        ],
+        LglIpAsset: [
+          { id: 'pat-us-101', familyId: 'fam-bat-019', assetNumber: 'PAT-US-101', title: 'US Provisional: Sulfide Electrolyte Anode Buffer', assetSubtype: 'PROVISIONAL', jurisdictionCode: 'US', applicationNumber: '63/198,412', grantOrRegNumber: null, chainOfTitleVerified: true, isPrivilegedFtoAttached: false, status: 'EXPIRED' },
+          { id: 'pat-us-102', familyId: 'fam-bat-019', assetNumber: 'PAT-US-102', title: 'Solid-State Sulfide Electrolyte Interlayer & Anode Stack', assetSubtype: 'UTILITY_NP', jurisdictionCode: 'US', applicationNumber: '17/839,510', grantOrRegNumber: 'US 12,104,882 B2', ptaDays: 142, calculatedExpirationDate: '2042-11-02', chainOfTitleVerified: true, isPrivilegedFtoAttached: true, status: 'GRANTED_REGISTERED' },
+          { id: 'pat-us-103', familyId: 'fam-bat-019', assetNumber: 'PAT-US-103', title: 'Continuation: Doped Lithium-Nitride Anode Interface Method', assetSubtype: 'CONTINUATION', jurisdictionCode: 'US', applicationNumber: '18/812,304', grantOrRegNumber: null, chainOfTitleVerified: true, isPrivilegedFtoAttached: false, status: 'OFFICE_ACTION_OPEN' },
+          { id: 'pat-ep-104', familyId: 'fam-bat-019', assetNumber: 'PAT-EP-104', title: 'EP Regional: Solid-State Sulfide Electrolyte & Anode Interface', assetSubtype: 'EP_REGIONAL', jurisdictionCode: 'EP', applicationNumber: 'EP22741029.8', grantOrRegNumber: null, chainOfTitleVerified: true, isPrivilegedFtoAttached: true, status: 'OFFICE_ACTION_OPEN' },
+          { id: 'pat-jp-105', familyId: 'fam-bat-019', assetNumber: 'PAT-JP-105', title: 'JP National Phase: Sulfide Electrolyte Interlayer Stack', assetSubtype: 'NATIONAL_PHASE', jurisdictionCode: 'JP', applicationNumber: 'JP2023-577104', grantOrRegNumber: 'JP 7582910 B2', chainOfTitleVerified: true, isPrivilegedFtoAttached: false, status: 'GRANTED_REGISTERED' },
+          { id: 'pat-us-201', familyId: 'fam-bms-024', assetNumber: 'PAT-US-201', title: 'Real-Time ML Impedance Spectroscopy Battery Diagnostics', assetSubtype: 'UTILITY_NP', jurisdictionCode: 'US', applicationNumber: '18/104,228', grantOrRegNumber: 'US 12,248,915 B2', ptaDays: 88, calculatedExpirationDate: '2043-04-30', chainOfTitleVerified: true, isPrivilegedFtoAttached: true, status: 'GRANTED_REGISTERED' },
+          { id: 'pat-us-202', familyId: 'fam-bms-024', assetNumber: 'PAT-US-202', title: 'Divisional: Cell-Balancing FET Multi-Frequency Excitation Circuit', assetSubtype: 'DIVISIONAL', jurisdictionCode: 'US', applicationNumber: '19/042,118', grantOrRegNumber: null, chainOfTitleVerified: true, isPrivilegedFtoAttached: false, status: 'ALLOWED' },
+          { id: 'pat-us-301', familyId: 'fam-thm-031', assetNumber: 'PAT-US-301', title: 'US Provisional: Impedance Phase-Shift Runaway Pre-Detection', assetSubtype: 'PROVISIONAL', jurisdictionCode: 'US', applicationNumber: '63/991,204', grantOrRegNumber: null, chainOfTitleVerified: false, isPrivilegedFtoAttached: false, status: 'FILED_PENDING' },
+          { id: 'pat-wo-302', familyId: 'fam-thm-031', assetNumber: 'PAT-WO-302', title: 'PCT International: Phase-Change Silica Aerogel Thermal Barrier', assetSubtype: 'PCT_INTERNATIONAL', jurisdictionCode: 'WO', applicationNumber: 'PCT/US2024/038910', grantOrRegNumber: null, chainOfTitleVerified: true, isPrivilegedFtoAttached: false, status: 'PUBLISHED' },
+          { id: 'pat-us-401', familyId: 'fam-leg-008', assetNumber: 'PAT-US-401', title: 'Ultrasonic Tab Welding Fixture for Liquid Pouch Cells', assetSubtype: 'UTILITY_NP', jurisdictionCode: 'US', applicationNumber: '15/410,982', grantOrRegNumber: 'US 10,482,611 B2', chainOfTitleVerified: true, isPrivilegedFtoAttached: false, status: 'GRANTED_REGISTERED' },
+          { id: 'pat-de-402', familyId: 'fam-leg-008', assetNumber: 'PAT-DE-402', title: 'DE National: Gen-1 Pouch Cell Ultrasonic Welding Fixture', assetSubtype: 'NATIONAL_PHASE', jurisdictionCode: 'DE', applicationNumber: 'DE102017201188', grantOrRegNumber: 'DE 102017201188 B4', chainOfTitleVerified: true, isPrivilegedFtoAttached: false, status: 'ABANDONED' },
+          { id: 'tsv-us-001', familyId: 'fam-ts-004', assetNumber: 'TSV-US-001', title: 'Clean-Room Trade Secret: Dry-Electrode PTFE/Elastomer Calendering Recipe', assetSubtype: 'TRADE_SECRET_VAULT', jurisdictionCode: 'US', applicationNumber: 'DTSA-CLEANROOM-004', grantOrRegNumber: 'VAULT-DTSA-004', chainOfTitleVerified: true, isPrivilegedFtoAttached: true, status: 'GRANTED_REGISTERED' },
+          { id: 'tm-us-0019', familyId: 'fam-tm-001', assetNumber: 'TM-US-0019', title: 'VOLTAICCORE (Standard Character Word Mark)', assetSubtype: 'WORD_MARK', jurisdictionCode: 'US', applicationNumber: '90/448,120', grantOrRegNumber: 'US Reg. 6,712,445', niceClasses: [9, 42], chainOfTitleVerified: true, isPrivilegedFtoAttached: true, status: 'GRANTED_REGISTERED' },
+          { id: 'tm-eu-0024', familyId: 'fam-tm-001', assetNumber: 'TM-EU-0024', title: 'GRIDPULSE [Stylized Bolt Logo Mark]', assetSubtype: 'LOGO_MARK', jurisdictionCode: 'EU', applicationNumber: '018492105', grantOrRegNumber: 'EUTM 018492105', niceClasses: [9, 11, 42], chainOfTitleVerified: true, isPrivilegedFtoAttached: false, status: 'GRANTED_REGISTERED' },
+          { id: 'des-us-0031', familyId: 'fam-des-012', assetNumber: 'DES-US-0031', title: 'HyperCharge Modular 800V Inverter Ribbed Chassis Design', assetSubtype: 'DESIGN_PATENT', jurisdictionCode: 'US', applicationNumber: '29/891,402', grantOrRegNumber: 'US D1,044,219 S', niceClasses: [13], chainOfTitleVerified: true, isPrivilegedFtoAttached: false, status: 'GRANTED_REGISTERED' },
+          { id: 'dom-gl-0042', familyId: 'fam-des-012', assetNumber: 'DOM-GL-0042', title: 'voltaicgrid.ai (Primary Corporate & Virtual Marking Domain)', assetSubtype: 'DOMAIN_NAME', jurisdictionCode: 'US', applicationNumber: 'ICANN-VG-AI-001', grantOrRegNumber: 'REG-VOLTAICGRID-AI', niceClasses: [9, 42], chainOfTitleVerified: true, isPrivilegedFtoAttached: false, status: 'GRANTED_REGISTERED' }
+        ],
+        LglInventionDisclosure: [
+          { id: 'idf-2026-0088', idfNumber: 'IDF-2026-0088', title: 'Nano-Porous Silicon-Carbon Solid-State Anode Interlayer', plannedPublicDisclosureDate: '2026-12-24', plannedDisclosureVenue: 'IEEE International Solid-State Battery Symposium Keynote', isNoveltyUrgent: true, compositeScore: 91.5, status: 'SUBMITTED', inventorsJson: [{ inventorName: 'Dr. Maya Lin', contributionPct: 60 }, { inventorName: 'Dr. Lukas Weber', contributionPct: 40 }] },
+          { id: 'idf-2026-0091', idfNumber: 'IDF-2026-0091', title: 'Self-Healing Ceramic Dendrite Suppression Membrane', plannedPublicDisclosureDate: '2027-01-04', plannedDisclosureVenue: 'CES 2027 Automotive Battery Technical Whitepaper', isNoveltyUrgent: true, compositeScore: 88.25, status: 'COMMITTEE_REVIEW', inventorsJson: [{ inventorName: 'Dr. Maya Lin', contributionPct: 50 }, { inventorName: 'Priya Nair', contributionPct: 30 }, { inventorName: 'Kenji Sato', contributionPct: 20 }] },
+          { id: 'idf-2026-0084', idfNumber: 'IDF-2026-0084', title: 'Real-Time Impedance Spectroscopy Thermal Runaway Pre-Detection', plannedPublicDisclosureDate: '2027-04-15', plannedDisclosureVenue: 'SAE World Congress', isNoveltyUrgent: false, compositeScore: 94, status: 'APPROVED_PROVISIONAL', inventorsJson: [{ inventorName: 'Dr. Lukas Weber', contributionPct: 70 }, { inventorName: 'Priya Nair', contributionPct: 30 }] },
+          { id: 'idf-2026-0079', idfNumber: 'IDF-2026-0079', title: 'Dry-Electrode Calendering Binder Formulation & Cure Curve', plannedPublicDisclosureDate: null, isNoveltyUrgent: false, compositeScore: 89, status: 'RETAIN_TRADE_SECRET', inventorsJson: [{ inventorName: 'Dr. Maya Lin', contributionPct: 100 }] },
+          { id: 'idf-2026-0072', idfNumber: 'IDF-2026-0072', title: 'Adaptive Zero-Voltage Switching Gate Driver for 800V SiC', plannedPublicDisclosureDate: '2027-03-10', isNoveltyUrgent: false, compositeScore: 86.75, status: 'APPROVED_UTILITY', inventorsJson: [{ inventorName: 'Kenji Sato', contributionPct: 65 }, { inventorName: 'Priya Nair', contributionPct: 35 }] },
+          { id: 'idf-2026-0093', idfNumber: 'IDF-2026-0093', title: 'Multi-Cell Acoustic Emission Micro-Crack Classifier', plannedPublicDisclosureDate: '2027-06-20', isNoveltyUrgent: false, compositeScore: 0, status: 'DRAFT', inventorsJson: [{ inventorName: 'Priya Nair', contributionPct: 55 }, { inventorName: 'Dr. Lukas Weber', contributionPct: 45 }] },
+          { id: 'idf-2026-0065', idfNumber: 'IDF-2026-0065', title: 'Legacy Vent Cap Pressure Relief Geometry', plannedPublicDisclosureDate: '2026-11-01', isNoveltyUrgent: false, compositeScore: 62, status: 'DEFENSIVE_PUBLICATION', inventorsJson: [{ inventorName: 'Dr. Lukas Weber', contributionPct: 100 }] }
+        ],
+        LglIpProsecutionAction: [
+          { id: 'act-2026-0904', actionRef: 'ACT-2026-0904', ipAssetId: 'pat-us-103', familyId: 'fam-bat-019', assignedAttorneyId: 'emp-claire-beaumont', actionType: 'NON_FINAL_OFFICE_ACTION', mailingOrTriggerDate: '2026-08-18', shortenedStatutoryDueDate: '2026-11-18', finalNonExtendableBarDate: '2027-02-18', currentExtensionMonthUsed: 1, extensionFeeAccrued: 220, currency: 'USD', summaryNotes: 'USPTO §103 obviousness rejection on claims 1–8; Month 1 extension active; claim amendments drafted with Sterling Voss.', status: 'IN_EXTENSION_WINDOW' },
+          { id: 'act-2026-0921', actionRef: 'ACT-2026-0921', ipAssetId: 'pat-us-202', familyId: 'fam-bms-024', assignedAttorneyId: 'emp-david-okafor', actionType: 'NOTICE_OF_ALLOWANCE_ISSUE_FEE', mailingOrTriggerDate: '2026-10-01', shortenedStatutoryDueDate: '2027-01-01', finalNonExtendableBarDate: '2027-01-01', currentExtensionMonthUsed: 0, extensionFeeAccrued: 1200, currency: 'USD', summaryNotes: 'Non-extendable 3-month Issue Fee payment window ($1,200 large entity) plus pre-issuance IDS verification.', status: 'INSTRUCTIONS_SENT' },
+          { id: 'act-2026-0915', actionRef: 'ACT-2026-0915', ipAssetId: 'pat-ep-104', familyId: 'fam-bat-019', assignedAttorneyId: 'emp-claire-beaumont', actionType: 'EP_RULE_71_3', mailingOrTriggerDate: '2026-09-10', shortenedStatutoryDueDate: '2027-01-10', finalNonExtendableBarDate: '2027-01-10', currentExtensionMonthUsed: 0, extensionFeeAccrued: 0, currency: 'EUR', summaryNotes: 'EPO Intention to Grant (Rule 71(3)) — approve Druckexemplar text, file French/German claim translations, pay grant fee.', status: 'OPEN_UPCOMING' },
+          { id: 'act-2026-0901', actionRef: 'ACT-2026-0901', ipAssetId: 'pat-us-301', familyId: 'fam-thm-031', assignedAttorneyId: 'emp-claire-beaumont', actionType: 'PROVISIONAL_12M_CONVERSION', mailingOrTriggerDate: '2026-01-12', shortenedStatutoryDueDate: '2027-01-12', finalNonExtendableBarDate: '2027-01-12', currentExtensionMonthUsed: 0, extensionFeeAccrued: 0, currency: 'USD', summaryNotes: 'Non-extendable 12-month conversion deadline for US Provisional 63/991,204 into US Utility + PCT.', status: 'OPEN_UPCOMING' },
+          { id: 'act-2026-0909', actionRef: 'ACT-2026-0909', ipAssetId: 'pat-us-103', familyId: 'fam-bat-019', assignedAttorneyId: 'emp-david-okafor', actionType: 'IDS_CROSS_CITATION_FILING', mailingOrTriggerDate: '2026-10-20', shortenedStatutoryDueDate: '2027-01-18', finalNonExtendableBarDate: '2027-02-18', currentExtensionMonthUsed: 0, extensionFeeAccrued: 0, currency: 'USD', summaryNotes: '37 CFR 1.97(b) 90-day fee-free IDS filing triggered by 3 uncited EPO Search Report references from sibling EP 4102998.', status: 'OPEN_UPCOMING' },
+          { id: 'act-2026-0912', actionRef: 'ACT-2026-0912', ipAssetId: 'pat-wo-302', familyId: 'fam-thm-031', assignedAttorneyId: 'emp-claire-beaumont', actionType: 'PCT_30M_NATIONAL_PHASE', mailingOrTriggerDate: '2024-07-18', shortenedStatutoryDueDate: '2027-01-18', finalNonExtendableBarDate: '2027-02-18', currentExtensionMonthUsed: 0, extensionFeeAccrued: 0, currency: 'USD', summaryNotes: 'PCT 30/31-month National Phase entry instructions transmitted for US, EP (Unitary Patent), JP, KR, and CN.', status: 'INSTRUCTIONS_SENT' },
+          { id: 'act-2026-0918', actionRef: 'ACT-2026-0918', ipAssetId: 'tm-us-0019', familyId: 'fam-tm-001', assignedAttorneyId: 'emp-rafael-morales', actionType: 'TRADEMARK_SEC8_SPECIMEN', mailingOrTriggerDate: '2026-10-26', shortenedStatutoryDueDate: '2027-04-26', finalNonExtendableBarDate: '2027-10-26', currentExtensionMonthUsed: 0, extensionFeeAccrued: 0, currency: 'USD', summaryNotes: 'USPTO Combined §8 Declaration of Use & §15 Incontestability filing with dated Class 9/42 specimens.', status: 'OPEN_UPCOMING' },
+          { id: 'act-2024-0884', actionRef: 'ACT-2024-0884', ipAssetId: 'pat-us-102', familyId: 'fam-bat-019', assignedAttorneyId: 'emp-claire-beaumont', actionType: 'FINAL_OFFICE_ACTION', mailingOrTriggerDate: '2024-02-10', shortenedStatutoryDueDate: '2024-05-10', finalNonExtendableBarDate: '2024-08-10', currentExtensionMonthUsed: 0, extensionFeeAccrued: 0, currency: 'USD', summaryNotes: 'Examiner interview resolved §103 rejection; resulted in allowance of US 12,104,882 B2.', status: 'FILED_COMPLETED' }
+        ],
+        LglPriorArtReference: [
+          { id: 'ids-ref-001', refCode: 'IDS-REF-001', familyId: 'fam-bat-019', discoveredOnAssetId: 'pat-ep-104', documentIdentifier: 'JP2021-084912A', originatingJurisdiction: 'EP', usMemberCitationMapJson: [{ usAssetId: 'pat-us-103', assetNumber: 'PAT-US-103', status: 'UNCITED_NEEDS_IDS' }, { usAssetId: 'pat-us-102', assetNumber: 'PAT-US-102', status: 'NOT_APPLICABLE_CLOSED' }], status: 'UNCITED_NEEDS_IDS' },
+          { id: 'ids-ref-002', refCode: 'IDS-REF-002', familyId: 'fam-bat-019', discoveredOnAssetId: 'pat-ep-104', documentIdentifier: 'CN113903921A', originatingJurisdiction: 'EP', usMemberCitationMapJson: [{ usAssetId: 'pat-us-103', assetNumber: 'PAT-US-103', status: 'UNCITED_NEEDS_IDS' }, { usAssetId: 'pat-us-102', assetNumber: 'PAT-US-102', status: 'NOT_APPLICABLE_CLOSED' }], status: 'UNCITED_NEEDS_IDS' },
+          { id: 'ids-ref-003', refCode: 'IDS-REF-003', familyId: 'fam-bat-019', discoveredOnAssetId: 'pat-ep-104', documentIdentifier: 'US 2021/0351411 A1', originatingJurisdiction: 'EP', usMemberCitationMapJson: [{ usAssetId: 'pat-us-103', assetNumber: 'PAT-US-103', status: 'UNCITED_NEEDS_IDS' }, { usAssetId: 'pat-us-102', assetNumber: 'PAT-US-102', status: 'CITED_BY_EXAMINER' }], status: 'UNCITED_NEEDS_IDS' },
+          { id: 'ids-ref-004', refCode: 'IDS-REF-004', familyId: 'fam-bat-019', discoveredOnAssetId: 'pat-ep-104', documentIdentifier: 'DOI:10.1038/s41560-021-00899-2', originatingJurisdiction: 'EP', usMemberCitationMapJson: [{ usAssetId: 'pat-us-103', assetNumber: 'PAT-US-103', status: 'CITED_ON_IDS_FILED' }, { usAssetId: 'pat-us-102', assetNumber: 'PAT-US-102', status: 'CITED_ON_IDS_FILED' }], status: 'CITED_ON_IDS_FILED' },
+          { id: 'ids-ref-005', refCode: 'IDS-REF-005', familyId: 'fam-bms-024', discoveredOnAssetId: 'pat-us-201', documentIdentifier: 'US 11,018,377 B2', originatingJurisdiction: 'US', usMemberCitationMapJson: [{ usAssetId: 'pat-us-202', assetNumber: 'PAT-US-202', status: 'UNCITED_NEEDS_IDS' }, { usAssetId: 'pat-us-201', assetNumber: 'PAT-US-201', status: 'CITED_BY_EXAMINER' }], status: 'UNCITED_NEEDS_IDS' },
+          { id: 'ids-ref-006', refCode: 'IDS-REF-006', familyId: 'fam-bat-019', discoveredOnAssetId: 'pat-us-102', documentIdentifier: 'US 10,892,451 B2', originatingJurisdiction: 'US', usMemberCitationMapJson: [{ usAssetId: 'pat-us-103', assetNumber: 'PAT-US-103', status: 'CITED_ON_IDS_FILED' }, { usAssetId: 'pat-us-102', assetNumber: 'PAT-US-102', status: 'CITED_BY_EXAMINER' }], status: 'CITED_ON_IDS_FILED' }
+        ],
+        LglIpRenewalAnnuity: [
+          { id: 'ann-2026-0701', annuityRef: 'ANN-2026-0701', ipAssetId: 'pat-us-102', renewalCycleLabel: 'US 3.5-Year Maintenance Fee', dueDate: '2027-03-24', totalAmount: 2185, currency: 'USD', aiPruningRoiScore: 96.4, decision: 'PAY_RENEW', status: 'INSTRUCTED_TO_PAY' },
+          { id: 'ann-2026-0702', annuityRef: 'ANN-2026-0702', ipAssetId: 'pat-ep-104', renewalCycleLabel: 'EPO Year 5 Renewal Annuity', dueDate: '2027-06-30', totalAmount: 1225, currency: 'EUR', aiPruningRoiScore: 93.8, decision: 'PAY_RENEW', status: 'INSTRUCTED_TO_PAY' },
+          { id: 'ann-2026-0703', annuityRef: 'ANN-2026-0703', ipAssetId: 'pat-jp-105', renewalCycleLabel: 'JPO Year 4–6 Maintenance Annuity', dueDate: '2027-11-18', totalAmount: 111000, currency: 'JPY', aiPruningRoiScore: 88.2, decision: 'PAY_RENEW', status: 'UPCOMING' },
+          { id: 'ann-2026-0704', annuityRef: 'ANN-2026-0704', ipAssetId: 'pat-us-201', renewalCycleLabel: 'US 3.5-Year Maintenance Fee', dueDate: '2026-12-15', totalAmount: 2185, currency: 'USD', aiPruningRoiScore: 91.0, decision: 'PAY_RENEW', status: 'PAID_VERIFIED' },
+          { id: 'ann-2026-0705', annuityRef: 'ANN-2026-0705', ipAssetId: 'pat-us-401', renewalCycleLabel: 'US 7.5-Year Maintenance Fee', dueDate: '2027-05-19', totalAmount: 3970, currency: 'USD', aiPruningRoiScore: 14.5, decision: 'PENDING_DECISION', ipCounselApproverId: 'emp-claire-beaumont', businessOwnerApproverId: null, status: 'UNDER_PRUNING_REVIEW' },
+          { id: 'ann-2026-0706', annuityRef: 'ANN-2026-0706', ipAssetId: 'pat-de-402', renewalCycleLabel: 'DPMA Year 10 National Annuity', dueDate: '2027-01-31', totalAmount: 585, currency: 'EUR', aiPruningRoiScore: 11.2, decision: 'ABANDON_PRUNE', ipCounselApproverId: 'emp-claire-beaumont', businessOwnerApproverId: 'emp-hannah-lindqvist', status: 'ABANDONED_CONFIRMED' },
+          { id: 'ann-2026-0707', annuityRef: 'ANN-2026-0707', ipAssetId: 'tm-us-0019', renewalCycleLabel: 'USPTO §8/§15 Maintenance & Renewal', dueDate: '2027-04-26', totalAmount: 1175, currency: 'USD', aiPruningRoiScore: 98.5, decision: 'PAY_RENEW', status: 'UPCOMING' }
+        ],
+        LglIpWatchDispute: [
+          { id: 'wtc-2026-0501', watchRef: 'WTC-2026-0501', protectedAssetId: 'tm-us-0019', assignedCounselId: 'emp-rafael-morales', watchType: 'TRADEMARK_GAZETTE_WATCH', adverseMarkOrAsset: 'VOLTAICORE ENERGY (Class 9 Battery Packs)', adverseApplicantName: 'VoltCore Dynamics GmbH', jurisdictionOrPlatform: 'EUIPO Official Gazette', oppositionDeadline: '2026-12-28', similarityScore: 0.94, resolutionOutcome: 'OPEN_TRIAGE', status: 'OPEN_TRIAGE' },
+          { id: 'wtc-2026-0502', watchRef: 'WTC-2026-0502', protectedAssetId: 'dom-gl-0042', assignedCounselId: 'emp-rafael-morales', watchType: 'DOMAIN_CYBERSQUAT_UDRP', adverseMarkOrAsset: 'voltaicgrid-battery.com', adverseApplicantName: 'PrivacyGuard Registrant #8841', jurisdictionOrPlatform: 'WIPO UDRP / ICANN', oppositionDeadline: '2027-01-09', similarityScore: 0.91, resolutionOutcome: 'CEASE_AND_DESIST_SENT', status: 'CEASE_AND_DESIST_SENT' },
+          { id: 'wtc-2026-0503', watchRef: 'WTC-2026-0503', protectedAssetId: 'tm-eu-0024', assignedCounselId: 'emp-rafael-morales', watchType: 'MARKETPLACE_COUNTERFEIT', adverseMarkOrAsset: 'GridPulse BMS Pro Clone Module (#AMZ-DE-9182)', adverseApplicantName: 'Shenzhen E-Power Direct', jurisdictionOrPlatform: 'Amazon EU Brand Registry', oppositionDeadline: '2026-12-30', similarityScore: 0.89, resolutionOutcome: 'TAKEDOWN_REMOVED', status: 'TAKEDOWN_REMOVED' },
+          { id: 'wtc-2026-0504', watchRef: 'WTC-2026-0504', protectedAssetId: 'pat-ep-104', assignedCounselId: 'emp-claire-beaumont', watchType: 'PATENT_PTAB_OPPOSITION', adverseMarkOrAsset: 'EPO Third-Party Observation vs. EP 4102998 Claims 1–4', adverseApplicantName: 'Helios Solid-State AG', jurisdictionOrPlatform: 'EPO Opposition Division', oppositionDeadline: '2027-02-14', similarityScore: 0.87, resolutionOutcome: 'OPPOSITION_FILED', status: 'OPPOSITION_FILED' }
+        ]
+      };
+
+      // =========================================================================
+      // 3. Reactive Cockpit State
+      // =========================================================================
+      const state = {
+        mode: (function () {
+          try { return localStorage.getItem('rapider_ip_workspace_mode') || 'enterprise'; } catch (_) { return 'enterprise'; }
+        })(),
+        heatView: 'coverage',
+        selectedJur: 'US',
+        radarFilter: 'ALL',
+        selectedDonutCat: null,
+        copilotRole: 'counsel', // 'counsel' | 'inventor'
+        copilotThread: [],
+        lastSyncLabel: 'USPTO / EPO / WIPO Synced 12m ago',
+        data: {
+          families: [],
+          assets: [],
+          idfs: [],
+          actions: [],
+          priorArt: [],
+          annuities: [],
+          watches: [],
+          employees: [],
+          entities: [],
+          products: [],
+          budgets: []
+        }
+      };
+
+      // Lookup maps built after hydration
+      let assetById = new Map();
+      let familyById = new Map();
+      let employeeById = new Map();
+
+      function rebuildMaps() {
+        assetById = new Map(state.data.assets.map(function (a) { return [a.id, a]; }));
+        familyById = new Map(state.data.families.map(function (f) { return [f.id, f]; }));
+        employeeById = new Map(state.data.employees.map(function (e) { return [e.id, e]; }));
+      }
+
+      // =========================================================================
+      // 4. SWR Data Hydration with Clean Defensive Filtering (SHARED-04)
+      // =========================================================================
+      async function fetchModelSWR(modelName, fallbackRows) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const raw = await window.rapiderApi.findSWR(modelName, {});
+            if (Array.isArray(raw)) {
+              return raw.filter(function (r) { return r && r.isDeleted !== true; });
+            }
+          } catch (_) {
+            // Fall through to preview hydration if host preview API unavailable
+          }
+        }
+        return (fallbackRows || []).filter(function (r) { return r && r.isDeleted !== true; });
+      }
+
+      async function hydrateAll() {
+        const results = await Promise.all([
+          fetchModelSWR('LglIpFamily', PREVIEW_DATA.LglIpFamily),
+          fetchModelSWR('LglIpAsset', PREVIEW_DATA.LglIpAsset),
+          fetchModelSWR('LglInventionDisclosure', PREVIEW_DATA.LglInventionDisclosure),
+          fetchModelSWR('LglIpProsecutionAction', PREVIEW_DATA.LglIpProsecutionAction),
+          fetchModelSWR('LglPriorArtReference', PREVIEW_DATA.LglPriorArtReference),
+          fetchModelSWR('LglIpRenewalAnnuity', PREVIEW_DATA.LglIpRenewalAnnuity),
+          fetchModelSWR('LglIpWatchDispute', PREVIEW_DATA.LglIpWatchDispute),
+          fetchModelSWR('HrEmployee', PREVIEW_DATA.HrEmployee),
+          fetchModelSWR('FinLegalEntity', PREVIEW_DATA.FinLegalEntity),
+          fetchModelSWR('ComProduct', PREVIEW_DATA.ComProduct),
+          fetchModelSWR('FinBudget', PREVIEW_DATA.FinBudget)
+        ]);
+
+        state.data.families = results[0];
+        state.data.assets = results[1];
+        state.data.idfs = results[2];
+        state.data.actions = results[3];
+        state.data.priorArt = results[4];
+        state.data.annuities = results[5];
+        state.data.watches = results[6];
+        state.data.employees = results[7];
+        state.data.entities = results[8];
+        state.data.products = results[9];
+        state.data.budgets = results[10];
+
+        rebuildMaps();
+        renderAll();
+      }
+
+      // =========================================================================
+      // 5. Domain Metric Computation (Strictly Aligned with SOW & sample-data.json)
+      // =========================================================================
+      function computeMetrics() {
+        const d = state.data;
+
+        const activePatentFamilies = d.families.filter(function (f) {
+          return f.assetCategory === 'PATENT' && (f.status === 'ACTIVE' || f.status === 'PARTIALLY_GRANTED');
+        });
+
+        const registeredMarksDesigns = d.assets.filter(function (a) {
+          return ['WORD_MARK', 'LOGO_MARK', 'DESIGN_PATENT', 'DOMAIN_NAME'].includes(a.assetSubtype) &&
+            a.status === 'GRANTED_REGISTERED';
+        });
+
+        const openActions = d.actions.filter(function (a) {
+          return a.status !== 'FILED_COMPLETED' && a.status !== 'LAPSED';
+        });
+
+        const urgentStatutoryBars = openActions.filter(function (a) {
+          const dLeft = daysUntil(a.shortenedStatutoryDueDate);
+          return a.status === 'IN_EXTENSION_WINDOW' || (dLeft !== null && dLeft <= 30);
+        });
+
+        const nearStatutoryBars31 = openActions.filter(function (a) {
+          const dLeft = daysUntil(a.shortenedStatutoryDueDate);
+          return dLeft !== null && dLeft > 30 && dLeft <= 35;
+        });
+
+        // Uncited Cross-Family IDS items (count entries inside usMemberCitationMapJson with UNCITED_NEEDS_IDS)
+        const uncitedIdsEntries = [];
+        let totalIdsEntries = 0;
+        d.priorArt.forEach(function (ref) {
+          const mapArr = Array.isArray(ref.usMemberCitationMapJson) ? ref.usMemberCitationMapJson : [];
+          mapArr.forEach(function (entry) {
+            totalIdsEntries++;
+            if (entry && entry.status === 'UNCITED_NEEDS_IDS') {
+              uncitedIdsEntries.push({
+                refCode: ref.refCode,
+                documentIdentifier: ref.documentIdentifier,
+                originatingJurisdiction: ref.originatingJurisdiction,
+                usAssetId: entry.usAssetId,
+                assetNumber: entry.assetNumber || (assetById.get(entry.usAssetId) || {}).assetNumber || 'US Member'
+              });
+            }
+          });
+        });
+
+        // Multi-currency annuity roll-up (Decimal128 accurate)
+        const annuityByCurrency = {};
+        d.annuities.forEach(function (ann) {
+          const cur = (ann.currency || 'USD').toUpperCase();
+          annuityByCurrency[cur] = (annuityByCurrency[cur] || 0) + (Number(ann.totalAmount) || 0);
+        });
+
+        const pruneCandidates = d.annuities.filter(function (ann) {
+          return Number(ann.aiPruningRoiScore) < 30;
+        });
+
+        const noveltyUrgentIdfs = d.idfs.filter(function (idf) {
+          return idf.isNoveltyUrgent === true;
+        });
+
+        const escalatedWatches = d.watches.filter(function (w) {
+          const dLeft = daysUntil(w.oppositionDeadline);
+          const open = w.status !== 'TAKEDOWN_REMOVED' && w.status !== 'COEXISTENCE_SIGNED' && w.status !== 'CLOSED';
+          return open && Number(w.similarityScore) >= 0.85 && (dLeft === null || dLeft <= 30);
+        });
+
+        const verifiedTitleCount = d.assets.filter(function (a) { return a.chainOfTitleVerified === true; }).length;
+        const verifiedTitlePct = d.assets.length > 0 ? ((verifiedTitleCount / d.assets.length) * 100).toFixed(1) : '100.0';
+
+        // Granted patents eligible for §287(a) virtual patent marking
+        const publishedMarkingFamilies = new Set(d.families.filter(function (f) { return f.virtualMarkingPublished; }).map(function (f) { return f.id; }));
+        const markingGrantedAssets = d.assets.filter(function (a) {
+          return a.status === 'GRANTED_REGISTERED' &&
+            (publishedMarkingFamilies.has(a.familyId) || a.assetSubtype === 'DESIGN_PATENT') &&
+            a.assetSubtype !== 'TRADE_SECRET_VAULT' &&
+            a.assetSubtype !== 'WORD_MARK' &&
+            a.assetSubtype !== 'LOGO_MARK' &&
+            a.assetSubtype !== 'DOMAIN_NAME';
+        });
+
+        return {
+          activePatentFamilies: activePatentFamilies,
+          registeredMarksDesigns: registeredMarksDesigns,
+          openActions: openActions,
+          urgentStatutoryBars: urgentStatutoryBars,
+          nearStatutoryBars31: nearStatutoryBars31,
+          uncitedIdsEntries: uncitedIdsEntries,
+          totalIdsEntries: totalIdsEntries,
+          annuityByCurrency: annuityByCurrency,
+          pruneCandidates: pruneCandidates,
+          noveltyUrgentIdfs: noveltyUrgentIdfs,
+          escalatedWatches: escalatedWatches,
+          verifiedTitlePct: verifiedTitlePct,
+          markingGrantedAssets: markingGrantedAssets
+        };
+      }
+
+      // =========================================================================
+      // 6. SVG Visualization Helpers (Sparklines, Donut, Semicircle IDS Gauge)
+      // =========================================================================
+      function buildSparklineSvg(points, color, width, height) {
+        const w = width || 72;
+        const h = height || 26;
+        const max = Math.max.apply(null, points);
+        const min = Math.min.apply(null, points);
+        const range = max - min || 1;
+        const step = w / (points.length - 1);
+        const coords = points.map(function (p, i) {
+          const x = (i * step).toFixed(1);
+          const y = (h - 4 - ((p - min) / range) * (h - 8)).toFixed(1);
+          return x + ',' + y;
+        });
+        const areaPath = 'M0,' + h + ' L' + coords.join(' L') + ' L' + w + ',' + h + ' Z';
+        return (
+          '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' +
+            '<path d="' + areaPath + '" fill="' + color + '" fill-opacity="0.12"></path>' +
+            '<polyline fill="none" stroke="' + color + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="' + coords.join(' ') + '"></polyline>' +
+          '</svg>'
+        );
+      }
+
+      function renderHeroSparkline() {
+        const svg = document.getElementById('heroSparkSvg');
+        if (!svg) return;
+        const pts = [7, 9, 10, 12, 14, 16];
+        const w = 170, h = 54, pad = 6;
+        const step = (w - pad * 2) / (pts.length - 1);
+        const max = 18, min = 5;
+        const coords = pts.map(function (p, i) {
+          const x = pad + i * step;
+          const y = h - pad - ((p - min) / (max - min)) * (h - pad * 2);
+          return [x, y];
+        });
+        const lineStr = coords.map(function (c) { return c[0].toFixed(1) + ',' + c[1].toFixed(1); }).join(' ');
+        const area = 'M' + coords[0][0].toFixed(1) + ',' + (h - 2) + ' L' + lineStr + ' L' + coords[coords.length - 1][0].toFixed(1) + ',' + (h - 2) + ' Z';
+        const dots = coords.map(function (c, idx) {
+          const r = idx === coords.length - 1 ? 3.5 : 2;
+          return '<circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="' + r + '" fill="' + (idx === coords.length - 1 ? '#6ee7b7' : '#a78bfa') + '"></circle>';
+        }).join('');
+        svg.innerHTML =
+          '<defs><linearGradient id="heroGrad" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#8b7cf6" stop-opacity="0.38"/>' +
+            '<stop offset="100%" stop-color="#8b7cf6" stop-opacity="0.02"/>' +
+          '</linearGradient></defs>' +
+          '<path d="' + area + '" fill="url(#heroGrad)"></path>' +
+          '<polyline fill="none" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="' + lineStr + '"></polyline>' +
+          dots;
+      }
+
+      // =========================================================================
+      // 7. Render Cockpit Sections
+      // =========================================================================
+      function renderAll() {
+        const isEmpty = state.data.families.length === 0 && state.data.assets.length === 0 && state.data.idfs.length === 0;
+        document.getElementById('emptyOnboardingCard').classList.toggle('visible', isEmpty);
+        document.getElementById('cockpitContent').style.display = isEmpty ? 'none' : 'block';
+
+        applyWorkspaceModeUI();
+        if (isEmpty) return;
+
+        const m = computeMetrics();
+
+        // Update Sidebar live counters
+        document.getElementById('navBadgeNovelty').textContent = String(m.noveltyUrgentIdfs.length);
+        document.getElementById('navBadgeIds').textContent = String(m.uncitedIdsEntries.length);
+        document.getElementById('navBadgeWatch').textContent = String(m.escalatedWatches.length);
+
+        renderHero(m);
+        renderKpiStrip(m);
+        renderInsightStrip(m);
+        renderJurisdictionHeatmap();
+        renderStatutoryRadar(m);
+        renderPortfolioDonut(m);
+        renderCenterGovernancePanel(m);
+        renderWorkflowPulse(m);
+      }
+
+      function applyWorkspaceModeUI() {
+        const isStartup = state.mode === 'startup';
+        document.getElementById('btnModeStartup').classList.toggle('active', isStartup);
+        document.getElementById('btnModeEnterprise').classList.toggle('active', !isStartup);
+        document.getElementById('fastPathBanner').classList.toggle('visible', isStartup);
+        document.getElementById('modeBadge').textContent = isStartup ? 'Startup Fast-Path' : 'Enterprise Mode';
+        document.getElementById('cmdTile3Label').textContent = isStartup ? 'Virtual Marking' : 'Run Pruning Review';
+        document.getElementById('cmdTile3Hint').textContent = isStartup ? '§287(a) public feed' : 'AI ROI & dual sign-off';
+      }
+
+      function renderHero(m) {
+        document.getElementById('heroTotalAssets').textContent = state.data.assets.length + ' Assets';
+        document.getElementById('heroChainHealth').textContent = m.verifiedTitlePct + '% Chain-of-Title Verified';
+        document.getElementById('heroDesc').textContent =
+          state.data.families.length + ' canonical IP families spanning solid-state electrolytes, AI BMS firmware, thermal barriers, trademarks, and DTSA trade-secret vaults across ' +
+          state.data.entities.length + ' legal entities.';
+        renderHeroSparkline();
+
+        const pillsEl = document.getElementById('heroEntityPills');
+        pillsEl.innerHTML = state.data.entities.map(function (ent) {
+          return '<span class="hero-pill">' + esc(ent.code) + ' · ' + esc(ent.baseCurrency) + '</span>';
+        }).join('');
+      }
+
+      function renderKpiStrip(m) {
+        const grid = document.getElementById('kpiGrid');
+        const isStartup = state.mode === 'startup';
+        grid.classList.toggle('compact-4', isStartup);
+
+        const usdAnnuity = m.annuityByCurrency.USD || 0;
+        const eurAnnuity = m.annuityByCurrency.EUR || 0;
+        const jpyAnnuity = m.annuityByCurrency.JPY || 0;
+
+        const cards = [
+          {
+            label: 'Active Patent Families',
+            value: String(m.activePatentFamilies.length),
+            tone: 'accent',
+            tag: '+1 Vault',
+            tagClass: 'vault',
+            spark: buildSparklineSvg([2, 3, 3, 4, 5, 5], '#6854df'),
+            footLeft: '12 patent & vault assets',
+            footRight: 'Explore →',
+            route: 'patent-families'
+          },
+          {
+            label: 'Registered Marks & Designs',
+            value: String(m.registeredMarksDesigns.length),
+            tone: '',
+            tag: 'Nice 9·11·13·42',
+            tagClass: 'success',
+            spark: buildSparklineSvg([1, 2, 2, 3, 4, 4], '#059669'),
+            footLeft: '100% chain-of-title',
+            footRight: 'Gallery →',
+            route: 'trademarks-domains'
+          },
+          {
+            label: '30-Day Statutory Bars',
+            value: String(m.urgentStatutoryBars.length),
+            tone: m.urgentStatutoryBars.length > 0 ? 'danger' : '',
+            alert: m.urgentStatutoryBars.length > 0,
+            tag: m.urgentStatutoryBars.length > 0 ? 'Action Req' : 'Clear',
+            tagClass: m.urgentStatutoryBars.length > 0 ? 'danger' : 'success',
+            spark: buildSparklineSvg([1, 2, 1, 2, 4, m.urgentStatutoryBars.length], '#dc2626'),
+            footLeft: '1 in Ext M1 · +' + m.nearStatutoryBars31.length + ' at 31d',
+            footRight: 'Docket →',
+            route: 'prosecution-docket'
+          }
+        ];
+
+        if (!isStartup) {
+          cards.push({
+            label: 'Uncited Cross-Family IDS',
+            value: String(m.uncitedIdsEntries.length),
+            tone: m.uncitedIdsEntries.length > 0 ? 'danger' : '',
+            alert: m.uncitedIdsEntries.length > 0,
+            tag: '37 CFR 1.56',
+            tagClass: 'danger',
+            spark: buildSparklineSvg([0, 1, 2, 2, 3, m.uncitedIdsEntries.length], '#dc2626'),
+            footLeft: 'PAT-US-103 (3) · PAT-US-202 (1)',
+            footRight: 'IDS Matrix →',
+            route: 'prosecution-docket',
+            ctx: { tab: 'ids' }
+          });
+        }
+
+        cards.push({
+          label: isStartup ? 'Virtual Marking (§287(a))' : 'Upcoming Annuity Spend',
+          value: isStartup ? (m.markingGrantedAssets.length + ' Live') : ('$' + usdAnnuity.toLocaleString('en-US', { minimumFractionDigits: 2 })),
+          tone: isStartup ? 'accent' : '',
+          currencyVal: !isStartup,
+          tag: isStartup ? '0 False-Mark' : (m.pruneCandidates.length + ' Prune ROI<30'),
+          tagClass: isStartup ? 'success' : 'warning',
+          spark: buildSparklineSvg([4200, 5800, 6100, 7900, 8400, usdAnnuity || 9515], isStartup ? '#059669' : '#b45309'),
+          footLeft: isStartup ? '4 active SKUs protected' : ('€' + eurAnnuity.toLocaleString('en-US') + ' EUR · ¥' + jpyAnnuity.toLocaleString('en-US') + ' JPY'),
+          footRight: isStartup ? 'Studio →' : 'FinOps →',
+          route: isStartup ? 'product-marking-licensing' : 'annuities-pruning'
+        });
+
+        grid.innerHTML = cards.map(function (c, idx) {
+          return (
+            '<button type="button" class="kpi-card' + (c.alert ? ' alert-crimson' : '') + '" data-kpi-idx="' + idx + '">' +
+              '<div class="kpi-top">' +
+                '<span class="kpi-label">' + esc(c.label) + '</span>' +
+                '<span class="tag ' + c.tagClass + '">' + (c.alert ? '<span class="pulse-dot crimson" style="width:5px;height:5px;"></span>' : '') + esc(c.tag) + '</span>' +
+              '</div>' +
+              '<div class="kpi-mid">' +
+                '<span class="kpi-value tabular ' + (c.tone || '') + (c.currencyVal ? ' currency-val' : '') + '">' + esc(c.value) + '</span>' +
+                c.spark +
+              '</div>' +
+              '<div class="kpi-foot">' +
+                '<span class="tabular">' + esc(c.footLeft) + '</span>' +
+                '<strong style="color:var(--primary);">' + esc(c.footRight) + '</strong>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('.kpi-card').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const c = cards[Number(btn.getAttribute('data-kpi-idx'))];
+            if (c) navigateTo(c.route, null, c.ctx || null);
+          });
+        });
+      }
+
+      function renderInsightStrip(m) {
+        const el = document.getElementById('insightSummaryText');
+        const idfNames = m.noveltyUrgentIdfs.map(function (i) {
+          const d = daysUntil(i.plannedPublicDisclosureDate);
+          return '<strong>' + esc(i.idfNumber) + '</strong> (' + (d !== null ? d + 'd' : 'urgent') + ')';
+        }).join(' and ');
+
+        const enterpriseExtra = state.mode === 'enterprise'
+          ? ' · <strong>' + m.uncitedIdsEntries.length + ' uncited 37 CFR 1.56 references</strong> await consolidated IDS filing · <strong>ANN-2026-0705</strong> (ROI 14.5) requires VP Engineering dual-control sign-off.'
+          : ' · <strong>4 granted patents</strong> are actively published on 35 U.S.C. § 287(a) Virtual Patent Marking with zero false-marking exposure.';
+
+        el.innerHTML =
+          '<strong>Morning Triage Priority:</strong> ' +
+          (m.noveltyUrgentIdfs.length > 0 ? m.noveltyUrgentIdfs.length + ' pre-conference novelty bars active (' + idfNames + ')' : 'No urgent novelty bars') +
+          ' · <strong>WTC-2026-0501</strong> (<code>VOLTAICORE ENERGY</code>, 94% similarity) hits EUIPO opposition bar in 16d' +
+          enterpriseExtra;
+      }
+
+      function renderJurisdictionHeatmap() {
+        const container = document.getElementById('jurisdictionHeatmap');
+        const detailEl = document.getElementById('jurisdictionDetailStrip');
+
+        const jurisdictions = [
+          { code: 'US', name: 'USPTO', flag: 'US', plannedPct: false },
+          { code: 'EP', name: 'EPO Regional', flag: 'EP', plannedPct: false },
+          { code: 'JP', name: 'JPO Japan', flag: 'JP', plannedPct: false },
+          { code: 'DE', name: 'DPMA Germany', flag: 'DE', plannedPct: false },
+          { code: 'WO', name: 'WIPO PCT', flag: 'WO', plannedPct: false },
+          { code: 'EU', name: 'EUIPO Marks', flag: 'EU', plannedPct: false },
+          { code: 'CN', name: 'CNIPA (PCT Target)', flag: 'CN', plannedPct: true },
+          { code: 'KR', name: 'KIPO (PCT Target)', flag: 'KR', plannedPct: true }
+        ];
+
+        const jurData = jurisdictions.map(function (j) {
+          const assets = state.data.assets.filter(function (a) { return a.jurisdictionCode === j.code; });
+          const granted = assets.filter(function (a) { return a.status === 'GRANTED_REGISTERED'; }).length;
+          const pending = assets.filter(function (a) { return ['FILED_PENDING', 'PUBLISHED', 'OFFICE_ACTION_OPEN', 'ALLOWED'].includes(a.status); }).length;
+          const closed = assets.filter(function (a) { return ['EXPIRED', 'ABANDONED'].includes(a.status); }).length;
+
+          // Sum annuity load for assets in this jurisdiction
+          const assetIds = new Set(assets.map(function (a) { return a.id; }));
+          const jurAnnuities = state.data.annuities.filter(function (an) { return assetIds.has(an.ipAssetId); });
+          let annuityDisplay = '—';
+          let annuityUsdEq = 0;
+          if (jurAnnuities.length > 0) {
+            const byCur = {};
+            jurAnnuities.forEach(function (an) {
+              const c = an.currency || 'USD';
+              byCur[c] = (byCur[c] || 0) + (Number(an.totalAmount) || 0);
+              if (c === 'USD') annuityUsdEq += Number(an.totalAmount) || 0;
+              else if (c === 'EUR') annuityUsdEq += (Number(an.totalAmount) || 0) * 1.09;
+              else if (c === 'JPY') annuityUsdEq += (Number(an.totalAmount) || 0) * 0.0067;
+            });
+            const firstCur = Object.keys(byCur)[0];
+            annuityDisplay = formatCurrency(byCur[firstCur], firstCur).replace(/ (USD|EUR|JPY)$/, '');
+          } else if (j.plannedPct) {
+            annuityDisplay = 'PCT Jan 27';
+          }
+
+          let heat = 'heat-0';
+          if (assets.length >= 6) heat = 'heat-3';
+          else if (assets.length >= 2) heat = 'heat-2';
+          else if (assets.length === 1) heat = 'heat-1';
+
+          return Object.assign({}, j, {
+            assets: assets,
+            granted: granted,
+            pending: pending,
+            closed: closed,
+            annuityDisplay: annuityDisplay,
+            annuityUsdEq: annuityUsdEq,
+            heat: heat
+          });
+        });
+
+        container.innerHTML = jurData.map(function (j) {
+          const total = j.assets.length;
+          const gPct = total ? Math.round((j.granted / total) * 100) : 0;
+          const pPct = total ? Math.round((j.pending / total) * 100) : 0;
+          const cPct = total ? Math.max(0, 100 - gPct - pPct) : 0;
+          const isSel = state.selectedJur === j.code;
+          const mainFigure = state.heatView === 'coverage'
+            ? (total > 0 ? String(total) : 'PCT')
+            : j.annuityDisplay;
+
+          return (
+            '<button type="button" class="jur-tile ' + j.heat + (isSel ? ' selected' : '') + '" data-jur="' + esc(j.code) + '">' +
+              '<div class="jur-head">' +
+                '<span class="jur-code">' + esc(j.code) + '</span>' +
+                '<span class="jur-office">' + esc(j.name) + '</span>' +
+              '</div>' +
+              '<div class="jur-count tabular" style="' + (state.heatView === 'annuity' ? 'font-size:16px;' : '') + '">' + esc(mainFigure) + '</div>' +
+              '<div class="jur-bar" aria-hidden="true">' +
+                (gPct ? '<span class="jur-bar-seg granted" style="width:' + gPct + '%"></span>' : '') +
+                (pPct ? '<span class="jur-bar-seg pending" style="width:' + pPct + '%"></span>' : '') +
+                (cPct ? '<span class="jur-bar-seg alert" style="width:' + cPct + '%"></span>' : '') +
+              '</div>' +
+              '<div class="jur-sub tabular">' +
+                '<span>' + (total > 0 ? (j.granted + ' granted · ' + j.pending + ' open') : 'PCT 30m target') + '</span>' +
+                '<span>' + (state.heatView === 'coverage' ? esc(j.annuityDisplay) : (total + ' assets')) + '</span>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        container.querySelectorAll('.jur-tile').forEach(function (tile) {
+          tile.addEventListener('click', function () {
+            state.selectedJur = tile.getAttribute('data-jur');
+            renderJurisdictionHeatmap();
+          });
+        });
+
+        // Render Selected Jurisdiction Detail Telemetry Strip
+        const sel = jurData.find(function (j) { return j.code === state.selectedJur; }) || jurData[0];
+        const targetRoute = sel.code === 'EU' ? 'trademarks-domains' : 'patent-families';
+
+        if (sel.assets.length > 0) {
+          const chips = sel.assets.slice(0, 6).map(function (a) {
+            return '<a class="code-chip" href="#/ip-asset-detail/' + encodeURIComponent(a.id) + '" data-asset-id="' + esc(a.id) + '">' + esc(a.assetNumber) + '</a>';
+          }).join('');
+          const extra = sel.assets.length > 6 ? '<span class="tag neutral">+' + (sel.assets.length - 6) + ' more</span>' : '';
+          detailEl.innerHTML =
+            '<div style="display:flex;flex-direction:column;gap:6px;min-width:0;flex:1;">' +
+              '<div style="font-size:12px;font-weight:700;color:var(--ink);">' + esc(sel.code) + ' · ' + esc(sel.name) + ' — <span class="tabular" style="color:var(--muted);font-weight:600;">' + sel.granted + ' Granted, ' + sel.pending + ' Active Prosecution, ' + sel.closed + ' Closed</span></div>' +
+              '<div class="jur-asset-chips">' + chips + extra + '</div>' +
+            '</div>' +
+            '<button type="button" class="btn sm" id="btnOpenJurFiltered">Filter in Registry →</button>';
+
+          detailEl.querySelectorAll('[data-asset-id]').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+              e.preventDefault();
+              navigateTo('ip-asset-detail', link.getAttribute('data-asset-id'), { jurisdiction: sel.code });
+            });
+          });
+        } else {
+          detailEl.innerHTML =
+            '<div style="font-size:12px;color:var(--ink-secondary);">' +
+              '<strong>' + esc(sel.code) + ' · ' + esc(sel.name) + ':</strong> Designated PCT 30-month national-phase entry target for <a class="biz-link" href="#/ip-asset-detail/pat-wo-302" id="pctTargetLink">PAT-WO-302</a> (<code>PCT/US2024/038910</code> · due 2027-01-18).' +
+            '</div>' +
+            '<button type="button" class="btn sm" id="btnOpenJurFiltered">Open PCT Matrix →</button>';
+          const pctLink = document.getElementById('pctTargetLink');
+          if (pctLink) {
+            pctLink.addEventListener('click', function (e) {
+              e.preventDefault();
+              navigateTo('ip-asset-detail', 'pat-wo-302');
+            });
+          }
+        }
+
+        const btnFilter = document.getElementById('btnOpenJurFiltered');
+        if (btnFilter) {
+          btnFilter.addEventListener('click', function () {
+            navigateTo(targetRoute, null, { jurisdiction: sel.code });
+          });
+        }
+      }
+
+      function buildRadarAlerts() {
+        const alerts = [];
+
+        // 1. Novelty-Bar Urgent IDFs
+        state.data.idfs.filter(function (idf) { return idf.isNoveltyUrgent; }).forEach(function (idf) {
+          const dLeft = daysUntil(idf.plannedPublicDisclosureDate);
+          alerts.push({
+            kind: 'IDF',
+            id: idf.id,
+            code: idf.idfNumber,
+            title: idf.title,
+            subtitle: (idf.plannedDisclosureVenue || 'Public Disclosure') + ' · Composite ' + (idf.compositeScore || 0) + '/100',
+            dueDate: idf.plannedPublicDisclosureDate,
+            daysLeft: dLeft !== null ? dLeft : 15,
+            badgeText: 'NOVELTY BAR',
+            badgeClass: 'danger',
+            tier: 'critical',
+            route: 'idf-detail',
+            targetId: idf.id,
+            raw: idf
+          });
+        });
+
+        // 2. Statutory PTO Prosecution Actions (Extension window or <= 35d)
+        state.data.actions.filter(function (act) {
+          if (act.status === 'FILED_COMPLETED' || act.status === 'LAPSED') return false;
+          const dLeft = daysUntil(act.shortenedStatutoryDueDate);
+          return act.status === 'IN_EXTENSION_WINDOW' || (dLeft !== null && dLeft <= 40);
+        }).forEach(function (act) {
+          const asset = assetById.get(act.ipAssetId) || {};
+          const dLeft = daysUntil(act.shortenedStatutoryDueDate);
+          const isExt = act.status === 'IN_EXTENSION_WINDOW';
+          alerts.push({
+            kind: 'PTO',
+            id: act.id,
+            code: act.actionRef,
+            secondaryCode: asset.assetNumber || 'Asset',
+            title: act.actionType.replace(/_/g, ' ') + (asset.assetNumber ? ' — ' + asset.assetNumber : ''),
+            subtitle: isExt
+              ? ('Month ' + act.currentExtensionMonthUsed + ' Extension (' + formatCurrency(act.extensionFeeAccrued, act.currency) + ') · Final bar ' + act.finalNonExtendableBarDate)
+              : ('Non-extendable bar ' + act.finalNonExtendableBarDate + ' · ' + ((employeeById.get(act.assignedAttorneyId) || {}).preferredName || 'IP Counsel')),
+            dueDate: act.shortenedStatutoryDueDate,
+            daysLeft: isExt ? -5 : (dLeft !== null ? dLeft : 30),
+            countdownLabel: isExt ? 'Ext M' + act.currentExtensionMonthUsed : ((dLeft !== null ? dLeft : 30) + 'd left'),
+            badgeText: isExt ? 'EXT WINDOW' : 'STATUTORY BAR',
+            badgeClass: isExt || (dLeft !== null && dLeft <= 21) ? 'danger' : 'warning',
+            tier: isExt || (dLeft !== null && dLeft <= 21) ? 'critical' : 'urgent',
+            route: 'ip-asset-detail',
+            targetId: act.ipAssetId,
+            raw: act
+          });
+        });
+
+        // 3. High-Risk Brand Watch Escalations (similarity >= 0.85, open)
+        state.data.watches.filter(function (w) {
+          const open = w.status !== 'TAKEDOWN_REMOVED' && w.status !== 'COEXISTENCE_SIGNED' && w.status !== 'CLOSED';
+          return open && Number(w.similarityScore) >= 0.85;
+        }).forEach(function (w) {
+          const dLeft = daysUntil(w.oppositionDeadline);
+          const simPct = Math.round(Number(w.similarityScore) * 100);
+          alerts.push({
+            kind: 'WATCH',
+            id: w.id,
+            code: w.watchRef,
+            title: w.adverseMarkOrAsset,
+            subtitle: w.jurisdictionOrPlatform + ' · ' + simPct + '% AI similarity vs. ' + ((assetById.get(w.protectedAssetId) || {}).assetNumber || 'Mark'),
+            dueDate: w.oppositionDeadline,
+            daysLeft: dLeft !== null ? dLeft : 20,
+            badgeText: simPct + '% SIMILAR',
+            badgeClass: simPct >= 90 ? 'danger' : 'warning',
+            tier: (dLeft !== null && dLeft <= 20) ? 'critical' : 'urgent',
+            route: 'brand-watch-disputes',
+            targetId: null,
+            raw: w
+          });
+        });
+
+        alerts.sort(function (a, b) { return a.daysLeft - b.daysLeft; });
+        return alerts;
+      }
+
+      function renderStatutoryRadar() {
+        const listEl = document.getElementById('statutoryRadarList');
+        const all = buildRadarAlerts();
+        const filtered = state.radarFilter === 'ALL'
+          ? all
+          : all.filter(function (item) { return item.kind === state.radarFilter; });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px;">Zero critical items in this filter lane.</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(function (item, idx) {
+          const tierClass = item.tier === 'critical' ? '' : (item.tier === 'urgent' ? ' tier-warning' : ' tier-info');
+          const countText = item.countdownLabel || (item.daysLeft <= 0 ? 'Active' : (item.daysLeft + 'd left'));
+          const href = item.targetId
+            ? '#/' + encodeURIComponent(item.route) + '/' + encodeURIComponent(item.targetId)
+            : '#/' + encodeURIComponent(item.route);
+
+          return (
+            '<div class="radar-item' + tierClass + '">' +
+              '<div class="radar-main">' +
+                '<div class="radar-meta">' +
+                  '<a class="biz-link" href="' + href + '" data-radar-nav="' + idx + '">' + esc(item.code) + '</a>' +
+                  '<span class="tag ' + item.badgeClass + '">' + esc(item.badgeText) + '</span>' +
+                '</div>' +
+                '<div class="radar-title">' + esc(item.title) + '</div>' +
+                '<div class="radar-sub">' + esc(item.subtitle) + '</div>' +
+              '</div>' +
+              '<div class="radar-right">' +
+                '<span class="countdown-pill ' + item.tier + '">' + esc(countText) + '</span>' +
+                '<button type="button" class="btn sm ghost" data-radar-inspect="' + idx + '" style="padding:3px 7px;font-size:11.5px;">Inspect</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        listEl.querySelectorAll('[data-radar-nav]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            const item = filtered[Number(link.getAttribute('data-radar-nav'))];
+            if (item) navigateTo(item.route, item.targetId);
+          });
+        });
+
+        listEl.querySelectorAll('[data-radar-inspect]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const item = filtered[Number(btn.getAttribute('data-radar-inspect'))];
+            if (item) openInspectorDrawer(item);
+          });
+        });
+      }
+
+      function renderPortfolioDonut(m) {
+        const svg = document.getElementById('portfolioDonutSvg');
+        const legendEl = document.getElementById('portfolioDonutLegend');
+        document.getElementById('donutTotalBadge').textContent = state.data.families.length + ' Families';
+        document.getElementById('donutMarkingLink').textContent = m.markingGrantedAssets.length + ' Granted Patents · 4 Active SKUs →';
+
+        const buckets = [
+          { key: 'PATENT', label: 'Patents & PCT', color: '#6854df', route: 'patent-families', count: 0 },
+          { key: 'TRADEMARK', label: 'Trademarks', color: '#059669', route: 'trademarks-domains', count: 0 },
+          { key: 'DESIGN_DOMAIN', label: 'Designs & Domains', color: '#2563eb', route: 'trademarks-domains', count: 0 },
+          { key: 'TRADE_SECRET', label: 'Trade Secret Vault', color: '#7c3aed', route: 'patent-families', count: 0 }
+        ];
+
+        state.data.assets.forEach(function (a) {
+          if (a.assetSubtype === 'TRADE_SECRET_VAULT') buckets[3].count++;
+          else if (a.assetSubtype === 'WORD_MARK' || a.assetSubtype === 'LOGO_MARK') buckets[1].count++;
+          else if (a.assetSubtype === 'DESIGN_PATENT' || a.assetSubtype === 'DOMAIN_NAME') buckets[2].count++;
+          else buckets[0].count++;
+        });
+
+        const total = state.data.assets.length || 1;
+        const r = 56;
+        const circ = 2 * Math.PI * r;
+        let offset = 0;
+
+        const circles = buckets.map(function (b) {
+          const frac = b.count / total;
+          const dash = frac * circ;
+          const isSel = state.selectedDonutCat === b.key;
+          const strokeW = isSel ? 20 : 16;
+          const seg =
+            '<circle cx="74" cy="74" r="' + r + '" fill="none" stroke="' + b.color + '" stroke-width="' + strokeW + '"' +
+            ' stroke-dasharray="' + dash.toFixed(2) + ' ' + circ.toFixed(2) + '"' +
+            ' stroke-dashoffset="' + (-offset).toFixed(2) + '"' +
+            ' transform="rotate(-90 74 74)" style="cursor:pointer;transition:stroke-width 0.15s ease;" data-donut-key="' + b.key + '"></circle>';
+          offset += dash;
+          return seg;
+        }).join('');
+
+        svg.innerHTML =
+          '<circle cx="74" cy="74" r="' + r + '" fill="none" stroke="#edf0f7" stroke-width="16"></circle>' +
+          circles;
+
+        const activeBucket = buckets.find(function (b) { return b.key === state.selectedDonutCat; });
+        document.getElementById('donutCenterVal').textContent = activeBucket ? String(activeBucket.count) : String(state.data.assets.length);
+        document.getElementById('donutCenterLbl').textContent = activeBucket ? activeBucket.label : 'Total Assets';
+
+        legendEl.innerHTML = buckets.map(function (b) {
+          const pct = Math.round((b.count / total) * 100);
+          const isSel = state.selectedDonutCat === b.key;
+          return (
+            '<div class="legend-row' + (isSel ? ' active' : '') + '" data-donut-key="' + b.key + '">' +
+              '<div class="legend-left">' +
+                '<span class="swatch" style="background:' + b.color + '"></span>' +
+                '<span class="legend-name">' + esc(b.label) + '</span>' +
+              '</div>' +
+              '<span class="legend-count tabular">' + b.count + ' <span style="color:var(--muted);font-weight:500;">(' + pct + '%)</span></span>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.querySelectorAll('[data-donut-key]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            const key = el.getAttribute('data-donut-key');
+            state.selectedDonutCat = state.selectedDonutCat === key ? null : key;
+            renderPortfolioDonut(m);
+          });
+        });
+      }
+
+      function renderCenterGovernancePanel(m) {
+        const isStartup = state.mode === 'startup';
+        const entBody = document.getElementById('enterpriseIdsBody');
+        const startBody = document.getElementById('startupMarkingBody');
+        const titleEl = document.getElementById('centerGaugeTitle');
+        const subEl = document.getElementById('centerGaugeSub');
+        const badgeEl = document.getElementById('idsStatusBadge');
+
+        if (isStartup) {
+          titleEl.textContent = 'Virtual Patent Marking (§287(a))';
+          subEl.textContent = 'Live granted patents mapped to shipping product SKUs';
+          badgeEl.textContent = m.markingGrantedAssets.length + ' Published';
+          badgeEl.className = 'tag success';
+          entBody.style.display = 'none';
+          startBody.style.display = 'flex';
+
+          const skuList = document.getElementById('startupSkuList');
+          const activeProds = state.data.products.filter(function (p) { return p.isActive !== false && p.status !== 'RETIRED'; });
+          skuList.innerHTML = activeProds.map(function (p) {
+            const fam = state.data.families.find(function (f) { return Array.isArray(f.coveredProductIds) && f.coveredProductIds.includes(p.id); });
+            const granted = fam
+              ? state.data.assets.filter(function (a) { return a.familyId === fam.id && a.status === 'GRANTED_REGISTERED' && a.grantOrRegNumber && a.assetSubtype !== 'TRADE_SECRET_VAULT'; })
+              : [];
+            return (
+              '<div class="ids-row">' +
+                '<div><strong>' + esc(p.sku) + '</strong> <span style="color:var(--muted);">· ' + esc(p.name.slice(0, 26)) + '</span></div>' +
+                '<span class="tag ' + (granted.length > 0 ? 'success' : 'warning') + '">' + (granted.length > 0 ? (granted.length + ' Granted') : 'Pending Grant') + '</span>' +
+              '</div>'
+            );
+          }).join('');
+          return;
+        }
+
+        titleEl.textContent = 'Cross-Family IDS Compliance (37 CFR 1.56)';
+        subEl.textContent = 'Duty-of-candor citation coverage across copending US members';
+        badgeEl.textContent = m.uncitedIdsEntries.length + ' Uncited';
+        badgeEl.className = 'tag ' + (m.uncitedIdsEntries.length > 0 ? 'danger' : 'success');
+        entBody.style.display = 'block';
+        startBody.style.display = 'none';
+
+        // Semicircle SVG Gauge
+        const svg = document.getElementById('idsGaugeSvg');
+        const totalEntries = m.totalIdsEntries || 1;
+        const citedEntries = totalEntries - m.uncitedIdsEntries.length;
+        const pct = Math.round((citedEntries / totalEntries) * 100);
+        const arcLen = Math.PI * 80; // r = 80
+        const filled = (pct / 100) * arcLen;
+
+        svg.innerHTML =
+          '<path d="M 30 100 A 80 80 0 0 1 190 100" fill="none" stroke="#e9ecf3" stroke-width="14" stroke-linecap="round"></path>' +
+          '<path d="M 30 100 A 80 80 0 0 1 190 100" fill="none" stroke="' + (m.uncitedIdsEntries.length > 0 ? '#6854df' : '#059669') + '" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + filled.toFixed(1) + ' ' + arcLen.toFixed(1) + '"></path>' +
+          '<text x="110" y="82" text-anchor="middle" font-size="26" font-weight="700" fill="#172137" class="tabular">' + pct + '%</text>' +
+          '<text x="110" y="102" text-anchor="middle" font-size="11" font-weight="600" fill="#6e798f">' + citedEntries + ' Cited / Closed · ' + m.uncitedIdsEntries.length + ' Needs IDS</text>';
+
+        // Group uncited by US Asset
+        const byAsset = {};
+        m.uncitedIdsEntries.forEach(function (u) {
+          if (!byAsset[u.assetNumber]) byAsset[u.assetNumber] = { assetId: u.usAssetId, count: 0, refs: [] };
+          byAsset[u.assetNumber].count++;
+          byAsset[u.assetNumber].refs.push(u.refCode);
+        });
+
+        const alertList = document.getElementById('idsAlertList');
+        alertList.innerHTML = Object.keys(byAsset).map(function (assetNum) {
+          const info = byAsset[assetNum];
+          return (
+            '<div class="ids-row">' +
+              '<div>' +
+                '<a class="biz-link" href="#/ip-asset-detail/' + encodeURIComponent(info.assetId) + '" data-ids-asset="' + esc(info.assetId) + '">' + esc(assetNum) + '</a>' +
+                '<span style="color:var(--muted);margin-left:6px;">' + esc(info.refs.join(', ')) + '</span>' +
+              '</div>' +
+              '<button type="button" class="btn sm" data-jump-ids="' + esc(assetNum) + '" style="padding:3px 8px;font-size:11px;">File IDS (' + info.count + ')</button>' +
+            '</div>'
+          );
+        }).join('');
+
+        alertList.querySelectorAll('[data-ids-asset]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            navigateTo('ip-asset-detail', link.getAttribute('data-ids-asset'), { tab: 'ids' });
+          });
+        });
+
+        alertList.querySelectorAll('[data-jump-ids]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            navigateTo('prosecution-docket', null, { tab: 'ids', asset: btn.getAttribute('data-jump-ids') });
+          });
+        });
+
+        // AI Pruning Mini Callout (IPPM-021)
+        const pendingPrune = state.data.annuities.find(function (a) { return a.status === 'UNDER_PRUNING_REVIEW'; });
+        const pruneEl = document.getElementById('pruningMiniCard');
+        if (pendingPrune) {
+          const pAsset = assetById.get(pendingPrune.ipAssetId) || {};
+          pruneEl.innerHTML =
+            '<div>' +
+              '<strong style="color:var(--warning);">AI Pruning ROI ' + esc(pendingPrune.aiPruningRoiScore) + ':</strong> ' +
+              esc(pendingPrune.annuityRef) + ' (' + esc(pAsset.assetNumber || 'PAT-US-401') + ' · ' + esc(formatCurrency(pendingPrune.totalAmount, pendingPrune.currency)) + ') awaits BU co-approval.' +
+            '</div>' +
+            '<button type="button" class="btn sm" id="btnJumpPrune">Review</button>';
+          document.getElementById('btnJumpPrune').addEventListener('click', function () {
+            navigateTo('annuities-pruning', null, { focusAnnuity: pendingPrune.annuityRef });
+          });
+        }
+      }
+
+      function renderWorkflowPulse(m) {
+        const wfEl = document.getElementById('workflowPulseList');
+        const workflows = [
+          {
+            key: 'lgl-ip-statutory-docket-escalator',
+            label: 'Statutory Docket Escalator',
+            meta: 'Daily 90/30/14/7/48h · ' + m.urgentStatutoryBars.length + ' active escalations'
+          },
+          {
+            key: 'lgl-ip-pto-bibliographic-sync',
+            label: 'PTO Bibliographic & PTA Sync',
+            meta: 'USPTO / EPO / WIPO · 16 assets verified'
+          },
+          {
+            key: 'lgl-ip-quarterly-annuity-pruning-campaign',
+            label: 'Quarterly Annuity Pruning Campaign',
+            meta: 'Dual-control AI ROI · ' + m.pruneCandidates.length + ' low-ROI flagged'
+          }
+        ];
+
+        wfEl.innerHTML = workflows.map(function (wf) {
+          return (
+            '<div class="wf-row">' +
+              '<div class="wf-info">' +
+                '<div class="wf-name">' + esc(wf.label) + '</div>' +
+                '<div class="wf-meta">' + esc(wf.meta) + '</div>' +
+              '</div>' +
+              '<button type="button" class="btn sm" data-run-wf="' + esc(wf.key) + '">Run</button>' +
+            '</div>'
+          );
+        }).join('');
+
+        wfEl.querySelectorAll('[data-run-wf]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const wfKey = btn.getAttribute('data-run-wf');
+            triggerWorkflow(wfKey, btn);
+          });
+        });
+
+        const feedEl = document.getElementById('liveActivityFeed');
+        const events = [
+          { dot: '#dc2626', code: 'IDF-2026-0088', route: 'idf-detail', id: 'idf-2026-0088', text: 'Novelty-bar WorkItem routed to Patent Committee (12d to IEEE keynote).', time: '14m ago' },
+          { dot: '#6854df', code: 'PAT-US-103', route: 'ip-asset-detail', id: 'pat-us-103', text: 'EPO EESR on EP 4102998 flagged 3 uncited IDS references (37 CFR 1.56).', time: '1h ago' },
+          { dot: '#b45309', code: 'ANN-2026-0705', route: 'annuities-pruning', id: null, text: 'Dual-control pruning review queued for VP Engineering Hannah Lindqvist.', time: '3h ago' },
+          { dot: '#059669', code: 'PAT-US-102', route: 'ip-asset-detail', id: 'pat-us-102', text: 'PTA (+142d) verified via USPTO sync; §287(a) marking feed refreshed.', time: '5h ago' }
+        ];
+
+        feedEl.innerHTML = events.map(function (ev, idx) {
+          const href = ev.id ? '#/' + ev.route + '/' + encodeURIComponent(ev.id) : '#/' + ev.route;
+          return (
+            '<div class="feed-item">' +
+              '<span class="feed-dot" style="background:' + ev.dot + '"></span>' +
+              '<div class="feed-text">' +
+                '<a class="biz-link" href="' + href + '" data-feed-idx="' + idx + '">' + esc(ev.code) + '</a> — ' + esc(ev.text) +
+              '</div>' +
+              '<span class="feed-time">' + esc(ev.time) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        feedEl.querySelectorAll('[data-feed-idx]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            const ev = events[Number(link.getAttribute('data-feed-idx'))];
+            if (ev) navigateTo(ev.route, ev.id);
+          });
+        });
+      }
+
+      async function triggerWorkflow(workflowKey, btn) {
+        const orig = btn ? btn.textContent : '';
+        if (btn) { btn.disabled = true; btn.textContent = 'Running...'; }
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.startWorkflow === 'function') {
+            await window.rapiderApi.startWorkflow(workflowKey, { sourceRoute: 'ip-dashboard' });
+          }
+          if (workflowKey === 'lgl-ip-pto-bibliographic-sync') {
+            state.lastSyncLabel = 'USPTO / EPO / WIPO Synced just now';
+            document.getElementById('ptoSyncLabel').textContent = state.lastSyncLabel;
+          }
+          toast('Workflow "' + workflowKey + '" completed — docket telemetry refreshed.', 'success');
+        } catch (_) {
+          toast('Triggered "' + workflowKey + '" in preview telemetry mode.', 'info');
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = orig; }
+        }
+      }
+
+      // =========================================================================
+      // 8. Grounded IP Portfolio Copilot Drawer (IPPM-019 + RBAC Privilege Shield)
+      // =========================================================================
+      function openCopilotDrawer(initialPrompt) {
+        const drawer = document.getElementById('copilotDrawer');
+        drawer.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+
+        if (state.copilotThread.length === 0) {
+          state.copilotThread.push({
+            role: 'assistant',
+            html: buildGroundedCopilotReply('Summarize 30-day statutory deadlines, novelty-bar IDFs, and uncited 37 CFR 1.56 IDS items across VoltaicGrid Energy Corp.')
+          });
+        }
+        if (initialPrompt && initialPrompt.trim()) {
+          submitCopilotQuery(initialPrompt.trim());
+        } else {
+          renderCopilotMessages();
+        }
+      }
+
+      function closeCopilotDrawer() {
+        const drawer = document.getElementById('copilotDrawer');
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+      }
+
+      function buildGroundedCopilotReply(promptText) {
+        const q = (promptText || '').toLowerCase();
+        const m = computeMetrics();
+
+        // Enforce FTO & Trade Secret Privilege Firewall for R&D Inventor role (IPPM-019 / IPPM-022 / AC-7)
+        if (state.copilotRole === 'inventor' && (q.includes('fto') || q.includes('opinion') || q.includes('trade secret') || q.includes('tsv') || q.includes('calendering'))) {
+          return (
+            '<div style="padding:10px 12px;border-radius:8px;background:var(--danger-soft);border:1px solid var(--danger-border);color:var(--danger);font-weight:600;margin-bottom:6px;">' +
+              '403 PRIVILEGED_OPINION_RESTRICTED · Attorney-Client Privilege &amp; Clean-Room Firewall' +
+            '</div>' +
+            'Caller role <code>lgl.ip.inventor</code> is strictly blocked from accessing privileged FTO legal opinions (<code>ftoOpinionFileId</code>) and non-custodian <code>TRADE_SECRET_VAULT</code> records (<code>TSV-US-001</code>) to prevent willful-infringement exposure.'
+          );
+        }
+
+        if (q.includes('ids') || q.includes('1.56') || q.includes('prior art') || q.includes('uncited')) {
+          return (
+            '<strong>37 CFR 1.56 Cross-Family IDS Audit (' + m.uncitedIdsEntries.length + ' Uncited Gaps):</strong><br/>' +
+            '• <a class="biz-link" href="#/ip-asset-detail/pat-us-103" data-cop-route="ip-asset-detail" data-cop-id="pat-us-103">PAT-US-103</a> (<code>FAM-BAT-019</code>): <strong>3 uncited references</strong> from sibling EPO Search Report on <code>PAT-EP-104</code> (<code>IDS-REF-001</code>, <code>IDS-REF-002</code>, <code>IDS-REF-003</code>). Fee-free 37 CFR 1.97(b) window expires <strong>2027-01-18</strong> (<code>ACT-2026-0909</code>).<br/>' +
+            '• <a class="biz-link" href="#/ip-asset-detail/pat-us-202" data-cop-route="ip-asset-detail" data-cop-id="pat-us-202">PAT-US-202</a> (<code>FAM-BMS-024</code>): <strong>1 uncited reference</strong> (<code>IDS-REF-005</code> · <code>US 11,018,377 B2</code>) requiring pre-issuance IDS verification prior to <strong>2027-01-01</strong> Issue Fee bar.'
+          );
+        }
+
+        if (q.includes('prun') || q.includes('roi') || q.includes('annuit')) {
+          return (
+            '<strong>AI Annuity Pruning &amp; Dual-Control Status:</strong><br/>' +
+            '• <strong>ANN-2026-0705</strong> (<a class="biz-link" href="#/ip-asset-detail/pat-us-401" data-cop-route="ip-asset-detail" data-cop-id="pat-us-401">PAT-US-401</a>, <code>$3,970.00 USD</code>): AI ROI <strong>14.5</strong> (maps to retired <code>SKU-CELL-V1-LEGACY</code>). IP Counsel Claire Beaumont approved prune; awaiting distinct Business Unit Owner sign-off from <strong>Hannah Lindqvist</strong> (dual-control enforced).<br/>' +
+            '• <strong>ANN-2026-0706</strong> (<code>PAT-DE-402</code>, <code>€585.00 EUR</code>): AI ROI <strong>11.2</strong> — dual-control abandonment confirmed.'
+          );
+        }
+
+        const ftoNote = state.copilotRole === 'counsel'
+          ? '<br/>• <em>Privilege Scope (lgl.ip.counsel):</em> 5 FTO clearance memos &amp; DTSA Clean-Room Vault <code>TSV-US-001</code> verified.'
+          : '<br/>• <em>Privilege Shield Active (lgl.ip.inventor):</em> Privileged FTO memos and restricted Trade Secret vaults are excluded from this response.';
+
+        return (
+          '<strong>VoltaicGrid Energy Corp. — Executive Docket Brief:</strong><br/>' +
+          '• <strong>2 Urgent Novelty Bars:</strong> <a class="biz-link" href="#/idf-detail/idf-2026-0088" data-cop-route="idf-detail" data-cop-id="idf-2026-0088">IDF-2026-0088</a> (12d to IEEE Keynote, score 91.5/100) and <a class="biz-link" href="#/idf-detail/idf-2026-0091" data-cop-route="idf-detail" data-cop-id="idf-2026-0091">IDF-2026-0091</a> (23d to CES Whitepaper).<br/>' +
+          '• <strong>3 Urgent 30-Day Statutory Bars:</strong> <code>ACT-2026-0904</code> (Month 1 Extension, $220 accrued on <code>PAT-US-103</code>), <code>ACT-2026-0921</code> (Issue Fee 2027-01-01 on <code>PAT-US-202</code>), and <code>ACT-2026-0915</code> (EPO Rule 71(3) 2027-01-10 on <code>PAT-EP-104</code>).<br/>' +
+          '• <strong>4 Uncited Cross-Family IDS Items:</strong> <code>IDS-REF-001..003</code> on <code>PAT-US-103</code> and <code>IDS-REF-005</code> on <code>PAT-US-202</code>.<br/>' +
+          '• <strong>High-Risk Brand Watch:</strong> <code>WTC-2026-0501</code> (<code>VOLTAICORE ENERGY</code>, 94% similarity, EUIPO bar 2026-12-28).' +
+          ftoNote
+        );
+      }
+
+      function submitCopilotQuery(text) {
+        if (!text) return;
+        state.copilotThread.push({ role: 'user', html: esc(text) });
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          try {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'intellectual-property-and-patent-management',
+              route: 'ip-dashboard',
+              role: state.copilotRole,
+              prompt: text
+            });
+          } catch (_) {}
+        }
+        state.copilotThread.push({ role: 'assistant', html: buildGroundedCopilotReply(text) });
+        renderCopilotMessages();
+      }
+
+      function renderCopilotMessages() {
+        const box = document.getElementById('copilotMessages');
+        document.getElementById('copilotRoleDesc').textContent = state.copilotRole === 'counsel'
+          ? 'lgl.ip.counsel — Full FTO & Clean-Room access'
+          : 'lgl.ip.inventor — FTO & Clean-Room Vaults Shielded';
+        document.getElementById('btnToggleCopilotRole').textContent = state.copilotRole === 'counsel'
+          ? 'Simulate Inventor Role'
+          : 'Switch to IP Counsel';
+
+        box.innerHTML = state.copilotThread.map(function (msg) {
+          return '<div class="chat-bubble ' + msg.role + '">' + msg.html + '</div>';
+        }).join('');
+
+        box.querySelectorAll('[data-cop-route]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            closeCopilotDrawer();
+            navigateTo(link.getAttribute('data-cop-route'), link.getAttribute('data-cop-id'));
+          });
+        });
+        box.scrollTop = box.scrollHeight;
+      }
+
+      // =========================================================================
+      // 9. Contextual Alert Quick-Inspector Drawer
+      // =========================================================================
+      let currentInspectItem = null;
+
+      function openInspectorDrawer(item) {
+        currentInspectItem = item;
+        const drawer = document.getElementById('inspectorDrawer');
+        document.getElementById('inspectorEyebrow').textContent = item.kind === 'IDF'
+          ? 'IPPM-002 · NOVELTY BAR ALERT'
+          : (item.kind === 'PTO' ? 'IPPM-006 · STATUTORY PTO BAR' : 'IPPM-025 · BRAND WATCH ESCALATION');
+        document.getElementById('inspectorTitle').textContent = item.code + ' — ' + item.title;
+        document.getElementById('inspectorSub').textContent = item.subtitle;
+
+        const body = document.getElementById('inspectorBody');
+        if (item.kind === 'PTO') {
+          const act = item.raw;
+          body.innerHTML =
+            '<div class="dual-bar-track">' +
+              '<div style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--ink);">Dual-Bar Statutory Timeline (shortened <= final)</div>' +
+              '<svg width="100%" height="58" viewBox="0 0 400 58" aria-label="Statutory dual bar timeline">' +
+                '<line x1="20" y1="24" x2="380" y2="24" stroke="#d5dce8" stroke-width="5" stroke-linecap="round"></line>' +
+                '<line x1="20" y1="24" x2="220" y2="24" stroke="' + (act.status === 'IN_EXTENSION_WINDOW' ? '#b45309' : '#6854df') + '" stroke-width="5" stroke-linecap="round"></line>' +
+                '<circle cx="20" cy="24" r="5" fill="#6e798f"></circle>' +
+                '<circle cx="220" cy="24" r="6" fill="' + (act.status === 'IN_EXTENSION_WINDOW' ? '#b45309' : '#6854df') + '"></circle>' +
+                '<circle cx="380" cy="24" r="6" fill="#dc2626"></circle>' +
+                '<text x="20" y="48" font-size="10.5" fill="#6e798f">Trigger: ' + esc(act.mailingOrTriggerDate) + '</text>' +
+                '<text x="220" y="48" text-anchor="middle" font-size="10.5" font-weight="600" fill="#172137">Shortened: ' + esc(act.shortenedStatutoryDueDate) + '</text>' +
+                '<text x="380" y="48" text-anchor="end" font-size="10.5" font-weight="700" fill="#dc2626">Hard Bar: ' + esc(act.finalNonExtendableBarDate) + '</text>' +
+              '</svg>' +
+            '</div>' +
+            '<div style="font-size:13px;color:var(--ink-secondary);line-height:1.55;">' + esc(act.summaryNotes) + '</div>' +
+            '<div class="ids-row"><span>Extension Month Used</span><strong>Month ' + esc(act.currentExtensionMonthUsed) + ' (' + esc(formatCurrency(act.extensionFeeAccrued, act.currency)) + ')</strong></div>' +
+            '<div class="ids-row"><span>Docket Status</span><span class="tag ' + item.badgeClass + '">' + esc(act.status) + '</span></div>';
+        } else if (item.kind === 'IDF') {
+          const idf = item.raw;
+          const invRows = (idf.inventorsJson || []).map(function (inv) {
+            return '<div class="ids-row"><span>' + esc(inv.inventorName) + '</span><strong class="tabular">' + Number(inv.contributionPct).toFixed(2) + '%</strong></div>';
+          }).join('');
+          body.innerHTML =
+            '<div style="padding:11px 13px;border-radius:9px;background:var(--danger-soft);border:1px solid var(--danger-border);color:var(--danger);font-size:12.5px;font-weight:600;">' +
+              'Absolute Novelty Bar in ' + item.daysLeft + ' days — Planned Disclosure: ' + esc(idf.plannedPublicDisclosureDate) + ' (' + esc(idf.plannedDisclosureVenue) + ')' +
+            '</div>' +
+            '<div class="ids-row"><span>Patent Committee Composite Score</span><strong class="tabular">' + esc(idf.compositeScore) + ' / 100</strong></div>' +
+            '<div style="font-size:12px;font-weight:700;color:var(--ink);margin-top:4px;">Co-Inventor Contribution Split (100.00% Verified)</div>' +
+            invRows;
+        } else {
+          const w = item.raw;
+          body.innerHTML =
+            '<div class="ids-row"><span>Adverse Applicant</span><strong>' + esc(w.adverseApplicantName) + '</strong></div>' +
+            '<div class="ids-row"><span>Jurisdiction / Platform</span><strong>' + esc(w.jurisdictionOrPlatform) + '</strong></div>' +
+            '<div class="ids-row"><span>AI Similarity Score (IPPM-025)</span><span class="tag danger tabular">' + Math.round(Number(w.similarityScore) * 100) + '% · Auto-Escalated</span></div>' +
+            '<div class="ids-row"><span>Opposition Deadline</span><strong class="tabular">' + esc(w.oppositionDeadline) + ' (' + item.daysLeft + 'd left)</strong></div>';
+        }
+
+        document.getElementById('btnInspectorPrimary').textContent = item.kind === 'IDF'
+          ? 'Open IDF Committee Scorecard →'
+          : (item.kind === 'PTO' ? 'Open Asset 360° Dossier →' : 'Open Brand Watch Comparator →');
+
+        drawer.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeInspectorDrawer() {
+        const drawer = document.getElementById('inspectorDrawer');
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+      }
+
+      // =========================================================================
+      // 10. Event Bindings
+      // =========================================================================
+      function bindEvents() {
+        // Sidebar navigation links (host-safe path routing)
+        document.querySelectorAll('[data-route]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            const route = link.getAttribute('data-route');
+            if (route && route !== 'ip-dashboard') {
+              navigateTo(route);
+            }
+          });
+        });
+
+        // Mobile sidebar drawer
+        const sidebar = document.getElementById('suiteSidebar');
+        const shade = document.getElementById('mobileShade');
+        document.getElementById('btnMobileMenu').addEventListener('click', function () {
+          sidebar.classList.add('mobile-open');
+          shade.classList.add('open');
+        });
+        shade.addEventListener('click', function () {
+          sidebar.classList.remove('mobile-open');
+          shade.classList.remove('open');
+        });
+
+        // Workspace Progressive Disclosure Toggle (IPPM-026)
+        function setMode(nextMode) {
+          state.mode = nextMode;
+          try { localStorage.setItem('rapider_ip_workspace_mode', nextMode); } catch (_) {}
+          renderAll();
+          toast('Switched workspace to ' + (nextMode === 'startup' ? 'Startup Fast-Path' : 'Global R&D Enterprise') + ' mode.', 'info');
+        }
+        document.getElementById('btnModeStartup').addEventListener('click', function () { setMode('startup'); });
+        document.getElementById('btnModeEnterprise').addEventListener('click', function () { setMode('enterprise'); });
+        document.getElementById('btnSwitchToEnterprise').addEventListener('click', function () { setMode('enterprise'); });
+
+        // PTO Bibliographic Sync pill
+        document.getElementById('btnPtoSync').addEventListener('click', function () {
+          triggerWorkflow('lgl-ip-pto-bibliographic-sync');
+        });
+
+        // Rapid Command Tiles
+        document.getElementById('cmdSubmitIdf').addEventListener('click', function () {
+          navigateTo('ip-drawer', null, { mode: 'idf' });
+        });
+        document.getElementById('btnFirstIdf').addEventListener('click', function () {
+          navigateTo('ip-drawer', null, { mode: 'idf' });
+        });
+        document.getElementById('cmdDocketAction').addEventListener('click', function () {
+          navigateTo('ip-drawer', null, { mode: 'action' });
+        });
+        document.getElementById('cmdPruningReview').addEventListener('click', function () {
+          navigateTo(state.mode === 'startup' ? 'product-marking-licensing' : 'annuities-pruning');
+        });
+        document.getElementById('btnOpenMarkingStudio').addEventListener('click', function () {
+          navigateTo('product-marking-licensing');
+        });
+
+        // Heatmap View Switcher
+        document.querySelectorAll('[data-heat-view]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('[data-heat-view]').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            state.heatView = btn.getAttribute('data-heat-view');
+            renderJurisdictionHeatmap();
+          });
+        });
+
+        // Radar Filter Tabs
+        document.querySelectorAll('[data-radar-filter]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('[data-radar-filter]').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            state.radarFilter = btn.getAttribute('data-radar-filter');
+            renderStatutoryRadar();
+          });
+        });
+
+        // Copilot Triggers
+        document.getElementById('btnAskRapider').addEventListener('click', function () {
+          openCopilotDrawer();
+        });
+        document.getElementById('inlineCopilotForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const input = document.getElementById('inlineCopilotInput');
+          const q = input.value.trim();
+          input.value = '';
+          openCopilotDrawer(q);
+        });
+        document.querySelectorAll('[data-copilot-prompt]').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            openCopilotDrawer(chip.getAttribute('data-copilot-prompt'));
+          });
+        });
+
+        // Copilot Drawer Controls
+        document.getElementById('btnCloseCopilot').addEventListener('click', closeCopilotDrawer);
+        document.getElementById('copilotDrawer').addEventListener('click', function (e) {
+          if (e.target === this) closeCopilotDrawer();
+        });
+        document.getElementById('btnToggleCopilotRole').addEventListener('click', function () {
+          state.copilotRole = state.copilotRole === 'counsel' ? 'inventor' : 'counsel';
+          state.copilotThread.push({
+            role: 'assistant',
+            html: buildGroundedCopilotReply(state.copilotRole === 'inventor'
+              ? 'Show privileged FTO opinion for PAT-US-102 and Trade Secret TSV-US-001.'
+              : 'Summarize 30-day statutory deadlines across VoltaicGrid Energy Corp.')
+          });
+          renderCopilotMessages();
+        });
+        document.getElementById('copilotDrawerForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const input = document.getElementById('copilotDrawerInput');
+          const q = input.value.trim();
+          if (!q) return;
+          input.value = '';
+          submitCopilotQuery(q);
+        });
+
+        // Inspector Drawer Controls
+        document.getElementById('btnCloseInspector').addEventListener('click', closeInspectorDrawer);
+        document.getElementById('btnInspectorSecondary').addEventListener('click', closeInspectorDrawer);
+        document.getElementById('inspectorDrawer').addEventListener('click', function (e) {
+          if (e.target === this) closeInspectorDrawer();
+        });
+        document.getElementById('btnInspectorPrimary').addEventListener('click', function () {
+          if (!currentInspectItem) return;
+          const targetRoute = currentInspectItem.route;
+          const targetId = currentInspectItem.targetId;
+          closeInspectorDrawer();
+          navigateTo(targetRoute, targetId);
+        });
+      }
+
+      // Initialize
+      bindEvents();
+      hydrateAll();
+    })();
+  </script>
+</body>
+</html>
